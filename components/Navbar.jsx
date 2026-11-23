@@ -6,12 +6,12 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import QuoteModal from "@/components/ui/QuoteModal"; // adjust path if needed
+import QuoteModal from "@/components/ui/QuoteModal";  
 
 const links = [
   { label: "Home", id: "home", link: "/" },
-  { label: "About Us", id: "about", link: "/about" },
   { label: "Products", id: "products", link: "/products", dropdown: true },
+  { label: "About Us", id: "about", link: "/about" },
   { label: "Contact", id: "contact", link: "/contact" },
 ];
 

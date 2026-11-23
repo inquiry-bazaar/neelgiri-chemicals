@@ -33,6 +33,9 @@ import {
   Settings,
   Sprout,
   Waves,
+  Palette,
+  ShieldCheck,
+  Recycle,
 } from "lucide-react";
 
 const BG_IMAGE = "/industries_bg_placeholder_.png";
@@ -55,21 +58,50 @@ const TABS = [
       { icon: Settings, title: "Footwear", desc: "Advanced materials for lasting comfort.", href: "/products" },
     ],
   },
-  {
-    id: "plastics",
-    label: "Plastics & Polymers",
-    icon: Box,
-    eyebrow: "Engineered for Performance",
-    title: "Plastics & Polymers Solutions",
-    description: "Reliable compounds and masterbatches for consistent, high-grade plastic products.",
-    bullets: ["Consistent Quality", "Wide Grade Range", "Custom Formulations"],
-    cta: { label: "Explore Products", href: "/products" },
-    image: "",
-    imageAlt: "Plastics & Polymers",
-    cards: [
-      { icon: Package, title: "Plastic Compound and Masterbatches", desc: "Colour and additive solutions.", href: "/products" },
-    ],
-  },
+{
+  id: "plastics",
+  label: "Plastics & Polymers",
+  icon: Box,
+  eyebrow: "Engineered for Performance",
+  title: "Plastics & Polymers Solutions",
+  description: "Reliable compounds and masterbatches for consistent, high-grade plastic products.",
+  bullets: [
+    "Consistent Quality",
+    "Wide Grade Range",
+    "Custom Formulations",
+    "Enhanced Material Strength",
+    "Superior Colour Dispersion"
+  ],
+  cta: { label: "Explore Products", href: "/products" },
+  image: "/industries/plastic_polymers.png",
+  imageAlt: "Plastics & Polymers",
+  cards: [
+    {
+      icon: Package,
+      title: "Plastic Compound and Masterbatches",
+      desc: "Colour and additive solutions.",
+      href: "/products"
+    },
+    {
+      icon: Layers,
+      title: "Polymer Resins",
+      desc: "High-quality raw materials for diverse plastic applications.",
+      href: "/products"
+    },
+    {
+      icon: Palette,
+      title: "Colour Masterbatches",
+      desc: "Consistent colours and excellent pigment dispersion.",
+      href: "/products"
+    },
+    {
+      icon: Recycle,
+      title: "Recycled Polymer Materials",
+      desc: "Reliable recycled materials for sustainable production.",
+      href: "/products"
+    },
+  ],
+},
   {
     id: "construction",
     label: "Construction",
@@ -79,7 +111,7 @@ const TABS = [
     description: "Materials and equipment that keep roads and infrastructure safe and durable.",
     bullets: ["High Visibility", "Weather Resistant", "Long Service Life"],
     cta: { label: "Explore Products", href: "/products" },
-    image: "",
+    image: "/industries/construction.png",
     imageAlt: "Construction",
     cards: [
       { icon: Route, title: "Hot Melt Road Marking Paint", desc: "Durable, high-visibility markings.", href: "/products" },
@@ -96,7 +128,7 @@ const TABS = [
     description: "Strong, reliable raw materials for adhesives and sealants across applications.",
     bullets: ["Strong Bonding", "Flexible Formulations", "Fast Curing"],
     cta: { label: "Explore Products", href: "/products" },
-    image: "",
+    image: "/industries/adhesive.png",
     imageAlt: "Adhesives & Sealants",
     cards: [
       { icon: Link2, title: "Adhesive and Sealants", desc: "Versatile bonding solutions.", href: "/products" },
@@ -113,7 +145,7 @@ const TABS = [
     description: "Raw materials for rubber goods, conveyor belts, footwear and brake linings.",
     bullets: ["High Tensile Strength", "Heat Resistant", "Long Wear Life"],
     cta: { label: "Explore Products", href: "/products" },
-    image: "",
+    image: "/industries/rubber.png",
     imageAlt: "Rubber & Tyres",
     cards: [
       { icon: Layers, title: "Rubber and Conveyor Belts", desc: "Tough, long-lasting compounds.", href: "/products" },
@@ -172,17 +204,16 @@ export default function Industries() {
       id="industries"
       className="relative isolate overflow-hidden bg-gradient-to-b from-[#f4f8fe] via-[#eaf2fd] to-[#f3f8ff] py-12 sm:py-14 lg:py-14"
     >
-      <Image
-        src="/industries_bg_.png"
+      {/* <Image
+        src=""
         alt=""
         fill
         sizes="100vw"
         priority
         className="pointer-events-none -z-10 select-none object-cover object-center"
-      />
+      /> */}
 
       <div className="mx-auto max-w-[1640px] px-[4%] lg:px-[5%]">
-        {/* ---------- Heading ---------- */}
         <div className="mx-auto max-w-[900px] text-center">
           <div className="flex items-center justify-center gap-4">
             <span className="hidden h-px w-24 bg-gradient-to-r from-transparent to-[#c3d5ee] sm:block sm:w-40 lg:w-56" />
@@ -270,7 +301,7 @@ export default function Industries() {
             >
               {/* Left: text */}
               <div className="lg:pl-2">
-                <span className="inline-flex items-center gap-3 rounded-full border border-[#b9d0f0] bg-[#eaf2fd] px-5 py-1.5 text-[14px] font-medium text-[#1456c8]">
+                <span className="inline-flex items-center gap-3 rounded-full border border-[#b9d0f0] bg-[#eaf2fd] px-5 py-1.5 text-[14px] font-medium text-[#1456c8]" style={{width: "max-content"}}>
                   {active.eyebrow}
                   <span className="hidden h-px w-14 bg-[#b9d0f0] sm:block" />
                 </span>
