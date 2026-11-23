@@ -9,11 +9,7 @@ import { getProductBySlug } from "@/lib/products";
 const field =
   "w-full rounded-[12px] border border-[#cfdcee] bg-white px-4 py-3 text-[14px] text-[#101d3d] outline-none transition focus:border-[#0866f5] focus:ring-4 focus:ring-[#0866f5]/10";
 
-/*
-  No backend is wired up: submitting opens the visitor's email client with the
-  enquiry pre-filled for Sales@NeelgiriChemicals.com. Swap handleSubmit for a
-  fetch() to your API route / form service if you add one.
-*/
+
 export default function ContactForm() {
   const params = useSearchParams();
   const [form, setForm] = useState({ name: "", phone: "", email: "", product: "", message: "" });

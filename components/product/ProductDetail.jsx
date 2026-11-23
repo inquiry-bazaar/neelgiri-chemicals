@@ -54,6 +54,39 @@ const stats = [
 const sectionTitle =
   "text-[24px] font-extrabold tracking-[-0.02em] text-[#102044] sm:text-[28px]";
 
+/* Decorative molecule image – edges only, never interactive */
+function Molecule({ className = "", delay = 0 }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute select-none ${className}`}
+    >
+      <img
+        src="/images/molecule.png"
+        alt=""
+        draggable={false}
+        className="molecule-float h-auto w-full"
+        style={{ animationDelay: `${delay}s` }}
+      />
+    </div>
+  );
+}
+
+const moleculeCss = `
+@keyframes molecule-float {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(8px, -16px, 0) rotate(6deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.molecule-float {
+  animation: molecule-float 9s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .molecule-float { animation: none; }
+}
+`;
+
 export default function ProductDetail({ product, related = [] }) {
   const [open, setOpen] = useState(0);
   const [activeImage, setActiveImage] = useState(0);
@@ -63,8 +96,15 @@ export default function ProductDetail({ product, related = [] }) {
   const images = product.images?.length ? product.images : [product.image];
 
   return (
-    <div className="bg-[#f8faff] text-[#101d3d]">
-      <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-[calc(2rem+82px)] sm:px-8 lg:px-10">
+    // overflow-x-clip (not hidden) keeps the sticky elements working
+    <div className="relative overflow-x-clip bg-[#f8faff] text-[#101d3d]">
+      <style>{moleculeCss}</style>
+
+      {/* page-edge molecules */}
+      <Molecule className="-right-16 top-[90px] hidden w-[320px] opacity-70 lg:block" />
+      <Molecule delay={-3} className="-left-20 top-[1150px] hidden w-[280px] rotate-[25deg] opacity-70 lg:block" />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-16 pt-[calc(2rem+82px)] sm:px-8 lg:px-10">
         {/* breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -353,8 +393,10 @@ export default function ProductDetail({ product, related = [] }) {
         </section>
 
         {/* why Neelgiri */}
-        <section className="mt-14 overflow-hidden rounded-[26px] bg-[linear-gradient(145deg,#0a3aa8,#0b5bf5_62%,#2f6bff)] px-6 py-10 text-white shadow-[0_34px_70px_-28px_rgba(11,91,245,0.75)] sm:px-10">
-          <div className="max-w-2xl">
+        <section className="relative mt-14 overflow-hidden rounded-[26px] bg-[linear-gradient(145deg,#0a3aa8,#0b5bf5_62%,#2f6bff)] px-6 py-10 text-white shadow-[0_34px_70px_-28px_rgba(11,91,245,0.75)] sm:px-10">
+          {/* white-tinted molecule, bottom-right edge */}
+          <Molecule delay={-5} className="-bottom-16 -right-12 w-[280px] opacity-50 brightness-0 invert sm:w-[340px]" />
+          <div className="relative max-w-2xl">
             <h2 className="text-[26px] font-extrabold tracking-tight sm:text-[32px]">
               Why buy from Neelgiri Chemicals
             </h2>
@@ -363,7 +405,7 @@ export default function ProductDetail({ product, related = [] }) {
               rubber and road-construction customers.
             </p>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="relative mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {stats.map((s) => (
               <div
                 key={s.label}
@@ -382,7 +424,7 @@ export default function ProductDetail({ product, related = [] }) {
 
         {/* FAQs */}
         <section id="faqs" className="mt-14 scroll-mt-[150px]">
-          <div className="grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
+          <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr]">
             <div>
               <h2 className={sectionTitle}>Frequently asked questions</h2>
               <div className="mt-4 space-y-2.5">
@@ -415,39 +457,48 @@ export default function ProductDetail({ product, related = [] }) {
               </div>
             </div>
 
-            <aside className="h-fit rounded-[20px] border border-[#dce6f2] bg-white p-6 lg:sticky lg:top-[150px]">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf2ff] text-[#0866f5]">
-                <Headphones size={26} />
-              </span>
-              <h3 className="mt-4 text-[18px] font-extrabold text-[#102044]">
-                Still have questions?
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.7] text-[#52627e]">
-                Talk to our team about grades, quantities and delivery.
-              </p>
-              <a
-                href={`tel:${company.phoneHref}`}
-                className="mt-4 flex items-center gap-2 text-[14.5px] font-bold text-[#18315b] hover:text-[#0866f5]"
-              >
-                <Phone size={16} /> {company.phone}
-              </a>
-              <a
-                href={whatsappLink(
-                  `Hello, I have a question about ${product.name}.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 flex items-center gap-2 text-[14.5px] font-bold text-[#18315b] hover:text-[#0866f5]"
-              >
-                <MessageCircle size={16} /> Chat on WhatsApp
-              </a>
+            <aside className="relative h-fit overflow-hidden rounded-[22px] bg-[linear-gradient(150deg,#0a2e6e,#0b4fd1_70%,#2f6bff)] p-7 text-white shadow-[0_28px_60px_-26px_rgba(11,91,245,0.7)] lg:sticky lg:top-[150px]">
+              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10" />
+              <div className="pointer-events-none absolute -bottom-12 -left-8 h-32 w-32 rounded-full bg-white/5" />
+
+              <div className="relative">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25">
+                  <Headphones size={24} />
+                </span>
+                <h3 className="mt-5 text-[22px] font-extrabold leading-tight tracking-tight">
+                  Still have questions?
+                </h3>
+                <p className="mt-2 text-[14.5px] leading-[1.7] text-white/80">
+                  Talk to our team about grades, quantities and delivery.
+                </p>
+
+                <div className="mt-6 grid gap-2.5">
+                  <a
+                    href={`tel:${company.phoneHref}`}
+                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-4 text-[14.5px] font-bold text-[#0a2e6e] transition-colors hover:bg-[#eaf2ff]"
+                  >
+                    <Phone size={16} /> {company.phone}
+                  </a>
+                  <a
+                    href={whatsappLink(
+                      `Hello, I have a question about ${product.name}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-white/20"
+                  >
+                    <MessageCircle size={16} /> Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
             </aside>
           </div>
         </section>
 
         {/* closing CTA */}
-        <section className="mt-14 flex flex-col items-start justify-between gap-5 rounded-[22px] border border-[#cfe0fa] bg-white p-7 shadow-[0_18px_40px_rgba(20,75,150,0.08)] sm:flex-row sm:items-center sm:p-9">
-          <div>
+        <section className="relative mt-14 flex flex-col items-start justify-between gap-5 overflow-hidden rounded-[22px] border border-[#cfe0fa] bg-white p-7 shadow-[0_18px_40px_rgba(20,75,150,0.08)] sm:flex-row sm:items-center sm:p-9">
+          <Molecule delay={-7} className="-right-8 -top-8 w-[220px] opacity-60" />
+          <div className="relative">
             <h2 className="text-[24px] font-extrabold tracking-tight text-[#102044] sm:text-[28px]">
               Need {product.name}?
             </h2>
@@ -457,7 +508,7 @@ export default function ProductDetail({ product, related = [] }) {
           </div>
           <Link
             href={quoteHref}
-            className="inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-full bg-[#0a2e6e] px-7 text-[15px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
+            className="relative inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-full bg-[#0a2e6e] px-7 text-[15px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
           >
             Get a Quote <ArrowRight size={17} />
           </Link>

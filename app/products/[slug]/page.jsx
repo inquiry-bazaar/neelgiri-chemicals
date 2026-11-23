@@ -5,6 +5,7 @@ import {
   getProductBySlug,
   getRelatedProducts,
 } from "@/lib/products";
+import PageHero from "@/components/ui/PageHero";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -29,6 +30,17 @@ export default function ProductPage({ params }) {
   if (!product) notFound();
 
   return (
+    <>
+     <PageHero
+            eyebrow="Chemicals & Materials"
+            title="Our"
+            highlight="Products"
+            description="Titanium dioxide, road-marking materials, resins, stearates and more – ISO-certified supply for paint, plastics, adhesives, rubber and infrastructure."
+            bannerImage="/images/hero_1.png"
+          />
     <ProductDetail product={product} related={getRelatedProducts(product, 4)} />
+
+    </>
+
   );
 }

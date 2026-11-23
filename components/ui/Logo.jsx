@@ -22,10 +22,7 @@ export function FlaskMark({ className = "h-11 w-11" }) {
   );
 }
 
-/*
-  variant="dark"  → navy wordmark, for light backgrounds (navbar)
-  variant="light" → original white wordmark, for dark backgrounds (footer)
-*/
+
 export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }) {
   return (
     <a href="/" className="flex item-center justify-center" >

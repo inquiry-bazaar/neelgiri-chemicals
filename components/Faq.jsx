@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "How can I get a quote?",
-    a: "Click 'Get a Quote', call +91 87961 61378, WhatsApp us or email Sales@NeelgiriChemicals.com with your requirement and our team will respond with pricing and availability.",
+    a: "Click 'Get a Quote', call +91 87961 61378, WhatsApp us or email sales@NeelgiriChemicals.com with your requirement and our team will respond with pricing and availability.",
     img: "/images/fp.png",
   },
 ];

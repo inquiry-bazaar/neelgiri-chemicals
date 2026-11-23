@@ -85,7 +85,7 @@ export default function AboutPage() {
         title="About"
         highlight="Us"
         description="Delivering quality, driving innovation and building trust – chemical solutions for industry, supplied from New Delhi since 2004."
-        bannerImage="/images/fp.png"
+        bannerImage="/about_banner.png"
       />
 
       {/* Intro */}

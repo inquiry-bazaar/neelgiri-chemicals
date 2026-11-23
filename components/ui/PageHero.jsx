@@ -17,11 +17,7 @@ export default function PageHero({
     { label: `${title} ${highlight}` },
   ];
   return (
-    <section
-      className={`relative isolate flex items-center overflow-hidden border-b border-[#e6eef9] bg-[#eaf2ff] ${
-           "min-h-[320px] sm:min-h-[380px] lg:min-h-[560px]"
-      }`}
-    >
+<section className="relative isolate flex items-center overflow-hidden border-b border-[#e6eef9] bg-[#eaf2ff] min-h-[374px] sm:min-h-[445px] lg:min-h-[655px]">
       {bannerImage && (
         <Image
           src={bannerImage}
