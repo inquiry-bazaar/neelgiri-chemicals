@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -67,6 +67,10 @@ const stats = [
   { value: "B2B", label: "Industrial focus" },
 ];
 
+/* Shown under every product overview */
+const overviewNote =
+  "This product is intended for industrial and commercial use. Performance can vary with formulation, processing conditions, dosage and the intended application, so we recommend testing a sample or trial batch before full-scale use. Before handling, please read the safety data sheet and any available technical information carefully. Store the material in its original, tightly closed packaging, protected from moisture, heat and direct sunlight, and keep it away from incompatible substances. Use suitable protective equipment and follow all applicable safety, transport and disposal regulations. Contact our team for guidance on grades, availability, packaging options, documentation, order quantities and delivery to your location.";
+
 const sectionTitle =
   "text-[24px] font-extrabold tracking-[-0.02em] text-[#102044] sm:text-[28px]";
 
@@ -106,10 +110,61 @@ const moleculeCss = `
 export default function ProductDetail({ product, related = [] }) {
   const [open, setOpen] = useState(0);
   const [activeImage, setActiveImage] = useState(0);
+  const [activeSection, setActiveSection] = useState(sections[0].id);
+  const tabsRef = useRef(null);
+
+  // Highlight the tab of the section currently being viewed
+  useEffect(() => {
+    const onScroll = () => {
+      // header (82px) + tab bar + a small buffer
+      const offset = 170;
+      let current = sections[0].id;
+
+      sections.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) current = id;
+      });
+
+      // at the very bottom, the last section may never reach the offset
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) current = sections[sections.length - 1].id;
+
+      setActiveSection(current);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [product.slug]);
+
+  // On small screens, keep the active tab visible in the tab bar
+  useEffect(() => {
+    const bar = tabsRef.current;
+    const tab = bar?.querySelector(`[href="#${activeSection}"]`);
+    if (!tab) return;
+    bar.scrollTo({
+      left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [activeSection]);
   const hasPrice = typeof product.price === "number";
   const quoteHref = `/contact?product=${product.slug}`;
 
   const images = (product.images?.length ? product.images : [product.image]).filter(Boolean);
+
+  // The column with fewer rows sticks while the longer one scrolls
+  const specCount = product.specifications?.length || 0;
+  const supplyCount = product.supply?.length || 0;
+
+  const stickyColumn = "lg:sticky lg:top-[150px]";
+  const specSticky = specCount < supplyCount ? stickyColumn : "";
+  const supplySticky = supplyCount < specCount ? stickyColumn : "";
 
   // Optional meta chips from product-specific fields
   const metaChips = [
@@ -213,7 +268,7 @@ export default function ProductDetail({ product, related = [] }) {
             )}
 
             <p className="mt-3 text-[15.5px] leading-[1.8] text-[#52627e]">
-              {product.summary || product.overview}
+              { product.overview}
             </p>
 
             <p className="mt-5 text-[30px] font-extrabold text-[#0c2452]">
@@ -237,7 +292,7 @@ export default function ProductDetail({ product, related = [] }) {
               </p>
             )}
 
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            {/* <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
               {(product.uses || []).map((u) => (
                 <li
                   key={u}
@@ -249,7 +304,7 @@ export default function ProductDetail({ product, related = [] }) {
                   {u}
                 </li>
               ))}
-            </ul>
+            </ul> */}
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -264,13 +319,13 @@ export default function ProductDetail({ product, related = [] }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#b9cbe4] bg-white px-5 text-[14.5px] font-bold text-[#18315b] transition-all hover:border-[#0866f5] hover:bg-[#f2f7ff]"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-[14.5px] font-bold text-white transition-colors bg-[#25D366] hover:bg-[#1EBE5D]"
               >
                 <MessageCircle size={16} /> WhatsApp
               </a>
               <a
                 href={`tel:${company.phoneHref}`}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#b9cbe4] bg-white px-5 text-[14.5px] font-bold text-[#18315b] transition-all hover:border-[#0866f5] hover:bg-[#f2f7ff]"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-[14.5px] font-bold text-white transition-colors bg-[#DC2626] hover:bg-[#B91C1C]"
               >
                 <Phone size={16} /> {company.phone}
               </a>
@@ -294,13 +349,20 @@ export default function ProductDetail({ product, related = [] }) {
         </div>
 
         {/* in-page navigation */}
-        <div className="sticky top-[82px] z-30 -mx-5 mt-12 overflow-x-auto border-y border-[#dce6f2] bg-[#f8faff]/90 px-5 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
+        <div
+          ref={tabsRef}
+          className="sticky top-[82px] z-30 -mx-5 mt-12 overflow-x-auto border-y border-[#dce6f2] bg-[#f8faff]/90 px-5 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
           <div className="flex gap-1 whitespace-nowrap py-2.5">
             {sections.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="rounded-full px-4 py-2 text-[14px] font-bold text-[#52627e] transition-colors hover:bg-white hover:text-[#0866f5]"
+                aria-current={activeSection === s.id ? "location" : undefined}
+                className={`rounded-full px-4 py-2 text-[14px] font-bold transition-colors ${
+                  activeSection === s.id
+                    ? "bg-[#0866f5] text-white"
+                    : "text-[#52627e] hover:bg-white hover:text-[#0866f5]"
+                }`}
               >
                 {s.label}
               </a>
@@ -316,11 +378,14 @@ export default function ProductDetail({ product, related = [] }) {
               <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
                 {product.overview}
               </p>
-              {product.about && (
+              <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
+                {overviewNote}
+              </p>
+              {/* {product.about && (
                 <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
                   {product.about}
                 </p>
-              )}
+              )} */}
             </div>
 
             <div className="rounded-[20px] border border-[#dce6f2] bg-white p-6 shadow-[0_18px_40px_rgba(20,75,150,0.06)]">
@@ -369,8 +434,8 @@ export default function ProductDetail({ product, related = [] }) {
 
         {/* specifications + supply */}
         <section id="specifications" className="mt-14 scroll-mt-[150px]">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+            <div className={specSticky}>
               <h2 className={sectionTitle}>Specifications</h2>
               <dl className="mt-4 overflow-hidden rounded-[16px] border border-[#dce6f2] bg-white">
                 {(product.specifications || []).map((row, i) => (
@@ -387,7 +452,7 @@ export default function ProductDetail({ product, related = [] }) {
               </dl>
             </div>
 
-            <div>
+            <div className={supplySticky}>
               <h2 className={`${sectionTitle} flex items-center gap-2`}>
                 <Package className="text-[#0866f5]" size={24} /> Supply &amp;
                 packaging
@@ -521,7 +586,7 @@ export default function ProductDetail({ product, related = [] }) {
                 <div className="mt-6 grid gap-2.5">
                   <a
                     href={`tel:${company.phoneHref}`}
-                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-4 text-[14.5px] font-bold text-[#0a2e6e] transition-colors hover:bg-[#eaf2ff]"
+                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#DC2626] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#B91C1C]"
                   >
                     <Phone size={16} /> {company.phone}
                   </a>
@@ -531,7 +596,7 @@ export default function ProductDetail({ product, related = [] }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-white/20"
+                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#1EBE5D]"
                   >
                     <MessageCircle size={16} /> Chat on WhatsApp
                   </a>
