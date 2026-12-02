@@ -47,39 +47,49 @@ export default function Navbar() {
       className={`sticky top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-gradient-to-r from-[#0a1628]/95 via-[#132337]/90 to-[#1a2f4a]/85 shadow-[0_8px_32px_-12px_rgba(10,22,40,0.6)] backdrop-blur-xl border-b border-white/10"
-          : "bg-gradient-to-r from-[#0a1628]/80 via-[#132337]/70 to-[#1a2f4a]/60 backdrop-blur-md"
+          : "bg-white backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-[5%] lg:px-[7%]">
+      <div className="mx-auto flex h-[82px] max-w-full items-center justify-between px-[5%] lg:px-[7%]">
         <Logo />
 
-        <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
-          {links.map((l) => {
-            const current = isActive(pathname, l.link);
-            return (
-              <Link
-                key={l.label}
-                href={l.link}
-                aria-current={current ? "page" : undefined}
-                className={`relative flex items-center gap-1 py-1 text-[15px] xl:text-[16px] font-semibold transition-colors ${
-                  current ? "text-white" : "text-white/70 hover:text-white"
-                }`}
-              >
-                {l.label}
+<nav className="hidden items-center gap-7 lg:flex xl:gap-9">
+  {links.map((l) => {
+    const current = isActive(pathname, l.link);
+    return (
+      <Link
+        key={l.label}
+        href={l.link}
+        aria-current={current ? "page" : undefined}
+        className={`relative flex items-center gap-1 py-1 text-[15px] xl:text-[16px] font-semibold transition-colors ${
+          scrolled
+            ? current
+              ? "text-white"
+              : "text-white/85 hover:text-white"
+            : current
+            ? "text-brand-500"
+            : "text-brand-500 hover:text-brand-800"
+        }`}
+      >
+        {l.label}
 
-                {l.dropdown && <ChevronDown className="h-4 w-4" />}
+        {l.dropdown && <ChevronDown className="h-4 w-4" />}
 
-                {current && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-[#4C8DFF] to-white"
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+        {current && (
+          <motion.span
+            layoutId="nav-underline"
+            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            className={`absolute -bottom-1 left-0 right-0 h-[3px] rounded-full ${
+              scrolled
+                ? "bg-gradient-to-r from-[#4C8DFF] to-white"
+                : "bg-gradient-to-r from-[#4C8DFF] to-brand-500"
+            }`}
+          />
+        )}
+      </Link>
+    );
+  })}
+</nav>
 
         {/* CTA & Mobile Toggle */}
         <div className="flex items-center gap-3">

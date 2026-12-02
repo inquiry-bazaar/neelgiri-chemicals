@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export function FlaskMark({ className = "h-11 w-11" }) {
   return (
@@ -24,9 +25,31 @@ export function FlaskMark({ className = "h-11 w-11" }) {
 
 
 export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }) {
+  const textColor = variant === "light" ? "text-white" : "text-brand-800";
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <a href="/" className="flex item-center justify-center" >
-     <img src="/logo_.png" alt="Guruji Colours Enterprises" width={200} height={120} />
+    <a href="/" className="flex items-center gap-3">
+      <img
+        src="/guru_tp.png"
+        alt="Guruji Colours Enterprises logo"
+        width={100}
+        height={50}
+        className={className}
+      />
+      <span className={`relative flex items-center gap-1 py-1 text-[15px] xl:text-[16px] font-semibold transition-colors ${
+          scrolled
+            ? "text-white"
+            : "text-brand-500 hover:text-brand-800"
+        }`}>
+        Guruji Colours Enterprises
+      </span>
     </a>
   );
 }
