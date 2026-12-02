@@ -112,6 +112,28 @@ export default function ProductDetail({ product, related = [] }) {
   const [activeImage, setActiveImage] = useState(0);
   const [activeSection, setActiveSection] = useState(sections[0].id);
   const tabsRef = useRef(null);
+  const overviewRef = useRef(null);
+  const featuresRef = useRef(null);
+  const [shorterColumn, setShorterColumn] = useState(null);
+
+  // Overview vs key features: the shorter column sticks, the taller one scrolls
+  useEffect(() => {
+    const overview = overviewRef.current;
+    const features = featuresRef.current;
+    if (!overview || !features) return;
+
+    const compare = () => {
+      const a = overview.offsetHeight;
+      const b = features.offsetHeight;
+      setShorterColumn(a === b ? null : a < b ? "overview" : "features");
+    };
+
+    // re-checks when fonts load, the screen resizes or the product changes
+    const observer = new ResizeObserver(compare);
+    observer.observe(overview);
+    observer.observe(features);
+    return () => observer.disconnect();
+  }, []);
 
   // Highlight the tab of the section currently being viewed
   useEffect(() => {
@@ -372,8 +394,11 @@ export default function ProductDetail({ product, related = [] }) {
 
         {/* overview + key features */}
         <section id="overview" className="mt-12 scroll-mt-[150px]">
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+            <div
+              ref={overviewRef}
+              className={shorterColumn === "overview" ? stickyColumn : ""}
+            >
               <h2 className={sectionTitle}>Product overview</h2>
               <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
                 {product.overview}
@@ -388,7 +413,12 @@ export default function ProductDetail({ product, related = [] }) {
               )} */}
             </div>
 
-            <div className="rounded-[20px] border border-[#dce6f2] bg-white p-6 shadow-[0_18px_40px_rgba(20,75,150,0.06)]">
+            <div
+              ref={featuresRef}
+              className={`rounded-[20px] border border-[#dce6f2] bg-white p-6 shadow-[0_18px_40px_rgba(20,75,150,0.06)] ${
+                shorterColumn === "features" ? stickyColumn : ""
+              }`}
+            >
               <h3 className="text-[18px] font-extrabold text-[#102044]">
                 Key features
               </h3>
