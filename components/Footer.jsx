@@ -110,7 +110,7 @@ export default function Footer() {
 
             <Col title="Our Products">
               <ul className="space-y-2.5">
-                {productLinks.map(({ label, href }) => (
+                {productLinks.slice(0 ,5).map(({ label, href }) => (
                   <li key={label}>
                     <FooterLink href={href}>{label}</FooterLink>
                   </li>
