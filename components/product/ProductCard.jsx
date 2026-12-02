@@ -15,6 +15,7 @@ export default function ProductCard({ product }) {
       >
         <ProductMedia
           product={product}
+          object="contain"
           className="transition duration-500 group-hover:scale-105"
         />
         <span className="absolute left-3 top-3 rounded-full border border-[#cfe0fa] bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#0866f5] backdrop-blur">

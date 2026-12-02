@@ -3,14 +3,14 @@ import { categoryById } from "@/lib/products";
 import { iconFor } from "./categoryIcons";
 
 
-export default function ProductMedia({ product, image , className = "", padding = "p-5" }) {
+export default function ProductMedia({ product, image , className = "", object = "contain" }) {
   const src = image ?? product.image;
   if (product.images?.length) {
     return (
       <Img
         src={product.images}
         alt={product.name}
-        className={`h-full w-full object-fill`}
+        className={`h-full w-full object-${object}`}
       />
     );
   }
