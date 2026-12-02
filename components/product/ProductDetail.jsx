@@ -161,7 +161,6 @@ export default function ProductDetail({ product, related = [] }) {
               <ProductMedia
                 product={product}
                 image={images[activeImage]}
-                padding="p-8"
               />
             </div>
 
