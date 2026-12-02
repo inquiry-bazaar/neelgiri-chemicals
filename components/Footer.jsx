@@ -37,7 +37,7 @@ const socials = [
 
 const contacts = [
   { icon: Phone, text: company.phone, href: `tel:${company.phoneHref}` },
-  { icon: WhatsApp, text: company.phoneAlt, href: `https://wa.me/:${company.phoneAltHref}` },
+  { icon: WhatsApp, text: company.phoneAlt, href: `https://wa.me/+918048266392` },
   { icon: Mail, text: company.email, href: `mailto:${company.email}` },
   {
     icon: MapPin,
