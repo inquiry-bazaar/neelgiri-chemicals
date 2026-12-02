@@ -32,23 +32,39 @@ const sections = [
 ];
 
 const trust = [
-  { icon: ShieldCheck, text: "ISO-certified supplier" },
-  { icon: BadgeCheck, text: "Quality-assured materials" },
+  { icon: ShieldCheck, text: "Quality-assured materials" },
+  { icon: BadgeCheck, text: "Industrial-grade supply" },
   { icon: Headphones, text: "Responsive support" },
 ];
 
 const steps = [
-  { icon: Send, title: "Send your enquiry", text: "Tell us the product, quantity and delivery location." },
-  { icon: ClipboardList, title: "Get a quote", text: "Our team replies with current pricing and availability." },
-  { icon: FileText, title: "Confirm the details", text: "Review grade, packaging and any technical information." },
-  { icon: Truck, title: "Receive your order", text: "We dispatch and keep you updated until delivery." },
+  {
+    icon: Send,
+    title: "Send your enquiry",
+    text: "Tell us the product, quantity and delivery location.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Get a quote",
+    text: "Our team replies with current pricing and availability.",
+  },
+  {
+    icon: FileText,
+    title: "Confirm the details",
+    text: "Review grade, packaging and any technical information.",
+  },
+  {
+    icon: Truck,
+    title: "Receive your order",
+    text: "We dispatch and keep you updated until delivery.",
+  },
 ];
 
 const stats = [
-  { value: "2004", label: "Operating since" },
-  { value: "280+", label: "Raw materials" },
-  { value: "15", label: "Industries served" },
-  { value: "ISO", label: "Certified supply" },
+  { value: "TiO₂", label: "Specialty grades" },
+  { value: "100+", label: "Product range" },
+  { value: "Pan-India", label: "Supply reach" },
+  { value: "B2B", label: "Industrial focus" },
 ];
 
 const sectionTitle =
@@ -93,7 +109,14 @@ export default function ProductDetail({ product, related = [] }) {
   const hasPrice = typeof product.price === "number";
   const quoteHref = `/contact?product=${product.slug}`;
 
-  const images = product.images?.length ? product.images : [product.image];
+  const images = (product.images?.length ? product.images : [product.image]).filter(Boolean);
+
+  // Optional meta chips from product-specific fields
+  const metaChips = [
+    product.grade && { label: "Grade", value: product.grade },
+    product.brand && { label: "Brand", value: product.brand },
+    product.form && { label: "Form", value: product.form },
+  ].filter(Boolean);
 
   return (
     // overflow-x-clip (not hidden) keeps the sticky elements working
@@ -102,7 +125,10 @@ export default function ProductDetail({ product, related = [] }) {
 
       {/* page-edge molecules */}
       <Molecule className="-right-16 top-[90px] hidden w-[320px] opacity-70 lg:block" />
-      <Molecule delay={-3} className="-left-20 top-[1150px] hidden w-[280px] rotate-[25deg] opacity-70 lg:block" />
+      <Molecule
+        delay={-3}
+        className="-left-20 top-[1150px] hidden w-[280px] rotate-[25deg] opacity-70 lg:block"
+      />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-16 pt-[calc(2rem+82px)] sm:px-8 lg:px-10">
         {/* breadcrumb */}
@@ -143,7 +169,7 @@ export default function ProductDetail({ product, related = [] }) {
               <div className="mt-3 grid grid-cols-4 gap-2.5 sm:grid-cols-5">
                 {images.map((img, i) => (
                   <button
-                    key={img}
+                    key={`${img}-${i}`}
                     type="button"
                     onClick={() => setActiveImage(i)}
                     aria-label={`View image ${i + 1}`}
@@ -171,8 +197,24 @@ export default function ProductDetail({ product, related = [] }) {
             <h1 className="mt-3 text-[32px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#102044] sm:text-[40px]">
               {product.name}
             </h1>
+
+            {/* product-specific meta chips (grade / brand / form) */}
+            {metaChips.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {metaChips.map((chip) => (
+                  <span
+                    key={chip.label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#dce6f2] bg-[#f8faff] px-3 py-1 text-[12.5px] font-semibold text-[#18315b]"
+                  >
+                    <span className="text-[#8794aa]">{chip.label}:</span>
+                    {chip.value}
+                  </span>
+                ))}
+              </div>
+            )}
+
             <p className="mt-3 text-[15.5px] leading-[1.8] text-[#52627e]">
-              {product.overview}
+              {product.summary || product.overview}
             </p>
 
             <p className="mt-5 text-[30px] font-extrabold text-[#0c2452]">
@@ -197,7 +239,7 @@ export default function ProductDetail({ product, related = [] }) {
             )}
 
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {product.uses.map((u) => (
+              {(product.uses || []).map((u) => (
                 <li
                   key={u}
                   className="flex items-center gap-2 text-[14.5px] font-semibold text-[#18315b]"
@@ -275,9 +317,11 @@ export default function ProductDetail({ product, related = [] }) {
               <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
                 {product.overview}
               </p>
-              <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
-                {product.about}
-              </p>
+              {product.about && (
+                <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
+                  {product.about}
+                </p>
+              )}
             </div>
 
             <div className="rounded-[20px] border border-[#dce6f2] bg-white p-6 shadow-[0_18px_40px_rgba(20,75,150,0.06)]">
@@ -285,7 +329,7 @@ export default function ProductDetail({ product, related = [] }) {
                 Key features
               </h3>
               <ul className="mt-4 grid gap-3.5">
-                {product.features.map((f) => (
+                {(product.features || []).map((f) => (
                   <li
                     key={f}
                     className="flex items-start gap-3 text-[15px] font-semibold leading-snug text-[#18315b]"
@@ -308,7 +352,7 @@ export default function ProductDetail({ product, related = [] }) {
             Where {product.name} is commonly used.
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {product.uses.map((u, i) => (
+            {(product.uses || []).map((u, i) => (
               <div
                 key={u}
                 className="group relative overflow-hidden rounded-[18px] border border-[#dce6f2] bg-white p-5 transition-all hover:-translate-y-1 hover:border-[#0866f5]/40 hover:shadow-[0_18px_36px_rgba(20,75,150,0.12)]"
@@ -330,7 +374,7 @@ export default function ProductDetail({ product, related = [] }) {
             <div>
               <h2 className={sectionTitle}>Specifications</h2>
               <dl className="mt-4 overflow-hidden rounded-[16px] border border-[#dce6f2] bg-white">
-                {product.specifications.map((row, i) => (
+                {(product.specifications || []).map((row, i) => (
                   <div
                     key={row.parameter}
                     className={`grid grid-cols-[40%_1fr] gap-3 px-5 py-4 text-[14.5px] ${
@@ -350,7 +394,7 @@ export default function ProductDetail({ product, related = [] }) {
                 packaging
               </h2>
               <dl className="mt-4 overflow-hidden rounded-[16px] border border-[#dce6f2] bg-white">
-                {product.supply.map((row, i) => (
+                {(product.supply || []).map((row, i) => (
                   <div
                     key={row.parameter}
                     className={`grid grid-cols-[40%_1fr] gap-3 px-5 py-4 text-[14.5px] ${
@@ -392,17 +436,20 @@ export default function ProductDetail({ product, related = [] }) {
           </div>
         </section>
 
-        {/* why Neelgiri */}
+        {/* why Guruji Colours */}
         <section className="relative mt-14 overflow-hidden rounded-[26px] bg-[linear-gradient(145deg,#0a3aa8,#0b5bf5_62%,#2f6bff)] px-6 py-10 text-white shadow-[0_34px_70px_-28px_rgba(11,91,245,0.75)] sm:px-10">
-          {/* white-tinted molecule, bottom-right edge */}
-          <Molecule delay={-5} className="-bottom-16 -right-12 w-[280px] opacity-50 brightness-0 invert sm:w-[340px]" />
+          <Molecule
+            delay={-5}
+            className="-bottom-16 -right-12 w-[280px] opacity-50 brightness-0 invert sm:w-[340px]"
+          />
           <div className="relative max-w-2xl">
             <h2 className="text-[26px] font-extrabold tracking-tight sm:text-[32px]">
-              Why buy from Neelgiri Chemicals
+              Why buy from Guruji Colours
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.8] text-white/80">
-              A dependable raw-material partner for paint, plastics, adhesive,
-              rubber and road-construction customers.
+              A dependable source for titanium dioxide, pigments, carbon black,
+              dyes and industrial chemical powders for paints, plastics, inks
+              and manufacturing customers.
             </p>
           </div>
           <div className="relative mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -411,7 +458,7 @@ export default function ProductDetail({ product, related = [] }) {
                 key={s.label}
                 className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/20"
               >
-                <div className="text-[32px] font-extrabold leading-none sm:text-[40px]">
+                <div className="text-[28px] font-extrabold leading-none sm:text-[34px]">
                   {s.value}
                 </div>
                 <div className="mt-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/75">
@@ -428,7 +475,7 @@ export default function ProductDetail({ product, related = [] }) {
             <div>
               <h2 className={sectionTitle}>Frequently asked questions</h2>
               <div className="mt-4 space-y-2.5">
-                {product.faqs.map((f, i) => (
+                {(product.faqs || []).map((f, i) => (
                   <div
                     key={f.q}
                     className="rounded-[14px] border border-[#dce6f2] bg-white"
