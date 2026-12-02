@@ -125,7 +125,7 @@ function CatCard({ c, index = 0, active = false }) {
           src={c.img}
           alt={c.lines.join(" ").trim()}
           draggable={false}
-          className={`h-full w-full object-cover transition duration-700 group-hover:scale-110 ${
+          className={`h-full w-full object-contain transition duration-700 group-hover:scale-110 ${
             active ? "scale-105" : "scale-100 saturate-[0.85]"
           }`}
         />
