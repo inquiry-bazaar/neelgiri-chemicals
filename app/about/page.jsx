@@ -208,7 +208,8 @@ export default function AboutPage() {
 
   <div className="grid gap-4 lg:grid-cols-12">
     {/* Feature image panel */}
-    <div className="relative min-h-[240px] overflow-hidden rounded-[20px] lg:col-span-5 lg:min-h-full">
+   {/* Feature image panel */}
+<div className="relative min-h-[240px] overflow-hidden rounded-[20px] lg:sticky lg:top-[100px] lg:col-span-5 lg:h-[calc(100vh-130px)] lg:max-h-[640px] lg:min-h-[460px] lg:self-start">
       <img
         src="/images/hero.png"
         alt="Chemical plant with titanium dioxide and pigment powders"
@@ -262,7 +263,6 @@ export default function AboutPage() {
     // grow toward the neighbours: left if right column, up if last row
     const expandLeft = col === 1;
     const expandUp = rows > 1 && row === rows - 1;
-
     const anchorX = expandLeft ? "sm:right-0" : "sm:left-0";
     const anchorY = expandUp ? "sm:bottom-0" : "sm:top-0";
 const grow = isLonelyLast
