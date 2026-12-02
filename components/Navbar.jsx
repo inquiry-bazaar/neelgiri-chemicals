@@ -38,7 +38,7 @@ const links = [
 const categoryHref = (category) =>
   `/products?category=${encodeURIComponent(category.slug)}`;
 const productHref = (product, category) =>
-  `/products/${category?.slug ?? "all"}/${product.slug}`;
+  `/products/${product.slug}`;
 
 function isActive(pathname, href) {
   if (!pathname) return false;

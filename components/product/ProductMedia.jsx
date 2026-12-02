@@ -10,7 +10,7 @@ export default function ProductMedia({ product, image , className = "", padding 
       <Img
         src={product.images}
         alt={product.name}
-        className={`h-full w-full object-contain ${padding} ${className}`}
+        className={`h-full w-full object-fill`}
       />
     );
   }

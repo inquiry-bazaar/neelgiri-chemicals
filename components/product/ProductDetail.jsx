@@ -6,17 +6,26 @@ import {
   ArrowRight,
   BadgeCheck,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   ClipboardList,
+  Droplets,
+  Factory,
   FileText,
+  FlaskConical,
   Headphones,
+  Layers,
   MessageCircle,
   Package,
+  Palette,
   Phone,
   Send,
   ShieldCheck,
+  Sun,
+  Thermometer,
   Truck,
+  Zap,
 } from "lucide-react";
 import ProductMedia from "./ProductMedia";
 import ProductCard from "./ProductCard";
@@ -36,7 +45,35 @@ const trust = [
   { icon: BadgeCheck, text: "Industrial-grade supply" },
   { icon: Headphones, text: "Responsive support" },
 ];
+/* Used when a product has no features of its own */
+/* Used when a product has no features of its own */
+const defaultFeatures = [
+  { icon: ShieldCheck, text: "Consistent quality, batch after batch" },
+  { icon: Factory, text: "Suitable for industrial and commercial use" },
+  { icon: Package, text: "Available in bulk and standard packaging" },
+  { icon: FileText, text: "Technical guidance and documentation on request" },
+];
 
+/* Picks an icon for a feature written as plain text (first match wins) */
+const featureIconRules = [
+  [/pack|bulk|supply|deliver|available|stock/i, Package],
+  [/document|technical|guidance|support|datasheet|sds|coa/i, FileText],
+  [/uv|sunlight|weather|outdoor/i, Sun],
+  [/heat|temperature|thermal/i, Thermometer],
+  [/conduct|electric/i, Zap],
+  [/solvent|water|liquid|soluble|aqueous/i, Droplets],
+  [/disper|particle|mesh|fine|size|texture/i, Layers],
+  [/opacity|whiteness|brightness|colou?r|shade|tint|pigment|gloss|undertone/i, Palette],
+  [/durab|resist|stab|strength|protect/i, ShieldCheck],
+  [/quality|consistent|purity|certified|assured|grade|batch/i, BadgeCheck],
+  [/industrial|process|production|manufactur|commercial/i, Factory],
+  [/plastic|paint|coating|ink|rubber|textile|paper|suitable|application|use/i, FlaskConical],
+];
+
+function pickFeatureIcon(text) {
+  const rule = featureIconRules.find(([re]) => re.test(text));
+  return rule ? rule[1] : CheckCircle2;
+}
 const steps = [
   {
     icon: Send,
@@ -67,14 +104,12 @@ const stats = [
   { value: "B2B", label: "Industrial focus" },
 ];
 
-/* Shown under every product overview */
 const overviewNote =
   "This product is intended for industrial and commercial use. Performance can vary with formulation, processing conditions, dosage and the intended application, so we recommend testing a sample or trial batch before full-scale use. Before handling, please read the safety data sheet and any available technical information carefully. Store the material in its original, tightly closed packaging, protected from moisture, heat and direct sunlight, and keep it away from incompatible substances. Use suitable protective equipment and follow all applicable safety, transport and disposal regulations. Contact our team for guidance on grades, availability, packaging options, documentation, order quantities and delivery to your location.";
 
 const sectionTitle =
   "text-[24px] font-extrabold tracking-[-0.02em] text-[#102044] sm:text-[28px]";
 
-/* Decorative molecule image – edges only, never interactive */
 function Molecule({ className = "", delay = 0 }) {
   return (
     <div
@@ -115,7 +150,9 @@ export default function ProductDetail({ product, related = [] }) {
   const overviewRef = useRef(null);
   const featuresRef = useRef(null);
   const [shorterColumn, setShorterColumn] = useState(null);
-
+const features = (product.features?.length ? product.features : defaultFeatures).map(
+  (f) => (typeof f === "string" ? { text: f, icon: pickFeatureIcon(f) } : f)
+);
   // Overview vs key features: the shorter column sticks, the taller one scrolls
   useEffect(() => {
     const overview = overviewRef.current;
@@ -135,10 +172,8 @@ export default function ProductDetail({ product, related = [] }) {
     return () => observer.disconnect();
   }, []);
 
-  // Highlight the tab of the section currently being viewed
   useEffect(() => {
     const onScroll = () => {
-      // header (82px) + tab bar + a small buffer
       const offset = 170;
       let current = sections[0].id;
 
@@ -147,7 +182,6 @@ export default function ProductDetail({ product, related = [] }) {
         if (el && el.getBoundingClientRect().top <= offset) current = id;
       });
 
-      // at the very bottom, the last section may never reach the offset
       const atBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 2;
@@ -413,29 +447,54 @@ export default function ProductDetail({ product, related = [] }) {
               )} */}
             </div>
 
-            <div
-              ref={featuresRef}
-              className={`rounded-[20px] border border-[#dce6f2] bg-white p-6 shadow-[0_18px_40px_rgba(20,75,150,0.06)] ${
-                shorterColumn === "features" ? stickyColumn : ""
-              }`}
-            >
-              <h3 className="text-[18px] font-extrabold text-[#102044]">
-                Key features
-              </h3>
-              <ul className="mt-4 grid gap-3.5">
-                {(product.features || []).map((f) => (
-                  <li
-                    key={f}
-                    className="flex items-start gap-3 text-[15px] font-semibold leading-snug text-[#18315b]"
-                  >
-                    <span className="mt-0.5 grid h-5.5 w-5.5 shrink-0 place-items-center rounded-full bg-[#0866f5] text-white">
-                      <Check size={13} strokeWidth={3} />
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
+  <div
+  ref={featuresRef}
+  className={`overflow-hidden rounded-[20px] border border-[#dce6f2] bg-white shadow-[0_18px_40px_rgba(20,75,150,0.06)] ${
+    shorterColumn === "features" ? stickyColumn : ""
+  }`}
+>
+  <div className="flex items-center justify-between gap-3 border-b border-[#e8f0f9] px-6 py-5">
+    <div>
+      <h3 className="text-[19px] font-extrabold tracking-tight text-[#102044]">
+        Key features
+      </h3>
+      <p className="mt-0.5 text-[13px] text-[#687792]">
+        Why customers choose this product
+      </p>
+    </div>
+    <span className="rounded-full bg-[#eaf2ff] px-3 py-1 text-[12px] font-bold text-[#0866f5]">
+      {features.length} highlights
+    </span>
+  </div>
+
+  <ul className="divide-y divide-[#eef3fa]">
+    {features.map(({ icon: Icon, text }) => (
+      <li
+        key={text}
+        className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-[#f8fbff]"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#0866f5] transition-colors group-hover:bg-[#0866f5] group-hover:text-white">
+          <Icon size={20} strokeWidth={2} />
+        </span>
+        <span className="text-[15px] font-semibold leading-snug text-[#18315b]">
+          {text}
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <div className="flex items-center justify-between gap-3 border-t border-[#e8f0f9] bg-[#fafcff] px-6 py-4">
+    <span className="text-[13px] font-semibold text-[#687792]">
+      Need grade or packaging details?
+    </span>
+    <Link
+      href={quoteHref}
+      className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#0866f5] transition-colors hover:text-[#0a2e6e]"
+    >
+      Get a quote <ArrowRight size={15} />
+    </Link>
+  </div>
+</div>
           </div>
         </section>
 
