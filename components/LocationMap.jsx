@@ -5,7 +5,7 @@ export default function LocationMap() {
   return (
     <div className="overflow-hidden rounded-[18px] border border-[#dce6f2] bg-white shadow-[0_5px_20px_rgba(20,55,100,0.035)]">
       <iframe
-        title="Neelgiri Chemicals location"
+        title="Guruji Colours Enterprises location"
         src={`https://www.google.com/maps?q=${q}&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

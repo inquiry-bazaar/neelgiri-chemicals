@@ -9,13 +9,13 @@ import { company } from "@/lib/company";
 export const metadata = {
   metadataBase: new URL(company.website),
   title: {
-    default: "Neelgiri Chemicals | Titanium Dioxide, Resins, Stearates & Road Marking Materials",
-    template: "%s | Neelgiri Chemicals",
+    default: "Guruji Colours Enterprises | Titanium Dioxide, Resins, Stearates & Road Marking Materials",
+    template: "%s | Guruji Colours Enterprises",
   },
   description:
-    "Neelgiri Chemicals Pvt. Ltd. – ISO-certified supplier since 2004 of rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road marking paint, road marking machines and 280+ industrial raw materials. New Delhi, India.",
+    "Guruji Colours Enterprises – ISO-certified supplier since 2004 of rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road marking paint, road marking machines and 280+ industrial raw materials. New Delhi, India.",
   openGraph: {
-    siteName: "Neelgiri Chemicals",
+    siteName: "Guruji Colours Enterprises",
     type: "website",
   },
 };

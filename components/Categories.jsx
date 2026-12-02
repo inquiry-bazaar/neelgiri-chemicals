@@ -318,7 +318,7 @@ export default function Categories() {
           </h2>
 
           <p className="mt-4 max-w-[320px] text-[15px] leading-[1.65] text-[#52667d]">
-            From rutile titanium dioxide to road-marking materials – explore the full Neelgiri range across 8 product categories.
+            From rutile titanium dioxide to road-marking materials – explore the full Guruji Colours Enterprises range across 8 product categories.
           </p>
 
           <Link

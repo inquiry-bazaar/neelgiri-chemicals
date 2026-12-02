@@ -26,7 +26,7 @@ export function FlaskMark({ className = "h-11 w-11" }) {
 export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }) {
   return (
     <a href="/" className="flex item-center justify-center" >
-     <img src="/logo_.png" alt="Neelgiri" width={200} height={120} />
+     <img src="/logo_.png" alt="Guruji Colours Enterprises" width={200} height={120} />
     </a>
   );
 }

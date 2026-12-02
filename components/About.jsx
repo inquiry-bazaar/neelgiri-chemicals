@@ -66,7 +66,7 @@ export default function About() {
               className="mirror-card absolute left-[4%] top-[22%] z-0 h-[58%] w-[24%] drop-shadow-[0_14px_24px_rgba(10,40,80,0.16)]"
             >
               <div className="relative h-full w-full overflow-hidden" style={{ clipPath: "url(#shapeLeft)" }}>
-                <Img src={IMG_LEFT} alt="Neelgiri Chemicals plant" className="h-full w-full object-cover" />
+                <Img src={IMG_LEFT} alt="Guruji Colours Enterprises" className="h-full w-full object-cover" />
                 <MirrorShine delay={1.5} />
               </div>
             </motion.div>
@@ -141,7 +141,7 @@ export default function About() {
         <Reveal direction="up" delay={0.15} className="px-[5%] lg:px-0 lg:pl-[3%] lg:pr-[4%]">
           <span className="block h-[3px] w-10 rounded-full bg-brand-600" />
           <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-brand-900 lg:text-[2.2vw]">
-            About Neelgiri Chemicals
+            About Guruji Colours Enterprises
           </h2>
           <p className="mt-5 max-w-[460px] text-[14px] font-medium leading-[1.7] text-brand-900/85">
             <strong className="font-bold">{company.name}</strong> is a chemical solutions supplier of specialty

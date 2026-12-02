@@ -81,7 +81,7 @@ export default function CTA() {
                 Let&apos;s work together
               </p>
               <h3 className="font-serif text-[22px] font-semibold leading-tight md:text-[26px] lg:text-[30px]">
-                Ready to Partner with Neelgiri Chemicals?
+                Ready to Partner with Guruji Colours Enterprises?
               </h3>
               <p className="mt-1 text-[14px] text-white/85">
                 Let&apos;s build a cleaner, greener and more innovative future together.

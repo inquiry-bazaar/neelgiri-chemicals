@@ -41,7 +41,7 @@ export default function Hero() {
           className="max-w-[560px] lg:w-[44%] lg:max-w-none"
         >
           <h1 className="font-serif text-[34px] font-semibold leading-[1.1] text-brand-900 sm:text-[54px] lg:text-[clamp(40px,3.7vw,52px)]">
-            Neelgiri Chemicals
+            Guruji Colours Enterprises
             <br />
             <span className="text-brand-700">Powering a Cleaner Tomorrow</span>
           </h1>

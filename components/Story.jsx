@@ -7,7 +7,6 @@ import Magnetic from "./ui/Magnetic";
 const EASE = [0.16, 1, 0.3, 1];
 const FALLBACK_IMG = "/images/hero.png";
 
-/* Only milestones that can be backed by company sources (neelgirichemicals.com / IndiaMART). */
 const timeline = [
   {
     year: "2004",
@@ -619,7 +618,7 @@ export default function Story() {
               transition={{ delay: 0.25 }}
               className="mt-4 max-w-[400px] text-[15px] leading-relaxed text-ink/70"
             >
-              Operating since 2004, Neelgiri Chemicals has grown into an ISO-certified supplier of 280+ raw
+              Operating since 2004, Guruji Colours Enterprises has grown into an ISO-certified supplier of 280+ raw
               materials, driven by quality, reliability and customer success.
             </motion.p>
             <Magnetic className="mt-6">

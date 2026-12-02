@@ -12,7 +12,7 @@ import Reveal from "@/components/ui/Reveal";
 
 const faqs = [
   {
-    q: "What does Neelgiri Chemicals supply?",
+    q: "What does Guruji Colours Enterprises supply?",
     a: "Rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road-marking paint, road-marking machines, starch and a wide range of industrial raw materials – 280+ in total.",
     img: "/images/hero_1.png",
   },
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "How can I get a quote?",
-    a: "Click 'Get a Quote', call +91 87961 61378, WhatsApp us or email sales@NeelgiriChemicals.com with your requirement and our team will respond with pricing and availability.",
+    a: "Click 'Get a Quote', call +91 80482 66392, WhatsApp us or email gurujicolors@gmail.com with your requirement and our team will respond with pricing and availability.",
     img: "/images/fp.png",
   },
 ];
