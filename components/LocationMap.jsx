@@ -5,13 +5,13 @@ export default function LocationMap() {
   const q = encodeURIComponent(company.mapQuery);
 
   return (
-    <div className="relative overflow-hidden rounded-[18px] border border-[#dce6f2] bg-white shadow-[0_5px_20px_rgba(20,55,100,0.035)]">
+    <div className="relative overflow-hidden rounded-[18px] border border-[#dce6f2] bg-white shadow-[0_5px_20px_rgba(20,55,100,0.035)] m-4">
       <iframe
         title="Guruji Colours Enterprises location"
         src={`https://www.google.com/maps?q=${q}&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="h-[360px] w-full border-0"
+        className="h-[560px] w-full border-0"
       />
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${q}`}
