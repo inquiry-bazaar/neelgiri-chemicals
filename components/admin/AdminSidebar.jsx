@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { company } from "@/lib/company";
 import { LayoutDashboard, PlusCircle, ExternalLink, LogOut, Menu, X } from "lucide-react";
 
 const NAV = [
@@ -35,9 +36,9 @@ function Content({ pathname, onNavigate }) {
   return (
     <div className="flex h-full flex-col px-4 py-6">
       <Link href="/admin/blogs" onClick={onNavigate} className="mx-2 block w-fit rounded-xl bg-white px-4 py-2.5 shadow-sm">
-        <img src="/logo.webp" alt="Arya Industry" className="h-9 w-auto" />
+        <img src="/guru_tp.png" alt={company.name} className="h-9 w-auto" />
       </Link>
-      <p className="mx-2 mt-5 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-[#f5a623]">Blog admin</p>
+      <p className="mx-2 mt-5 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-brand-300">Blog admin</p>
 
       <nav className="mt-8 space-y-2">
         {NAV.map(({ href, label, icon: Icon, match }) => {
@@ -48,7 +49,7 @@ function Content({ pathname, onNavigate }) {
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`${base} ${active ? "bg-[#f5a623] text-[#0b1623] shadow-[0_10px_24px_rgba(245,166,35,0.35)]" : idle}`}
+              className={`${base} ${active ? "bg-brand-500 text-white shadow-[0_10px_24px_rgba(62,161,224,0.35)]" : idle}`}
             >
               <Icon size={20} strokeWidth={2} />
               {label}
@@ -81,13 +82,13 @@ export default function AdminSidebar() {
   return (
     <>
       {/* desktop */}
-      <aside className="sticky top-0 hidden h-screen w-[290px] shrink-0 bg-[#253970] text-white lg:block">
+      <aside className="sticky top-0 hidden h-screen w-[290px] shrink-0 bg-[#0e3a5d] text-white lg:block">
         <Content pathname={pathname} />
       </aside>
 
       {/* mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between bg-[#253970] px-4 py-3 text-white lg:hidden">
-        <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#f5a623]">Blog admin</span>
+      <div className="sticky top-0 z-30 flex items-center justify-between bg-[#0e3a5d] px-4 py-3 text-white lg:hidden">
+        <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-300">Blog admin</span>
         <button type="button" aria-label="Open menu" onClick={() => setOpen(true)} className="rounded-lg p-2 hover:bg-white/10">
           <Menu size={22} />
         </button>
@@ -97,7 +98,7 @@ export default function AdminSidebar() {
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} aria-hidden="true" />
-          <aside className="absolute inset-y-0 left-0 w-[290px] max-w-[85vw] bg-[#253970] text-white shadow-2xl">
+          <aside className="absolute inset-y-0 left-0 w-[290px] max-w-[85vw] bg-[#0e3a5d] text-white shadow-2xl">
             <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="absolute right-3 top-3 rounded-lg p-2 hover:bg-white/10">
               <X size={20} />
             </button>

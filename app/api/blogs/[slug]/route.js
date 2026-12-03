@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server"
-import { revalidatePath } from "next/cache"
 import { isAdmin } from "@/lib/auth"
 import db from "@/lib/db"
 import Blog from "@/models/Blogs"
@@ -41,9 +40,6 @@ export async function PUT(req, { params }) {
 
   if (data.imageFileId && data.imageFileId !== oldFileId) await deleteImage(oldFileId)
 
-  revalidatePath("/blogs")
-  revalidatePath(`/blogs/${slug}`)
-  revalidatePath(`/blogs/${blog.permalink}`)
   return NextResponse.json(blog)
 }
 
@@ -56,7 +52,5 @@ export async function DELETE(_req, { params }) {
   const blog = await Blog.findOneAndDelete({ permalink: slug })
   if (blog) await deleteImage(blog.imageFileId)
 
-  revalidatePath("/blogs")
-  revalidatePath(`/blogs/${slug}`)
   return NextResponse.json({ ok: true })
 }

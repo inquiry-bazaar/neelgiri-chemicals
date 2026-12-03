@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server"
-import { revalidatePath } from "next/cache"
 import { isAdmin } from "@/lib/auth"
 import db from "@/lib/db"
 import Blog from "@/models/Blogs"
@@ -29,7 +28,5 @@ export async function POST(req) {
   }
 
   const blog = await Blog.create(data)
-  revalidatePath("/blogs")
-  revalidatePath(`/blogs/${blog.permalink}`)
   return NextResponse.json(blog, { status: 201 })
 }

@@ -1,23 +1,27 @@
-
 import BlogPage from "@/components/BlogPage"
-import PageHero from "@/components/ui/PageHero";
+import PageHero from "@/components/ui/PageHero"
+import CTA from "@/components/CTA"
 
+export const dynamic = "force-dynamic"
 
-export const revalidate = 60
+export const metadata = {
+  title: "Blogs",
+  description:
+    "Articles, guides and updates on titanium dioxide, resins, stearates, road marking materials and industrial chemicals from Guruji Colours Enterprises.",
+}
 
 export default function Blogs() {
   return (
-    <main>
-    <PageHero
-            eyebrow="Who we are"
-            title="About"
-            highlight="Us"
-            description="Delivering quality, driving innovation and building trust – chemical solutions for industry, supplied from New Delhi since 2004."
-            bannerImage="/about_banner.png"
-          />
-      <BlogPage/>
-
-     
-    </main>
+    <div>
+      <PageHero
+        eyebrow="Insights & Updates"
+        title="Our"
+        highlight="Blogs"
+        description="Guides, product knowledge and industry updates from our chemical supply team in New Delhi."
+        bannerImage="/about_banner.png"
+      />
+      <BlogPage />
+      <CTA />
+    </div>
   )
 }

@@ -2,8 +2,9 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, CalendarDays, Clock } from "lucide-react"
 import { getBlog, thumb } from "@/lib/blogs"
+import { company } from "@/lib/company"
 
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 
 const plainText = (html = "") => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
 
@@ -12,9 +13,9 @@ export async function generateMetadata({ params }) {
   const blog = await getBlog(slug)
   if (!blog) return {}
   return {
-    title: blog.metaTitle || `${blog.title} | Arya Display Rack`,
+    title: blog.metaTitle || blog.title, // layout template appends the company name
     description: blog.metaDescription || plainText(blog.content).slice(0, 160),
-    openGraph: { images: [blog.image] },
+    openGraph: { title: blog.metaTitle || blog.title, siteName: company.name, images: [blog.image] },
   }
 }
 
@@ -29,9 +30,9 @@ export default async function BlogDetailPage({ params }) {
   const minutes = Math.max(1, Math.round(plainText(blog.content).split(" ").length / 200))
 
   return (
-    <main>
+    <div>
       {/* Hero: padded below the fixed navbar, extra bottom padding so the article card can overlap it */}
-      <section className="relative isolate flex min-h-[420px] items-end justify-center overflow-hidden bg-navy px-6 pb-32 pt-36 text-center text-white sm:min-h-[460px] sm:pt-40">
+      <section className="relative isolate flex min-h-[420px] items-end justify-center overflow-hidden bg-brand-900 px-6 pb-32 pt-36 text-center text-white sm:min-h-[460px] sm:pt-40">
         <img
           src={thumb(blog.image, 1600)}
           alt=""
@@ -40,17 +41,12 @@ export default async function BlogDetailPage({ params }) {
           className="absolute inset-0 -z-[2] h-full w-full object-cover object-center"
         />
         <div
-          className="absolute inset-0 -z-[1] bg-[linear-gradient(180deg,rgba(10,26,63,0.7)_0%,rgba(10,26,63,0.88)_100%)]"
-          aria-hidden="true"
-        />
-        {/* Light fade so the transparent fixed navbar stays readable over the dark photo */}
-        <div
-          className="absolute inset-x-0 top-0 -z-[1] h-44 bg-gradient-to-b from-white from-60% to-transparent"
+          className="absolute inset-0 -z-[1] bg-[linear-gradient(180deg,rgba(10,22,40,0.7)_0%,rgba(10,22,40,0.9)_100%)]"
           aria-hidden="true"
         />
 
         <div className="mx-auto w-full max-w-[860px]">
-          <p className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-[#f9c32f]">
+          <p className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-brand-300">
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="h-4 w-4" aria-hidden="true" /> {date}
             </span>
@@ -64,7 +60,7 @@ export default async function BlogDetailPage({ params }) {
         </div>
       </section>
 
-      <article className="relative z-10 mx-auto -mt-20 mb-16 w-full max-w-full px-4">
+      <article className="container-x relative z-10 -mt-20 mb-16">
         <div className="rounded-[28px] bg-white p-6 shadow-[0_18px_50px_rgba(15,40,90,0.14)] md:p-12">
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
             <div className="md:sticky md:top-28 md:self-start">
@@ -79,15 +75,15 @@ export default async function BlogDetailPage({ params }) {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
-            <Link href="/blogs" className="inline-flex items-center gap-2 font-semibold text-navy hover:text-brand-600">
+            <Link href="/blogs" className="inline-flex items-center gap-2 font-semibold text-brand-900 hover:text-brand-600">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to all blogs
             </Link>
-            <Link href="/contact" className="btn-orange">
+            <Link href="/contact" className="btn-primary">
               Get a quote
             </Link>
           </div>
         </div>
       </article>
-    </main>
+    </div>
   )
 }
