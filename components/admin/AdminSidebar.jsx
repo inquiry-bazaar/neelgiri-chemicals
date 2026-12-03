@@ -36,7 +36,7 @@ function Content({ pathname, onNavigate }) {
   return (
     <div className="flex h-full flex-col px-4 py-6">
       <Link href="/admin/blogs" onClick={onNavigate} className="mx-2 block w-fit rounded-xl bg-white px-4 py-2.5 shadow-sm">
-        <img src="/guru_ji_new_logo.png" alt={company.name} className="h-9 w-auto" />
+        <img src="/gt.png" alt={company.name} className="h-9 w-auto" />
       </Link>
       <p className="mx-2 mt-5 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-brand-300">Blog admin</p>
 

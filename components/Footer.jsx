@@ -85,7 +85,7 @@ export default function Footer() {
             {/* Brand */}
             <div>
               <div className="inline-block h-40">
-                <img src="/guru_ji_new_logo.png" alt="Guruji Colours Enterprises" width={200} height={120} />
+                <img src="/gt.png" alt="Guruji Colours Enterprises" width={200} height={120} />
               </div>
               <p className="mt-4 max-w-[280px] text-[14px] leading-relaxed text-slate-600">
                 Since 2004, Guruji Colours Enterprises has been an ISO-certified manufacturer delivering reliable, high-quality chemical solutions with a focus on innovation and customer value.

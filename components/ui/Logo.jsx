@@ -37,7 +37,7 @@ export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }
   return (
     <a href="/" className="flex items-center gap-3">
       <img
-        src="/guru_ji_new_logo.png"
+        src="/gt.png"
         alt="Guruji Colours Enterprises logo"
         width={100}
         height={50}
