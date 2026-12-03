@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
-import { company, yearsInBusiness } from "@/lib/company";
+import { Facebook, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { company } from "@/lib/company";
 import { categories } from "@/lib/products";
 
 const quick = [
@@ -36,7 +36,7 @@ const socials = [
 
 const contacts = [
   { icon: Phone, text: company.phone, href: `tel:${company.phoneHref}` },
-  { icon: WhatsApp, text: company.phoneAlt, href: `https://wa.me/+918048266392` },
+  { icon: WhatsApp, text: company.phoneAlt, href: `https://wa.me/+918287326940` },
   { icon: Mail, text: company.email, href: `mailto:${company.email}` },
   {
     icon: MapPin,
@@ -85,7 +85,7 @@ export default function Footer() {
             {/* Brand */}
             <div>
               <div className="inline-block h-40">
-                <img src="/guru_tp.png" alt="Guruji Colours Enterprises" width={200} height={120} />
+                <img src="/guru_ji_new_logo.png" alt="Guruji Colours Enterprises" width={200} height={120} />
               </div>
               <p className="mt-4 max-w-[280px] text-[14px] leading-relaxed text-slate-600">
                 Since 2004, Guruji Colours Enterprises has been an ISO-certified manufacturer delivering reliable, high-quality chemical solutions with a focus on innovation and customer value.

@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "How can I get a quote?",
-    a: "Click 'Get a Quote', call +91 80482 66392, WhatsApp us or email gurujicolors@gmail.com with your requirement and our team will respond with pricing and availability.",
+    a: "Click 'Get a Quote', call +91 82873 26940, WhatsApp us or email gurujicoloursenterprises@gmail.com with your requirement and our team will respond with pricing and availability.",
     img: "/images/fp.png",
   },
 ];
