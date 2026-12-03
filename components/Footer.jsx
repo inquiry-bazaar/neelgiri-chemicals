@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { company, yearsInBusiness } from "@/lib/company";
 import { categories } from "@/lib/products";
 
@@ -30,8 +30,7 @@ const productLinks = categories.map((c) => ({
 
 const socials = [
   { icon: Facebook, label: "Facebook", href: company.socials.facebook },
-  { icon: Instagram, label: "Instagram", href: company.socials.instagram },
-  { icon: Youtube, label: "YouTube", href: company.socials.youtube },
+  { icon: Twitter, label: "YouTube", href: company.socials.youtube },
   { icon: Linkedin, label: "LinkedIn", href: company.socials.linkedin },
 ];
 
