@@ -31,7 +31,6 @@ export default async function BlogDetailPage({ params }) {
 
   return (
     <div>
-      {/* Hero: padded below the fixed navbar, extra bottom padding so the article card can overlap it */}
       <section className="relative isolate flex min-h-[420px] items-end justify-center overflow-hidden bg-brand-900 px-6 pb-32 pt-36 text-center text-white sm:min-h-[460px] sm:pt-40">
         <img
           src={thumb(blog.image, 1600)}

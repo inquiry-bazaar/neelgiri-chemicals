@@ -1,6 +1,7 @@
 import BlogPage from "@/components/BlogPage"
 import PageHero from "@/components/ui/PageHero"
 import CTA from "@/components/CTA"
+import LocationMap from "@/components/LocationMap"
 
 export const dynamic = "force-dynamic"
 
@@ -21,6 +22,7 @@ export default function Blogs() {
         bannerImage="/about_banner.png"
       />
       <BlogPage />
+      <LocationMap/>
       <CTA />
     </div>
   )
