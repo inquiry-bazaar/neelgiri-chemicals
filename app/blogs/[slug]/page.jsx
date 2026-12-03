@@ -67,7 +67,7 @@ export default async function BlogDetailPage({ params }) {
               <img
                 src={thumb(blog.image, 900)}
                 alt={blog.title}
-                className="w-full rounded-2xl object-cover shadow-[0_10px_30px_rgba(15,40,90,0.15)] md:max-h-[calc(100svh-8rem)]"
+                className="w-full rounded-2xl object-contain shadow-[0_10px_30px_rgba(15,40,90,0.15)] md:max-h-[calc(100svh-8rem)]"
               />
             </div>
 
