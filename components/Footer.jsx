@@ -10,6 +10,7 @@ const quick = [
   { label: "About Us", href: "/about" },
   { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
+  { label: "Blogs", href: "/blogs" },  
 ];
 const WhatsApp = () => (
   <svg
