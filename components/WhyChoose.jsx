@@ -200,7 +200,7 @@ export default function WhyChoose() {
                     <span className="h-2 w-2 rounded-full bg-[#d6c17b]" />
                     Science · Quality · Innovation
                   </div>
-                  <p className="mt-2 font-serif text-xl">
+                  <p className="mt-2 font-serif text-lg">
                     Excellence in every formulation.
                   </p>
                 </div>
