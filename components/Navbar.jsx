@@ -32,9 +32,9 @@ const links = [
   { label: "Products", id: "products", link: "/products", dropdown: true },
   { label: "About Us", id: "about", link: "/about" },
   { label: "Contact", id: "contact", link: "/contact" },
+  { label: "Blogs", id: "blog", link: "/blogs" },  
 ];
 
-// Change these two helpers if your routes are different.
 const categoryHref = (category) =>
   `/products?category=${encodeURIComponent(category.slug)}`;
 const productHref = (product, category) =>
