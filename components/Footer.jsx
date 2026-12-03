@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
-import Logo from "@/components/ui/Logo";
 import { company, yearsInBusiness } from "@/lib/company";
 import { categories } from "@/lib/products";
 
