@@ -17,7 +17,7 @@ export default function Hero() {
     >
       {/* Background image */}
       <Img
-        src="/images/hero_1.png"
+        src="/hero_2.png"
         alt="Chemical plant with titanium dioxide and pigment powders"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
       />
