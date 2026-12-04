@@ -234,7 +234,7 @@ export default function FeaturedProducts() {
                   <f.icon className="h-7 w-7" strokeWidth={1.6} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[17px] font-semibold leading-[1.15] text-[#12295a]">{f.title}</p>
+                  <p className="text-[17px] font-semibold leading-[1.15] text-[#12295a] mb-4">{f.title}</p>
                   <p className="mt-1.5 text-[12.5px] leading-snug text-[#5b6b85]">{f.text}</p>
                 </div>
               </motion.div>
