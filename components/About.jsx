@@ -140,10 +140,10 @@ export default function About() {
 
         <Reveal direction="up" delay={0.15} className="px-[5%] lg:px-0 lg:pl-[3%] lg:pr-[4%]">
           <span className="block h-[3px] w-10 rounded-full bg-brand-600" />
-          <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-brand-900 lg:text-[2.2vw]">
+          <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-brand-900 lg:text-[2.2vw] mb-8">
             About Guruji Colours Enterprises
           </h2>
-          <p className="mt-5 max-w-[460px] text-[14px] font-medium leading-[1.7] text-brand-900/85">
+          <p className="mt-5 max-w-[460px] text-[14px] font-medium leading-[1.7] text-brand-900/85 mb-8">
             <strong className="font-bold">{company.name}</strong> is a chemical solutions supplier of specialty
             chemicals, industrial minerals, performance additives and customised raw materials. Operating since{" "}
             {company.founded}, we serve paint, plastics, adhesives, rubber and road-construction customers from New Delhi.
@@ -163,7 +163,7 @@ export default function About() {
                       <Icon className="h-5 w-5" strokeWidth={2} />
                     </span>
 
-                    <h3 className="relative mt-3 text-[13px] font-bold leading-snug text-brand-900">{f.title}</h3>
+                    <h3 className="relative mt-3 text-[13px] font-bold leading-snug text-brand-900 mb-4">{f.title}</h3>
                     <p className="relative mt-1 text-[11.5px] leading-[1.55] text-brand-900/70">{f.text}</p>
                   </div>
                 </Reveal>
@@ -171,9 +171,9 @@ export default function About() {
             })}
           </div>
 
-          <Link href="/about" className="btn-primary mt-8 !rounded-full !bg-brand-900 !px-6 !py-3 !text-[12px]">
-            Know More About Us <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+<Link href="/about" className="btn-primary mt-8 !gap-3 !rounded-full !bg-brand-900 !px-9 !py-4 !text-[16px]">
+  Know More About Us <ArrowRight className="h-5 w-5" />
+</Link>
         </Reveal>
       </div>
     </section>

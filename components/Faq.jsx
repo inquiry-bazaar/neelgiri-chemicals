@@ -71,7 +71,7 @@ export default function Faq() {
                 Got <em className="font-medium italic text-[#c8921f]">Questions?</em>
               </h2>
 
-              <p className="mt-2 max-w-[400px] text-[15px] leading-relaxed text-[#5b6b85]">
+              <p className="mt-4 max-w-[400px] text-[15px] leading-relaxed text-[#5b6b85]">
                 Find quick answers to your most common queries.
               </p>
 

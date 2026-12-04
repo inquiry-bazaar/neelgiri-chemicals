@@ -215,7 +215,7 @@ export default function Industries() {
 
       <div className="mx-auto max-w-[1640px] px-[4%] lg:px-[5%]">
         <div className="mx-auto max-w-[900px] text-center">
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex items-center justify-center gap-4 mb-8">
             <span className="hidden h-px w-24 bg-gradient-to-r from-transparent to-[#c3d5ee] sm:block sm:w-40 lg:w-56" />
             <span className="inline-flex items-center gap-2.5 rounded-full border border-[#d3e3f8] bg-[#e4effc] px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#1456c8] shadow-[0_6px_18px_rgba(40,110,220,0.10)]">
               <Factory className="h-5 w-5" strokeWidth={1.8} />
@@ -224,7 +224,7 @@ export default function Industries() {
             <span className="hidden h-px w-24 bg-gradient-to-l from-transparent to-[#c3d5ee] sm:block sm:w-40 lg:w-56" />
           </div>
 
-          <h2 className="mt-6 font-serif text-[34px] font-bold leading-[1.1] tracking-tight text-[#0a2a5e] sm:text-[44px] lg:text-[54px]">
+          <h2 className="mt-6 font-serif text-[34px] font-bold leading-[1.1] tracking-tight text-[#0a2a5e] sm:text-[44px] lg:text-[54px] mb-8">
             One Supplier for{" "}
             <span className="relative inline-block italic text-[#1456c8]">
               Every Formulation
@@ -239,7 +239,7 @@ export default function Industries() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-[560px] text-[16px] leading-relaxed text-[#43557a] sm:text-[17px]">
+          <p className="mx-auto mt-6 max-w-[560px] text-[16px] leading-relaxed text-[#43557a] sm:text-[17px] mb-6">
             From paints to plastics, we provide high-performance raw materials that power industries across diverse
             sectors.
           </p>
@@ -289,7 +289,7 @@ export default function Industries() {
           </Link>
         </div>
 
-        <div className="mt-5 overflow-hidden rounded-[40px] border border-white/80 bg-gradient-to-br from-[#f7faff] via-[#e9f2fd] to-[#dcebfb] p-5 shadow-[0_20px_60px_rgba(40,110,220,0.14)] sm:p-6 lg:p-7">
+<div className="mt-10 overflow-hidden rounded-[40px] border border-white/80 bg-white/30 p-5 backdrop-blur-md sm:p-6 lg:p-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -322,14 +322,13 @@ export default function Industries() {
                     </li>
                   ))}
                 </ul>
-
-                <Link
-                  href={active.cta.href}
-                  className="mt-6 inline-flex items-center gap-3 rounded-full bg-[#0a2a6c] px-8 py-3 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(10,42,108,0.35)] transition-colors hover:bg-[#123f91]"
-                >
-                  {active.cta.label}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+<Link
+  href={active.cta.href}
+  className="mt-6 inline-flex items-center gap-3 rounded-full bg-[#0a2a6c] px-10 py-4 text-[17px] font-semibold text-white shadow-[0_12px_28px_rgba(10,42,108,0.35)] transition-colors hover:bg-[#123f91]"
+>
+  {active.cta.label}
+  <ArrowRight className="h-5 w-5" />
+</Link>
               </div>
 
               {/* Middle: animated image */}

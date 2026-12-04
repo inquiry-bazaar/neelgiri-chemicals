@@ -187,7 +187,7 @@ export default function FeaturedProducts() {
               <em className="block whitespace-nowrap font-medium italic text-[#c8921f]">Every Industry</em>
             </h2>
 
-            <p className="mt-6 max-w-[420px] text-[16px] leading-relaxed text-[#5b6b85] lg:text-[17px]">
+            <p className="mt-10 max-w-[420px] text-[16px] leading-relaxed text-[#5b6b85] lg:text-[17px]">
               Rutile titanium dioxide, resins, stearates, glass beads and road-marking materials – supplied from New Delhi since 2004.
             </p>
 
@@ -244,7 +244,7 @@ export default function FeaturedProducts() {
 
         {/* ---------- Product carousel ---------- */}
         <div
-          className="relative mt-6 lg:mt-3"
+          className="relative mt-6 lg:py-8"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >

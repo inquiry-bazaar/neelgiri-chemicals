@@ -295,7 +295,7 @@ export default function Categories() {
       <Molecule className="pointer-events-none absolute -top-2 right-[-30px] hidden w-[420px] opacity-50 lg:block" flip />
       <Molecule className="pointer-events-none absolute -bottom-4 -left-16 hidden w-[300px] opacity-40 lg:block" />
 
-      <div className="relative mx-auto grid max-w-[1760px] items-center gap-10 px-[5%] lg:grid-cols-[22%_1fr] lg:gap-4 lg:px-[2%]">
+      <div className="relative mx-auto grid max-w-[1760px] items-center gap-10 px-[5%] lg:grid-cols-[22%_1fr] lg:gap-4 lg:px-[2%] lg:py-[2%]">
         <Reveal direction="left" className="lg:pl-2">
           <span className="inline-flex items-center gap-2.5 rounded-full bg-brand-100 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#0e3a5d]">
             <span className="h-2 w-2 rounded-full bg-brand-700" />
@@ -303,7 +303,7 @@ export default function Categories() {
           </span>
 
           <h2
-            className="mt-5 text-[38px] leading-[1.05] text-black-800 sm:text-[44px] lg:text-[clamp(30px,2.5vw,42px)]"
+            className="mt-8 text-[38px] leading-[1.05] text-black-800 sm:text-[44px] lg:text-[clamp(30px,2.5vw,42px)] lg:mb-10"
             style={{ fontWeight: 500 }}
           >
             Diverse Solutions

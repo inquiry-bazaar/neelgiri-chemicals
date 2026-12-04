@@ -120,10 +120,7 @@ export default function WhyChoose() {
 
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[4%]">
 
-        {/* Main layout */}
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.9fr_1.12fr] lg:gap-7 xl:gap-10">
-
-          {/* LEFT: Heading and CTA */}
           <Reveal direction="left" className="relative z-10">
             <div className="max-w-[510px]">
 
@@ -132,7 +129,7 @@ export default function WhyChoose() {
                 Why Choose Guruji Colours Enterprises?
               </span>
 
-              <h2 className="mt-7 font-serif text-[39px] font-medium leading-[1.08] tracking-[-0.045em] text-[#0f2a5c] sm:text-5xl xl:text-[4.05vw]">
+              <h2 className="mt-14 font-serif text-[39px] font-medium leading-[1.08] tracking-[-0.045em] text-[#0f2a5c] sm:text-5xl xl:text-[4.05vw]">
                 Your Trusted
                 <br />
                 Partner in

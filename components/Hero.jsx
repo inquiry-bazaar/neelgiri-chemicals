@@ -40,13 +40,13 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="max-w-[560px] lg:w-[44%] lg:max-w-none"
         >
-          <h1 className="font-serif text-[34px] font-semibold leading-[1.1] text-brand-900 sm:text-[54px] lg:text-[clamp(40px,3.7vw,52px)]">
+          <h1 className="font-serif text-[34px] font-semibold leading-[1.1] text-brand-900 sm:text-[54px] lg:text-[clamp(40px,3.7vw,52px)] mb-8">
             Guruji Colours Enterprises
             <br />
-            <span className="text-brand-700">Powering a Cleaner Tomorrow</span>
+            <span className="text-brand-700 mb-8">Powering a Cleaner Tomorrow</span>
           </h1>
 
-          <p className="mt-6 max-w-[470px] text-[18px] leading-[1.6] text-brand-900/90">
+          <p className="mt-6 max-w-[470px] text-[18px] leading-[1.6] text-brand-900/90 mb-12">
             Rutile titanium dioxide, resins, stearates, glass beads and road-marking materials –
             ISO-certified supply to industry since 2004.
           </p>
