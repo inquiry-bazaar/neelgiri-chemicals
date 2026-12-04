@@ -93,7 +93,7 @@ export default function CTA() {
           <button
             type="button"
             onClick={() => setQuoteOpen(true)}
-            className="btn-primary relative z-10 cursor-pointer bg-brand-500 !rounded-full !px-8 !py-4 !text-[17px]"
+            className="btn-primary relative z-10 cursor-pointer bg-brand-800 !rounded-full !px-8 !py-4 !text-[17px]"
           >
             Get a Quote <ArrowRight className="h-4 w-4" />
           </button>

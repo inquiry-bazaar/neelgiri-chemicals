@@ -242,7 +242,6 @@ export default function FeaturedProducts() {
           </div>
         </div>
 
-        {/* ---------- Product carousel ---------- */}
         <div
           className="relative mt-6 lg:py-8"
           onMouseEnter={() => setPaused(true)}

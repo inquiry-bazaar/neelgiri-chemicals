@@ -321,7 +321,7 @@ export default function Categories() {
 
           <Link
             href="/products"
-            className="group mt-6 inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] bg-brand-500" 
+            className="group mt-6 inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] bg-brand-800" 
           >
             Explore All Categories
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0e3a5d] transition group-hover:translate-x-0.5">

@@ -57,7 +57,7 @@ export default function ContactPage() {
             {channels.map(({ icon: Icon, label, value, href, external }) => {
               const body = (
                 <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#0866f5]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b]">
                     <Icon size={20} />
                   </span>
                   <span className="min-w-0">
@@ -91,7 +91,7 @@ export default function ContactPage() {
             })}
 
             <div className="flex items-start gap-3 rounded-[15px] border border-[#dce9fb] bg-[linear-gradient(145deg,#f1f7ff,#e5efff)] p-5">
-              <Clock size={20} className="mt-0.5 shrink-0 text-[#0866f5]" />
+              <Clock size={20} className="mt-0.5 shrink-0 text-[#154f7b]" />
               <p className="text-[12px] leading-[1.7] text-[#52627e]">
                 Need a quick answer? WhatsApp is the fastest way to reach us.
                 Include the grade, quantity and delivery location in your enquiry.

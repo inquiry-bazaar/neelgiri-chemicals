@@ -186,7 +186,7 @@ export default function VisionMission() {
           <h1 className="mt-5 text-[42px] font-extrabold leading-[1.02] tracking-tight text-ink sm:text-[54px] lg:text-[64px]">
             <HeadLine>
               Our{" "}
-              <span className="bg-brand-500 bg-clip-text text-transparent">
+              <span className="bg-brand-800 bg-clip-text text-transparent">
                 Vision
               </span>
             </HeadLine>
