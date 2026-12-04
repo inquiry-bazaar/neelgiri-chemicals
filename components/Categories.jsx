@@ -21,10 +21,8 @@ import Img from "@/components/ui/Img";
 import { categories, categoryCoverImages } from "@/lib/products";
 
 
-const GREEN_700 = "#a9d6f7";
 const GOLD = "#d8b568";
 const WHITE = "#ffffff";
-const SERIF = '"Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif';
 
 const ICONS = {
   atom: Atom,

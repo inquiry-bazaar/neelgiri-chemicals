@@ -25,7 +25,6 @@ export function FlaskMark({ className = "h-11 w-11" }) {
 
 
 export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }) {
-  const textColor = variant === "light" ? "text-white" : "text-brand-800";
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -34,22 +33,19 @@ export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const textColor = variant === "light" || scrolled ? "text-white" : "text-brand-800";
+
   return (
-    <a href="/" className="flex items-center gap-3">
+    <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
       <img
         src="/gt.png"
         alt="Guruji Colours Enterprises logo"
-        width={100}
-        height={50}
-        className={className}
+        className={`shrink-0 object-contain ${className}`}
       />
-      <span className={`relative flex items-center gap-1 py-1 text-[15px] xl:text-[16px] font-semibold transition-colors ${
-          scrolled
-            ? "text-white"
-            : "text-brand-500 hover:text-brand-800"
-        }`}>
-        Guruji Colours Enterprises
-      </span>
-    </a>
+   <span className="brand-name">
+  Guruji <span className="brand-name-accent">Colours Enterprises</span>
+</span>
+    </Link>
   );
 }

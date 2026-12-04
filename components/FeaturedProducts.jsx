@@ -20,13 +20,21 @@ const MOLECULE_IMAGE = "/images/molecule.png";
 
 /* Hand-picked products shown in the carousel (all have photos). */
 const FEATURED = [
-  "dawn-r2195-road-marking-titanium-dioxide",
-  "hot-applied-road-marking-paint",
-  "insta-reflecto-bs6088b-road-marking-glass-beads",
-  "c9-aromatic-hydrocarbon-resin",
-  "fusion-grade-zinc-stearate",
-  "650-kg-fully-automatic-road-marking-machine",
+  "tr92-venator-titanium-dioxide",
+  "organic-pigment-powder",
+  "cabot-monarch-1300-carbon-black",
+  "rutile-titanium-dioxide-powder",
+  "pda-1000-titanium-dioxide-anatase-grade",
+  "red-iron-oxide-powder",
+  "dupont-titanium-dioxide-r104",
+  "sudarshan-pigment-powders",
+  "carbon-black-powder",
+  "zinc-oxide-powder",
+  "orange-pigment-powder",
+  "green-chrome-oxide-powder",
 ];
+
+const PER_SET = 4; // cards shown at a time
 
 const featured = FEATURED.map(getProductBySlug)
   .filter(Boolean)
@@ -96,7 +104,7 @@ function HeroArt() {
           alt="Chemical powders, laboratory glassware and molecules"
           animate={{ scale: [1.04, 1.08, 1.04] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-0 h-full w-full object-fill"
+          className="absolute inset-0 h-full w-full object-cover"
           style={{ WebkitMaskImage: edgeFade, maskImage: edgeFade }}
         />
         <div className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_50px_rgba(255,255,255,0.7)]" />
@@ -131,10 +139,14 @@ export default function FeaturedProducts() {
   const [paused, setPaused] = useState(false);
   const total = featured.length;
 
+  // the set of cards that contains the active one
+  const start = Math.floor(active / PER_SET) * PER_SET;
+  const visible = featured.slice(start, start + PER_SET);
+
   const go = (d) => setActive((a) => (a + d + total) % total);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || total === 0) return;
     const t = setInterval(() => setActive((a) => (a + 1) % total), 5000);
     return () => clearInterval(t);
   }, [paused, total]);
@@ -230,7 +242,7 @@ export default function FeaturedProducts() {
           </div>
         </div>
 
-        {/* ---------- Category carousel ---------- */}
+        {/* ---------- Product carousel ---------- */}
         <div
           className="relative mt-6 lg:mt-3"
           onMouseEnter={() => setPaused(true)}
@@ -246,7 +258,8 @@ export default function FeaturedProducts() {
             </button>
 
             <div className="flex min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-2 [scrollbar-width:none] lg:overflow-visible">
-              {featured.map((c, i) => {
+              {visible.map((c, index) => {
+                const i = start + index;
                 const isActive = i === active;
                 return (
                   <motion.button
@@ -254,16 +267,16 @@ export default function FeaturedProducts() {
                     layout
                     onClick={() => (isActive ? router.push(c.href) : setActive(i))}
                     transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                    className={`group relative h-[260px] shrink-0 overflow-hidden rounded-[30px] text-left ${
+                    className={`group relative h-[360px] shrink-0 overflow-hidden rounded-[30px] text-left lg:h-[400px] lg:min-w-0 ${
                       isActive
-                        ? "w-[380px] shadow-[0_26px_50px_-16px_rgba(30,80,180,0.65)] ring-2 ring-[#d6b65f] lg:w-auto lg:flex-[1.6]"
-                        : "w-[240px] border border-[#dbe6f5] shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)] lg:w-auto lg:flex-1"
+                        ? "w-[420px] max-w-[80vw] shadow-[0_26px_50px_-16px_rgba(30,80,180,0.65)] ring-2 ring-[#d6b65f] lg:w-auto lg:max-w-none lg:flex-[1.6]"
+                        : "w-[280px] border border-[#dbe6f5] shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)] lg:w-auto lg:flex-1"
                     }`}
                   >
                     <Img
                       src={c.img}
                       alt={c.name}
-                      className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                      className="absolute inset-0 h-full w-full object-contain transition duration-700 group-hover:scale-110"
                     />
                     <div
                       className={`absolute inset-0 ${
@@ -273,32 +286,32 @@ export default function FeaturedProducts() {
                       }`}
                     />
 
-                    <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[12px] font-semibold tracking-[0.15em] text-white backdrop-blur-md">
+                    <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-brand-600 px-3 py-1 text-[12px] font-semibold tracking-[0.15em] text-white backdrop-blur-md">
                       {String(i + 1).padStart(2, "0")}
                     </span>
 
                     <span
                       className={`absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full transition-colors ${
                         isActive
-                          ? "bg-white text-[#0a2e6e]"
-                          : "border border-white/40 bg-white/20 text-white backdrop-blur-md group-hover:bg-white group-hover:text-[#0a2e6e]"
+                          ? "bg-brand-600 text-[#0a2e6e] text-white"
+                          : "border border-white/40 bg-brand-900 text-white backdrop-blur-md group-hover:bg-white group-hover:text-[#0a2e6e]"
                       }`}
                     >
-                      <ArrowRight className="h-5 w-5" />
+                      <ArrowRight className="h-5 w-5 " />
                     </span>
 
                     <div className="absolute inset-x-5 bottom-5">
                       <div className={`mb-3 h-[2px] rounded-full bg-[#d6b86b] ${isActive ? "w-14" : "w-8"}`} />
                       <p
                         className={`whitespace-pre-line font-serif font-semibold leading-[1.1] text-white ${
-                          isActive ? "text-[24px]" : "text-[18px]"
+                          isActive ? "text-[28px]" : "text-[21px]"
                         }`}
                       >
                         {c.name}
                       </p>
                       {isActive && (
                         <>
-                          <p className="mt-2 max-w-[300px] text-[13.5px] leading-snug text-white/80">
+                          <p className="mt-2 max-w-[300px] text-[14.5px] leading-snug text-white/80">
                             {c.desc}
                           </p>
                           <p className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#e6c778]">

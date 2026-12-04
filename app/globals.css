@@ -103,3 +103,57 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .mirror-sweep { animation: none; }
 }
+
+
+.logo-box {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.logo-box img {
+  width: auto;
+  height: 64px;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .logo-box img {
+    max-width: 280px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .logo-box img {
+    height: 84px;
+  }
+}
+
+
+
+.brand-name {
+  max-width: 160px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0b1f55; /* navy */
+  transition: color 0.2s ease;
+}
+
+.brand-name-accent {
+  color: #a87408; /* gold, darkened for readability */
+}
+
+@media (min-width: 640px) {
+  .brand-name {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .brand-name {
+    max-width: none;
+    font-size: 18px;
+  }
+}

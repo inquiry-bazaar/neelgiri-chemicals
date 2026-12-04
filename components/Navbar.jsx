@@ -102,12 +102,14 @@ export default function Navbar() {
       onMouseLeave={() => setMega(false)}
       className={`sticky top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-gradient-to-r from-[#0a1628]/95 via-[#132337]/90 to-[#1a2f4a]/85 shadow-[0_8px_32px_-12px_rgba(10,22,40,0.6)] backdrop-blur-xl border-b border-white/10"
+          ? "background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 50%, #faf5ff 100%); shadow-[0_8px_32px_-12px_rgba(10,22,40,0.6)] backdrop-blur-xl border-b border-white/10"
           : "bg-white backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-[82px] max-w-full items-center justify-between px-[5%] lg:px-[7%]">
-        <Logo />
+   <div className="mx-auto flex h-[84px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[7%]">
+<div className="logo-box">
+  <Logo />
+</div>
 
         <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
           {links.map((l) => {
@@ -125,8 +127,8 @@ export default function Navbar() {
                 className={`relative flex items-center gap-1 py-1 text-[15px] xl:text-[16px] font-semibold transition-colors ${
                   scrolled
                     ? highlighted
-                      ? "text-white"
-                      : "text-white/85 hover:text-white"
+                      ? "text-black-800"
+                      : "text-brand-800 hover:text-black/50"
                     : highlighted
                     ? "text-[#0866f5]"
                     : "text-brand-500 hover:text-brand-800"
@@ -198,7 +200,7 @@ export default function Navbar() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="pointer-events-none absolute inset-x-0 top-full hidden lg:block"
           >
-            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-120px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-[#dce6f2] bg-white p-6 shadow-[0_24px_60px_rgba(21,79,123,0.22)]">
+            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-[#dce6f2] bg-white p-6 shadow-[0_24px_60px_rgba(21,79,123,0.22)]">
               <div className="grid h-full grid-cols-[300px_minmax(0,1fr)] gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
                 {/* Categories */}
                 <div className="min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-[#dce6f2] bg-[#f3f8fd] p-4 [scrollbar-color:#9cc4e4_transparent] [scrollbar-width:thin]">
@@ -355,7 +357,7 @@ export default function Navbar() {
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#0a1628]/95 via-[#132337]/95 to-[#1a2f4a]/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="flex max-h-[calc(100dvh-82px)] flex-col gap-1 overflow-y-auto px-5 py-4">
+            <div className="flex max-h-[calc(100dvh-84px)] flex-col gap-1 overflow-y-auto px-5 py-4">
               {links.map((l, i) => {
                 const current = isActive(pathname, l.link);
                 return (
