@@ -33,8 +33,8 @@ export default function ProductPage({ params }) {
     <>
      <PageHero
             eyebrow="Chemicals & Materials"
-            title="Our"
-            highlight="Products"
+            title={product.name}
+            highlight=""
             description="Titanium dioxide, road-marking materials, resins, stearates and more – ISO-certified supply for paint, plastics, adhesives, rubber and infrastructure."
             bannerImage="/images/hero_1.png"
           />

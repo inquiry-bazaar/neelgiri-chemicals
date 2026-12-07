@@ -66,16 +66,18 @@ export default function PageHero({
           </div>
         )}
 
-        <h1 className="text-[52px] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#102044] sm:text-[68px] lg:text-[76px]">
-          {title}{" "}
-          {highlight && <span className="text-[#154f7b]">{highlight}</span>}
-        </h1>
+      <div className="max-w-[680px]">
+  <h1 className="text-balance text-[52px] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#102044] sm:text-[68px] lg:text-[76px]">
+    {title}{" "}
+    {highlight && <span className="text-[#154f7b]">{highlight}</span>}
+  </h1>
 
-        {description && (
-          <p className="mt-5 max-w-[680px] text-[17px] leading-[1.75] text-[#52627e] sm:text-[19px] lg:text-[20px]">
-            {description}
-          </p>
-        )}
+  {description && (
+    <p className="mt-5 text-[17px] leading-[1.75] text-[#52627e] sm:text-[19px] lg:text-[20px]">
+      {description}
+    </p>
+  )}
+</div>
 
         {children}
       </div>
