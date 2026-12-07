@@ -3,7 +3,7 @@ import { categoryById } from "@/lib/products";
 import { iconFor } from "./categoryIcons";
 
 
-export default function ProductMedia({ product, image , className = "", object = "contain" }) {
+export default function ProductMedia({ product, image , className = "", object = "cover" }) {
   const src = image ?? product.image;
   if (product.images?.length) {
     return (

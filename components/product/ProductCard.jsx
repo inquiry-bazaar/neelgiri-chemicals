@@ -8,22 +8,22 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-[#dce6f2] bg-white shadow-[0_8px_26px_rgba(20,75,150,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b8d2f7] hover:shadow-[0_22px_44px_rgba(20,75,150,0.16)]">
-      <Link
-        href={`/products/${product.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-white"
-        aria-label={product.name}
-      >
+     <Link
+  href={`/products/${product.slug}`}
+  className="relative block aspect-[1/1] overflow-hidden bg-white"
+  aria-label={product.name}
+>
         <ProductMedia
           product={product}
           object="cover"
           className="transition duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full border border-[#cfe0fa] bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#154f7b] backdrop-blur">
+        <span className="absolute right-3 top-3 rounded-full border border-[#cfe0fa] bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#154f7b] backdrop-blur">
           {product.categoryLabel}
         </span>
       </Link>
 
-      <div className="flex flex-1 flex-col border-t border-[#eef3fa] p-4">
+    <div className="flex flex-1 flex-col border-t border-[#eef3fa] p-5">
         <h3 className="line-clamp-2 min-h-[2.6em] text-[15px] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#101d3d]">
           <Link href={`/products/${product.slug}`} className="hover:text-[#154f7b]">
             {product.name}
