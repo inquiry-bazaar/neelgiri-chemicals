@@ -8,9 +8,9 @@ import Img from "@/components/ui/Img";
 import { company, yearsInBusiness } from "@/lib/company";
 
 const features = [
-  { icon: ShieldCheck, title: "ISO-Certified", text: "Consistent quality and dependable supply, batch after batch." },
-  { icon: Leaf, title: "280+ Raw Materials", text: "One partner for pigments, resins, stearates, beads and more." },
-  { icon: UserCheck, title: "Customer-Centric", text: "Grades, packaging and quotes built around your requirement." },
+  { icon: ShieldCheck, title: "50+", text: "TiO₂ grades with listed prices" },
+  { icon: Leaf, title: "4.2★", text: "from 39 IndiaMART buyer reviews" },
+  { icon: UserCheck, title: "8", text: "states our reviewers buy from" },
 ];
 
 const IMG_MAIN = "/images/hero.png";
@@ -55,7 +55,6 @@ export default function About() {
         </defs>
       </svg>
 
-      {/* two columns now: images | copy + features */}
       <div className="grid items-center gap-10 lg:grid-cols-[54%_1fr] lg:gap-0">
         <Reveal direction="left" duration={1} className="relative pl-[5%] pr-[5%] lg:pl-[2%] lg:pr-0">
           <div className="relative h-[300px] sm:h-[400px] lg:h-[440px]">
@@ -144,11 +143,9 @@ export default function About() {
             About Guruji Colours Enterprises
           </h2>
           <p className="mt-5 max-w-[460px] text-[14px] font-medium leading-[1.7] text-brand-900/85 mb-8">
-            <strong className="font-bold">{company.name}</strong> is a chemical solutions supplier of specialty
-            chemicals, industrial minerals, performance additives and customised raw materials. Operating since{" "}
-            {company.founded}, we serve paint, plastics, adhesives, rubber and road-construction customers from New Delhi.
+            <strong className="font-bold">{company.name}</strong> Enterprises is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state.
           </p>
-
+<p>Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates</p>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {features.map((f, i) => {
               const Icon = f.icon;

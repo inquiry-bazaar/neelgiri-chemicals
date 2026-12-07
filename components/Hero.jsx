@@ -41,14 +41,13 @@ export default function Hero() {
           className="max-w-[560px] lg:w-[44%] lg:max-w-none"
         >
           <h1 className="font-serif text-[34px] font-semibold leading-[1.1] text-brand-900 sm:text-[54px] lg:text-[clamp(40px,3.7vw,52px)] mb-8">
-            Guruji Colours Enterprises
+            Titanium Dioxide Supplier in India
             <br />
             <span className="text-brand-700 mb-8">Powering a Cleaner Tomorrow</span>
           </h1>
 
           <p className="mt-6 max-w-[470px] text-[18px] leading-[1.6] text-brand-900/90 mb-12">
-            Rutile titanium dioxide, resins, stearates, glass beads and road-marking materials –
-            ISO-certified supply to industry since 2004.
+           Rutile and anatase TiO₂ from Ti-Pure, Kronos, Tronox, Venator, KMML, LB Group and more. Over 50 grades with prices listed, packed in 25 kg bags and shipped by road to every state.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
