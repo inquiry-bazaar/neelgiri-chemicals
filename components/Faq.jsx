@@ -12,23 +12,43 @@ import Reveal from "@/components/ui/Reveal";
 
 const faqs = [
   {
-    q: "What does Guruji Colours Enterprises supply?",
-    a: "Rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road-marking paint, road-marking machines, starch and a wide range of industrial raw materials – 280+ in total.",
+    q: "Where can I buy titanium dioxide in India?",
+    a: "You can buy titanium dioxide from Guruji Colours Enterprises, a trusted supplier based in New Delhi. We supply both rutile and anatase grades and deliver across India.",
     img: "/images/hero_1.png",
   },
   {
-    q: "How long has the company been operating?",
-    a: "We have been supplying industry since 2004 and are an ISO-certified chemical solutions supplier based in New Delhi.",
+    q: "How much is titanium dioxide per kg in India?",
+    a: "Titanium dioxide prices vary by grade, quantity and current market conditions. Share your required grade and quantity with us for the latest competitive pricing.",
     img: "/images/why.png",
   },
   {
-    q: "Can you supply a specific grade or custom requirement?",
-    a: "Yes – tell us the grade, quantity and application and we will confirm availability, packaging and pricing for your requirement.",
+    q: "Who manufactures titanium dioxide in India?",
+    a: "Key manufacturers in India include KMML and Travancore Titanium Products. We supply both Indian-origin and imported grades from leading global producers.",
     img: "/all_products_2.png",
   },
   {
-    q: "How can I get a quote?",
-    a: "Click 'Get a Quote', call +91 82873 26940, WhatsApp us or email gurujicoloursenterprises@gmail.com with your requirement and our team will respond with pricing and availability.",
+    q: "Is Guruji Colours a titanium dioxide supplier or a manufacturer?",
+    a: "Guruji Colours Enterprises is a specialised supplier and distributor of titanium dioxide and other industrial raw materials. We are not a manufacturer.",
+    img: "/images/fp.png",
+  },
+  {
+    q: "What is the difference between rutile and anatase?",
+    a: "Rutile titanium dioxide offers higher opacity, durability and weather resistance — ideal for paints, plastics and outdoor use. Anatase is softer and commonly used for paper, textiles, rubber and delustering applications.",
+    img: "/images/hero_1.png",
+  },
+  {
+    q: "What is the minimum order quantity?",
+    a: "Minimum order quantity depends on the grade and packaging. We support both trial quantities and bulk industrial orders. Tell us your requirement and we will confirm the MOQ.",
+    img: "/images/why.png",
+  },
+  {
+    q: "Do you deliver titanium dioxide outside Delhi?",
+    a: "Yes. We deliver titanium dioxide across India. Logistics are arranged according to order size and destination.",
+    img: "/all_products_2.png",
+  },
+  {
+    q: "Can I get the TDS and COA before ordering?",
+    a: "Yes. We provide Technical Data Sheets (TDS) and Certificate of Analysis (COA) on request before you place an order.",
     img: "/images/fp.png",
   },
 ];
@@ -111,12 +131,12 @@ export default function Faq() {
               </div>
             </Reveal>
 
-            {/* RIGHT: big answer panel */}
+            {/* RIGHT: big answer panel – fixed height + sticky behaviour */}
             <Reveal direction="right" duration={0.9}>
-              <div className="relative overflow-hidden rounded-[36px] border border-[#dbe6f5] bg-white shadow-[0_26px_60px_-20px_rgba(30,80,180,0.45)]">
+              <div className="relative flex h-[520px] flex-col overflow-hidden rounded-[36px] border border-[#dbe6f5] bg-white shadow-[0_26px_60px_-20px_rgba(30,80,180,0.45)] lg:h-[540px]">
                 {/* answer area */}
-                <div className="relative min-h-[300px] px-8 pb-7 pt-8 sm:px-10 sm:pt-9">
-                  {/* image circle (replaces the big watermark number) */}
+                <div className="relative flex flex-1 flex-col px-8 pb-7 pt-8 sm:px-10 sm:pt-9">
+                  {/* image circle */}
                   <div
                     className="pointer-events-none absolute -right-8 -top-8 h-[130px] w-[130px] overflow-hidden rounded-full border-[5px] border-[#d6b65f]/60 shadow-[0_0_0_14px_rgba(230,238,249,0.7)] sm:-right-10 sm:-top-10 sm:h-[170px] sm:w-[170px] sm:shadow-[0_0_0_18px_rgba(230,238,249,0.7)]"
                     aria-hidden="true"
@@ -151,9 +171,9 @@ export default function Faq() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -40 }}
                       transition={{ duration: 0.4, ease: "easeOut" }}
-                      className="relative"
+                      className="relative mt-5 flex flex-1 flex-col"
                     >
-                      <h3 className="mt-5 max-w-[440px] font-serif text-[24px] font-semibold leading-[1.2] text-[#0f2a5c] sm:text-[28px]">
+                      <h3 className="max-w-[440px] font-serif text-[24px] font-semibold leading-[1.2] text-[#0f2a5c] sm:text-[28px]">
                         {current.q}
                       </h3>
 
@@ -169,7 +189,7 @@ export default function Faq() {
                   </AnimatePresence>
 
                   {/* prev / next */}
-                  <div className="relative mt-6 flex items-center gap-3">
+                  <div className="relative mt-auto flex items-center gap-3 pt-6">
                     <button
                       aria-label="Previous question"
                       onClick={() => go(-1)}
@@ -196,7 +216,7 @@ export default function Faq() {
                 </div>
 
                 {/* navy footer band */}
-                <div className="relative flex flex-col items-start justify-between gap-4 bg-[#0a2e6e] px-8 py-5 sm:flex-row sm:items-center sm:px-10">
+                <div className="relative flex shrink-0 flex-col items-start justify-between gap-4 bg-[#0a2e6e] px-8 py-5 sm:flex-row sm:items-center sm:px-10">
                   <div className="pointer-events-none absolute -right-16 -top-16 h-[160px] w-[160px] rounded-full border-[28px] border-white/[0.05]" />
                   <div className="relative">
                     <p className="font-serif text-[18px] font-semibold text-white">
