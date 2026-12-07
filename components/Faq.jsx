@@ -133,7 +133,7 @@ export default function Faq() {
 
             {/* RIGHT: big answer panel – fixed height + sticky behaviour */}
             <Reveal direction="right" duration={0.9}>
-              <div className="relative flex h-[520px] flex-col overflow-hidden rounded-[36px] border border-[#dbe6f5] bg-white shadow-[0_26px_60px_-20px_rgba(30,80,180,0.45)] lg:h-[540px]">
+              <div className="relative flex h-[520px] flex-col overflow-hidden rounded-[36px] border border-[#dbe6f5] bg-white shadow-[0_26px_60px_-20px_rgba(30,80,180,0.45)] lg:h-[540px] mt-16">
                 {/* answer area */}
                 <div className="relative flex flex-1 flex-col px-8 pb-7 pt-8 sm:px-10 sm:pt-9">
                   {/* image circle */}
