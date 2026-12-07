@@ -42,15 +42,16 @@ const BG_IMAGE = "/industries_bg_placeholder_.png";
 const TABS = [
   {
     id: "paint",
-    label: "Paint & Coatings",
+    label: "Paints & Coatings",
     icon: PaintRoller,
     eyebrow: "For a Colorful Tomorrow",
-    title: "Paint & Coatings Solutions",
-    description: "Premium raw materials for durable, high-quality and long-lasting paints.",
+    title: "Paints & Coatings Solutions",
+    description:
+      "Decorative, industrial and powder coatings. Rutile grades such as Ti-Pure R-902+, Kronos 2220, Tronox CR-828 and KMML RC-822.",
     bullets: ["Superior Finish", "Enhanced Durability", "Eco-Friendly Options"],
     cta: { label: "Explore Products", href: "/products" },
     image: "/industries/indus_2.png",
-    imageAlt: "Paint & Coatings",
+    imageAlt: "Paints & Coatings",
     cards: [
       { icon: PaintBucket, title: "Paint", desc: "High-performance paint ingredients.", href: "/products" },
       { icon: Droplet, title: "Ink and Coating", desc: "Vibrant and durable inks & coatings.", href: "/products" },
@@ -58,99 +59,121 @@ const TABS = [
       { icon: Settings, title: "Footwear", desc: "Advanced materials for lasting comfort.", href: "/products" },
     ],
   },
-{
-  id: "plastics",
-  label: "Plastics & Polymers",
-  icon: Box,
-  eyebrow: "Engineered for Performance",
-  title: "Plastics & Polymers Solutions",
-  description: "Reliable compounds and masterbatches for consistent, high-grade plastic products.",
-  bullets: [
-    "Consistent Quality",
-    "Wide Grade Range",
-    "Custom Formulations",
-    "Enhanced Material Strength",
-    "Superior Colour Dispersion"
-  ],
-  cta: { label: "Explore Products", href: "/products" },
-  image: "/industries/plastic_polymers.png",
-  imageAlt: "Plastics & Polymers",
-  cards: [
-    {
-      icon: Package,
-      title: "Plastic Compound and Masterbatches",
-      desc: "Colour and additive solutions.",
-      href: "/products"
-    },
-    {
-      icon: Layers,
-      title: "Polymer Resins",
-      desc: "High-quality raw materials for diverse plastic applications.",
-      href: "/products"
-    },
-    {
-      icon: Palette,
-      title: "Colour Masterbatches",
-      desc: "Consistent colours and excellent pigment dispersion.",
-      href: "/products"
-    },
-    {
-      icon: Recycle,
-      title: "Recycled Polymer Materials",
-      desc: "Reliable recycled materials for sustainable production.",
-      href: "/products"
-    },
-  ],
-},
   {
-    id: "construction",
-    label: "Construction",
-    icon: HardHat,
-    eyebrow: "Built to Last",
-    title: "Construction & Road Solutions",
-    description: "Materials and equipment that keep roads and infrastructure safe and durable.",
-    bullets: ["High Visibility", "Weather Resistant", "Long Service Life"],
+    id: "plastics",
+    label: "Plastics, Masterbatch & PVC",
+    icon: Box,
+    eyebrow: "Engineered for Performance",
+    title: "Plastics, Masterbatch & PVC Solutions",
+    description:
+      "White masterbatch, films, pipes and profiles. Rutile grades such as Ti-Pure R-104 and R-105, Venator TR-28 and KMML RC-800 PG.",
+    bullets: [
+      "Consistent Quality",
+      "Wide Grade Range",
+      "Custom Formulations",
+      "Enhanced Material Strength",
+      "Superior Colour Dispersion",
+    ],
     cta: { label: "Explore Products", href: "/products" },
-    image: "/industries/construction.png",
-    imageAlt: "Construction",
+    image: "/industries/plastic_polymers.png",
+    imageAlt: "Plastics, Masterbatch & PVC",
     cards: [
-      { icon: Route, title: "Hot Melt Road Marking Paint", desc: "Durable, high-visibility markings.", href: "/products" },
-      { icon: Construction, title: "Road Construction and Infrastructure", desc: "Materials for lasting roads.", href: "/products" },
-      { icon: Cog, title: "Road Marking Machines & Equipment", desc: "Reliable solutions for safer roads.", href: "/products" },
+      {
+        icon: Package,
+        title: "Plastic Compound and Masterbatches",
+        desc: "Colour and additive solutions.",
+        href: "/products",
+      },
+      {
+        icon: Layers,
+        title: "Polymer Resins",
+        desc: "High-quality raw materials for diverse plastic applications.",
+        href: "/products",
+      },
+      {
+        icon: Palette,
+        title: "Colour Masterbatches",
+        desc: "Consistent colours and excellent pigment dispersion.",
+        href: "/products",
+      },
+      {
+        icon: Recycle,
+        title: "Recycled Polymer Materials",
+        desc: "Reliable recycled materials for sustainable production.",
+        href: "/products",
+      },
     ],
   },
   {
-    id: "adhesives",
-    label: "Adhesives & Sealants",
+    id: "printing-inks",
+    label: "Printing Inks",
     icon: Droplet,
-    eyebrow: "Bond with Confidence",
-    title: "Adhesives & Sealants Solutions",
-    description: "Strong, reliable raw materials for adhesives and sealants across applications.",
-    bullets: ["Strong Bonding", "Flexible Formulations", "Fast Curing"],
+    eyebrow: "Vibrant & Precise",
+    title: "Printing Inks Solutions",
+    description:
+      "Gravure, flexo and offset inks that need high opacity and fine dispersion.",
+    bullets: ["High Opacity", "Fine Dispersion", "Excellent Colour Strength"],
     cta: { label: "Explore Products", href: "/products" },
     image: "/industries/adhesive.png",
-    imageAlt: "Adhesives & Sealants",
+    imageAlt: "Printing Inks",
     cards: [
-      { icon: Link2, title: "Adhesive and Sealants", desc: "Versatile bonding solutions.", href: "/products" },
-      { icon: Link2, title: "Gum Adhesive and Sealants", desc: "Dependable gum-based adhesives.", href: "/products" },
-      { icon: Link2, title: "Hot Melt Adhesive", desc: "Fast-setting hot melt systems.", href: "/products" },
+      { icon: Droplet, title: "Gravure Inks", desc: "High opacity for superior print quality.", href: "/products" },
+      { icon: Droplet, title: "Flexo Inks", desc: "Fine dispersion for sharp results.", href: "/products" },
+      { icon: Droplet, title: "Offset Inks", desc: "Reliable performance across applications.", href: "/products" },
+    ],
+  },
+  {
+    id: "paper",
+    label: "Paper & Laminates",
+    icon: Layers,
+    eyebrow: "Brightness & Clarity",
+    title: "Paper & Laminates Solutions",
+    description:
+      "Brightness and opacity for paper, décor paper and boards.",
+    bullets: ["High Brightness", "Excellent Opacity", "Superior Whiteness"],
+    cta: { label: "Explore Products", href: "/products" },
+    image: "/industries/construction.png",
+    imageAlt: "Paper & Laminates",
+    cards: [
+      { icon: Layers, title: "Paper", desc: "Enhanced brightness and opacity.", href: "/products" },
+      { icon: Layers, title: "Décor Paper", desc: "Premium finish for decorative applications.", href: "/products" },
+      { icon: Layers, title: "Boards", desc: "Consistent quality for board manufacturing.", href: "/products" },
     ],
   },
   {
     id: "rubber",
-    label: "Rubber & Tyres",
-    icon: Cog,
+    label: "Rubber & Footwear",
+    icon: Footprints,
     eyebrow: "Strength in Motion",
-    title: "Rubber & Tyres Solutions",
-    description: "Raw materials for rubber goods, conveyor belts, footwear and brake linings.",
-    bullets: ["High Tensile Strength", "Heat Resistant", "Long Wear Life"],
+    title: "Rubber & Footwear Solutions",
+    description:
+      "Soles, sheets and moulded rubber, usually with anatase grades.",
+    bullets: ["High Tensile Strength", "Excellent Wear Resistance", "Consistent Dispersion"],
     cta: { label: "Explore Products", href: "/products" },
     image: "/industries/rubber.png",
-    imageAlt: "Rubber & Tyres",
+    imageAlt: "Rubber & Footwear",
     cards: [
-      { icon: Layers, title: "Rubber and Conveyor Belts", desc: "Tough, long-lasting compounds.", href: "/products" },
+      { icon: Layers, title: "Rubber Sheets", desc: "Durable compounds for industrial use.", href: "/products" },
       { icon: Footprints, title: "Footwear", desc: "Advanced materials for lasting comfort.", href: "/products" },
-      { icon: Disc, title: "Brake Lining", desc: "Dependable friction materials.", href: "/products" },
+      { icon: Cog, title: "Moulded Rubber", desc: "Reliable performance in moulded applications.", href: "/products" },
+    ],
+  },
+  {
+    id: "textiles",
+    label: "Textiles & Fibres",
+    icon: Package,
+    eyebrow: "Softness & Whiteness",
+    title: "Textiles & Fibres Solutions",
+    description:
+      "Delustering and whitening, usually with anatase grades.",
+    bullets: ["Effective Delustering", "Superior Whitening", "Soft Hand Feel"],
+    cta: { label: "Explore Products", href: "/products" },
+    image: "/industries/adhesive.png",
+    imageAlt: "Textiles & Fibres",
+    cards: [
+      { icon: Package, title: "Textile Fibres", desc: "Delustering and whitening solutions.", href: "/products" },
+      { icon: Package, title: "Synthetic Fibres", desc: "Consistent performance in fibre production.", href: "/products" },
+      { icon: Package, title: "Fabric Applications", desc: "Enhanced opacity and brightness.", href: "/products" },
     ],
   },
 ];
@@ -162,8 +185,6 @@ const MORE_INDUSTRIES = [
   { icon: Waves, label: "Water Treatment Chemicals" },
 ];
 
-// Artistic card silhouettes: two opposite corners are large and sweeping, the other two are tight.
-// They alternate in a checkerboard so the 2x2 grid reads as one organic composition.
 const CARD_SHAPES = [
   "rounded-tl-[64px] rounded-br-[64px] rounded-tr-[14px] rounded-bl-[14px]",
   "rounded-tr-[64px] rounded-bl-[64px] rounded-tl-[14px] rounded-br-[14px]",
@@ -225,18 +246,8 @@ export default function Industries() {
           </div>
 
           <h2 className="mt-6 font-serif text-[34px] font-bold leading-[1.1] tracking-tight text-[#0a2a5e] sm:text-[44px] lg:text-[54px] mb-8">
-            One Supplier for{" "}
-            <span className="relative inline-block italic text-[#1456c8]">
-              Every Formulation
-              <svg
-                className="absolute -bottom-2 left-0 h-3 w-full"
-                viewBox="0 0 400 14"
-                preserveAspectRatio="none"
-                fill="none"
-                aria-hidden="true"
-              >
-              </svg>
-            </span>
+            Industries We Supply TiO₂ To
+           
           </h2>
 
           <p className="mx-auto mt-6 max-w-[560px] text-[16px] leading-relaxed text-[#43557a] sm:text-[17px] mb-6">

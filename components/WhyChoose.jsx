@@ -22,28 +22,28 @@ import { productCount, categories } from "@/lib/products";
 const features = [
   {
     icon: ShieldCheck,
-    title: "ISO-Certified Quality",
-    description: "Consistent quality and assured performance.",
+    title: "One supplier, 50+ grades",
+    description: "Switch grades or brands without opening a new vendor account.",
   },
   {
     icon: FlaskConical,
-    title: "Wide Product Range",
-    description: "280+ raw materials from one trusted supplier.",
+    title: "Prices you can see",
+    description: "Every grade has a listed price, and quotes come [the same working day].",
   },
   {
     icon: Lightbulb,
-    title: "Custom Solutions",
-    description: "Grades and packaging matched to your application.",
+    title: "Global, Indian and value grades",
+    description: "Match the grade to your budget and performance target, from ₹178 to ₹360 per kg",
   },
   {
     icon: Handshake,
-    title: "Reliable Partnership",
-    description: "Long-term supply relationships, not one-off orders.",
+    title: "Grade matching from your TDS",
+    description: "Send your current data sheet and we'll recommend equivalents and samples.",
   },
   {
     icon: Globe,
-    title: "Industry-Wide Reach",
-    description: `Serving ${industries.length} industries, from paints to road construction.`,
+    title: "A verified business",
+    description: `GST TrustSEAL verified on IndiaMART. GSTIN 07LVXPS5272F1ZK`,
   },
 ];
 
