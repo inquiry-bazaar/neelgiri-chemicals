@@ -32,13 +32,12 @@ const links = [
   { label: "Products", id: "products", link: "/products", dropdown: true },
   { label: "About Us", id: "about", link: "/about" },
   { label: "Contact", id: "contact", link: "/contact" },
-  { label: "Blogs", id: "blog", link: "/blogs" },  
+  { label: "Blogs", id: "blog", link: "/blogs" },
 ];
 
 const categoryHref = (category) =>
   `/products?category=${encodeURIComponent(category.slug)}`;
-const productHref = (product, category) =>
-  `/products/${product.slug}`;
+const productHref = (product) => `/products/${product.slug}`;
 
 function isActive(pathname, href) {
   if (!pathname) return false;
@@ -100,16 +99,16 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       onMouseLeave={() => setMega(false)}
-      className={`sticky top-0 z-50 transition-all duration-500 ${
+      className={`sticky top-0 z-50 border-b transition-all duration-500 ${
         scrolled
-          ? "background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 50%, #faf5ff 100%); shadow-[0_8px_32px_-12px_rgba(10,22,40,0.6)] backdrop-blur-xl border-b border-white/10"
-          : "bg-white backdrop-blur-md"
+          ? "bg-gradient-to-r from-[#f0f9ff] via-[#eef2ff] to-[#faf5ff] border-[#dce6f2] shadow-[0_8px_24px_-12px_rgba(10,22,40,0.25)]"
+          : "bg-white border-transparent"
       }`}
     >
-   <div className="mx-auto flex h-[84px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[7%]">
-<div className="logo-box">
-  <Logo />
-</div>
+      <div className="mx-auto flex h-[84px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[7%]">
+        <div className="logo-box">
+          <Logo />
+        </div>
 
         <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
           {links.map((l) => {
@@ -125,13 +124,9 @@ export default function Navbar() {
                 aria-haspopup={l.dropdown ? "true" : undefined}
                 aria-expanded={l.dropdown ? mega : undefined}
                 className={`relative flex items-center gap-1 py-1 text-[15px] xl:text-[16px] font-semibold transition-colors ${
-                  scrolled
-                    ? highlighted
-                      ? "text-black-800"
-                      : "text-brand-800 hover:text-black/50"
-                    : highlighted
+                  highlighted
                     ? "text-[#0866f5]"
-                    : "text-brand-500 hover:text-brand-800"
+                    : "text-[#0f2a44] hover:text-[#0866f5]"
                 }`}
               >
                 {l.label}
@@ -148,11 +143,7 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-underline"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className={`absolute -bottom-1 left-0 right-0 h-[3px] rounded-full ${
-                      scrolled
-                        ? "bg-gradient-to-r from-[#4C8DFF] to-white"
-                        : "bg-gradient-to-r from-[#4C8DFF] to-brand-500"
-                    }`}
+                    className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-[#0866f5] to-[#4C8DFF]"
                   />
                 )}
               </Link>
@@ -170,19 +161,18 @@ export default function Navbar() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-[14px] font-semibold text-white shadow-lg backdrop-blur-sm hover:bg-bg-brand-500 sm:inline-flex bg-brand-800"
+            className="hidden items-center gap-2 rounded-full bg-[#0866f5] px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4" />
           </motion.button>
 
           <button
+            type="button"
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className={`rounded-lg p-2 lg:hidden ${
-              scrolled ? "text-white" : "text-brand-500"
-            }`}
+            className="rounded-lg p-2 text-[#0f2a44] lg:hidden"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -302,7 +292,7 @@ export default function Navbar() {
                     {catProducts.map((product, index) => (
                       <li key={product.slug}>
                         <Link
-                          href={productHref(product, activeCategory)}
+                          href={productHref(product)}
                           onClick={() => setMega(false)}
                           className="group flex h-full items-center gap-3 rounded-2xl border border-[#dce6f2] bg-white p-3 transition hover:border-[#0866f5] hover:shadow-md"
                         >
@@ -355,7 +345,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#0a1628]/95 via-[#132337]/95 to-[#1a2f4a]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-[#dce6f2] bg-white lg:hidden"
           >
             <div className="flex max-h-[calc(100dvh-84px)] flex-col gap-1 overflow-y-auto px-5 py-4">
               {links.map((l, i) => {
@@ -374,13 +364,13 @@ export default function Navbar() {
                         aria-current={current ? "page" : undefined}
                         className={`flex flex-1 items-center justify-between rounded-lg px-3 py-3 text-base font-semibold ${
                           current
-                            ? "bg-white/10 text-white"
-                            : "text-white/80 hover:bg-white/10 hover:text-white"
+                            ? "bg-[#e8f2fb] text-[#0866f5]"
+                            : "text-[#0f2a44] hover:bg-[#f3f8fd] hover:text-[#0866f5]"
                         }`}
                       >
                         {l.label}
                         {current && (
-                          <span className="h-2 w-2 rounded-full bg-[#4C8DFF]" />
+                          <span className="h-2 w-2 rounded-full bg-[#0866f5]" />
                         )}
                       </Link>
 
@@ -390,7 +380,7 @@ export default function Navbar() {
                           aria-label="Show categories"
                           aria-expanded={mobileProducts}
                           onClick={() => setMobileProducts(!mobileProducts)}
-                          className="p-3 text-white/80"
+                          className="p-3 text-[#0f2a44]"
                         >
                           <ChevronDown
                             className={`h-5 w-5 transition-transform ${
@@ -408,10 +398,10 @@ export default function Navbar() {
                             key={category.slug}
                             href={categoryHref(category)}
                             onClick={() => setOpen(false)}
-                            className="block py-2 text-[14px] text-white/80 hover:text-white"
+                            className="block py-2 text-[14px] text-[#0f2a44]/80 hover:text-[#0866f5]"
                           >
                             {category.name}{" "}
-                            <span className="text-white/40">
+                            <span className="text-[#0f2a44]/50">
                               ({category.count})
                             </span>
                           </Link>
@@ -428,7 +418,7 @@ export default function Navbar() {
                   setOpen(false);
                   setQuoteOpen(true);
                 }}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm bg-brand-500"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#0866f5] px-6 py-3 text-base font-semibold text-white"
               >
                 Get a Quote
                 <ArrowRight className="h-5 w-5" />
