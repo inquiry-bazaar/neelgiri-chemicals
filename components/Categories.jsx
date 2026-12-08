@@ -116,7 +116,7 @@ function CatCard({ c, active = false }) {
           src={c.img}
           alt={title}
           draggable={false}
-          className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 scale-[0.96] group-hover:scale-100"
+          className="absolute inset-0 h-full w-full object-contain transition-transform duration-500  group-hover:scale-100"
         />
       </div>
 
