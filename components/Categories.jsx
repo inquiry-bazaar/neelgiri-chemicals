@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Atom,
   ChevronRight,
   CircleDot,
@@ -49,19 +48,22 @@ const cats = categories.map((c) => ({
   img: categoryCoverImages(c.id),
 }));
 
-const H = 430; // stage height (px)
 const STEP_PX = 60; // drag distance needed to advance ONE card (one card per drag)
 const DRAG_THRESHOLD = 6; // px of movement before a press counts as a drag
 
-// 4 visible cards; the big featured (active) card sits on the LEFT.
+// Info panel height under the image (px)
+const FOOTER = 96;
+const FOOTER_ACTIVE = 132;
+
+// 3 visible cards; the big featured (active) card sits on the LEFT.
+// Card height = square image area (same as card width) + info panel.
 // Any further categories wait off-stage (invisible) and rotate in as the slider moves.
 const ACTIVE_POS = 0;
 const slots = [
-  { left: 0,    w: 34,   h: 406, zi: 4, o: 1 },
-  { left: 34.5, w: 21.5, h: 340, zi: 3, o: 1 },
-  { left: 56.4, w: 21.5, h: 340, zi: 2, o: 1 },
-  { left: 78.3, w: 21.7, h: 340, zi: 1, o: 1 },
-  { left: 100,  w: 21.5, h: 340, zi: 0, o: 0 },
+  { left: 0,     w: 38,   zi: 3, o: 1 },
+  { left: 38.8,  w: 30.2, zi: 2, o: 1 },
+  { left: 69.8,  w: 30.2, zi: 1, o: 1 },
+  { left: 100.8, w: 30.2, zi: 0, o: 0 },
 ];
 
 
@@ -101,108 +103,78 @@ function Molecule({ className = "", flip = false }) {
 }
 
 
-function CatCard({ c, index = 0, active = false }) {
+function CatCard({ c, active = false }) {
   const Icon = c.icon;
-  const num = String(index + 1).padStart(2, "0");
+  const title = c.lines.join(" ").trim();
 
   return (
     <Link
       href={`/products?category=${c.id}`}
-      aria-label={c.lines.join(" ").trim()}
+      aria-label={title}
       draggable={false}
-      className={`group relative block h-full w-full overflow-hidden rounded-[28px] transition-all duration-500 ${
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-[24px] border transition-all duration-500 ${
         active
-          ? "shadow-[0_34px_60px_-22px_rgba(14,58,93,0.65)]"
-          : "shadow-[0_20px_40px_-22px_rgba(14,58,93,0.5)] hover:-translate-y-1.5 hover:shadow-[0_28px_48px_-22px_rgba(14,58,93,0.6)]"
+          ? "border-[#0e3a5d] bg-[#0e3a5d] shadow-[0_28px_50px_-22px_rgba(14,58,93,0.65)]"
+          : "border-[#bcd8f0] bg-gradient-to-b from-[#e8f4fd] to-white shadow-[0_18px_36px_-20px_rgba(14,58,93,0.5)] hover:border-[#d8b568] hover:shadow-[0_28px_48px_-20px_rgba(14,58,93,0.65)]"
       }`}
-     
     >
-      {/* Full-bleed image */}
-      <div className="absolute inset-0 overflow-hidden">
-        <Img
-          src={c.img}
-          alt={c.lines.join(" ").trim()}
-          draggable={false}
-          className={`h-full w-full object-contain transition duration-700 group-hover:scale-110 ${
-            active ? "scale-105" : "scale-100 saturate-[0.85]"
-          }`}
-        />
-      </div>
-
-      {/* Gradient overlay for legibility */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: active
-            ? "linear-gradient(to top, rgba(8,33,58,0.92) 0%, rgba(8,33,58,0.35) 42%, rgba(8,33,58,0.05) 70%, rgba(8,33,58,0.25) 100%)"
-            : "linear-gradient(to top, rgba(8,33,58,0.78) 0%, rgba(8,33,58,0.15) 45%, rgba(8,33,58,0) 70%)",
-        }}
-      />
-
-      {/* Top row: index + status */}
-      <div className="absolute inset-x-3.5 top-3.5 flex items-start justify-between">
-        <span
-          className="rounded-full px-3 py-1 text-[11px] font-semibold tracking-[0.2em] backdrop-blur-md"
-          style={{
-            background: active ? GOLD : "rgba(255,255,255,0.85)",
-           
-          }}
-        >
-          {num}
-        </span>
-
-        <span
-          className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 ${
-            active
-              ? "border-white/40 bg-white/20 text-white"
-              : "border-white/50 bg-white/20 text-white opacity-0 group-hover:opacity-100"
+      {/* Whole image: nothing cropped or covered */}
+      <div className={`relative aspect-square w-full shrink-0 ${active ? "bg-white" : "p-2.5"}`}>
+        <div
+          className={`relative h-full w-full overflow-hidden bg-white ${
+            active ? "" : "rounded-[18px] shadow-[inset_0_0_0_1px_rgba(14,58,93,0.08)]"
           }`}
         >
-          <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={1.8} />
-        </span>
+          <Img
+            src={c.img}
+            alt={title}
+            draggable={false}
+            className={`absolute inset-0 h-full w-full object-contain transition-transform duration-500 ${
+              active ? "" : "scale-[0.96] group-hover:scale-100"
+            }`}
+          />
+        </div>
       </div>
 
-      {/* Floating glass info panel */}
+      {/* Info panel below the image */}
       <div
-        className={`absolute inset-x-2.5 bottom-2.5 rounded-[20px] border px-3.5 backdrop-blur-xl transition-all duration-500 ${
-          active
-            ? "border-white/15 bg-[#0e3a5d]/80 py-4"
-            : "border-white/70 bg-white/92 py-3"
+        className={`relative flex min-h-0 flex-1 flex-col justify-center px-3.5 py-3 ${
+          active ? "" : "bg-gradient-to-r from-[#0e3a5d] to-[#1a68a0]"
         }`}
-        style={{ backgroundColor: active ? undefined : "rgba(255,255,255,0.93)" }}
       >
+        {/* gold accent line that grows on hover */}
+        {!active && (
+          <span className="absolute left-0 top-0 h-[3px] w-1/4 bg-[#d8b568] transition-all duration-500 group-hover:w-full" />
+        )}
+
         <div className="flex min-w-0 items-center gap-2.5">
-          {/* Icon */}
           <span
-            className={`flex shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-              active
-                ? "h-11 w-11 text-[#0e3a5d]"
-                : "h-10 w-10 bg-[#e1effb] text-[#1f5a3c] group-hover:bg-[#1a68a0] group-hover:text-white"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+              active ? "text-[#0e3a5d]" : "border border-white/25 bg-white/10 text-[#f0d28a]"
             }`}
             style={active ? { background: GOLD } : undefined}
           >
             <Icon className="h-[19px] w-[19px]" strokeWidth={1.6} />
           </span>
 
-          {/* Title */}
-          <p
-            className={`min-w-0 flex-1 break-words font-semibold leading-[1.2] ${
-              active ? "text-[16.5px] text-white" : "text-[14px] text-[#0e3a5d]"
-            }`}
-          >
-            {c.lines[0]}
-            <br />
-            <span className={active ? "font-medium text-white/75" : "font-medium text-[#52667d]"}>
-              {c.lines[1]}
-            </span>
-          </p>
+          <div className="min-w-0 flex-1">
+            <p
+              className={`break-words font-semibold leading-[1.2] text-white ${
+                active ? "text-[16px]" : "text-[14.5px]"
+              }`}
+            >
+              {title}
+            </p>
+            {!active && (
+              <p className="mt-1 truncate text-[12px] text-white/70">{c.desc}</p>
+            )}
+          </div>
 
-          {/* Arrow */}
           <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 group-hover:translate-x-0.5 ${
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition group-hover:translate-x-0.5 ${
               active
-                ? "border-white/30 bg-white text-[#1a68a0] group-hover:bg-[#d8b568] group-hover:text-[#0e3a5d]"
-                : "border-[#1a68a0]/15 bg-[#e1effb] text-[#1a68a0] group-hover:border-[#1a68a0] group-hover:bg-[#1a68a0] group-hover:text-white"
+                ? "bg-white text-[#1a68a0]"
+                : "bg-white/15 text-white group-hover:bg-[#d8b568] group-hover:text-[#0e3a5d]"
             }`}
           >
             <ArrowRight className="h-[17px] w-[17px]" strokeWidth={1.8} />
@@ -211,7 +183,7 @@ function CatCard({ c, index = 0, active = false }) {
 
         {/* Description only on the featured card */}
         {active && (
-          <p className="mt-3 border-t border-white/15 pt-3 text-[12.5px] leading-[1.5] text-white/80">
+          <p className="mt-2 line-clamp-2 border-t border-white/15 pt-2 text-[12.5px] leading-[1.5] text-white/80">
             {c.desc}
           </p>
         )}
@@ -226,6 +198,26 @@ export default function Categories() {
   const [active, setActive] = useState(0); // first category starts as the big main card
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
+
+  // measure the slider so each card's height can follow its width
+  const stageRef = useRef(null);
+  const [stageW, setStageW] = useState(1100);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => {
+      const w = entry.contentRect.width;
+      if (w > 0) setStageW(w); // width is 0 while hidden on mobile
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const cardHeight = (slot) =>
+    Math.round((stageW * slots[slot].w) / 100) +
+    (slot === ACTIVE_POS ? FOOTER_ACTIVE : FOOTER);
+  const stageH = cardHeight(ACTIVE_POS);
 
   // drag state lives in a ref so pointer-move doesn't re-render on every pixel
   const drag = useRef({ down: false, moved: false, stepped: false, x: 0 });
@@ -321,7 +313,7 @@ export default function Categories() {
 
           <Link
             href="/products"
-            className="group mt-6 inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] bg-brand-800" 
+            className="group mt-6 inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] bg-brand-800"
           >
             Explore All Categories
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0e3a5d] transition group-hover:translate-x-0.5">
@@ -336,10 +328,11 @@ export default function Categories() {
             {/* desktop */}
             <div className="relative hidden lg:block">
               <div
+                ref={stageRef}
                 className={`relative select-none ${
                   dragging ? "cursor-grabbing [&_*]:!cursor-grabbing" : "cursor-grab"
                 }`}
-                style={{ height: H, width: "calc(100% - 64px)", touchAction: "pan-y" }}
+                style={{ height: stageH, width: "calc(100% - 64px)", touchAction: "pan-y" }}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
                 onPointerUp={endDrag}
@@ -355,7 +348,9 @@ export default function Categories() {
               >
                 {cats.map((c, i) => {
                   const pos = (i - active + ACTIVE_POS + n) % n;
-                  const s = slots[Math.min(pos, slots.length - 1)];
+                  const slot = Math.min(pos, slots.length - 1);
+                  const s = slots[slot];
+                  const h = cardHeight(slot);
                   const isActive = pos === ACTIVE_POS;
                   return (
                     <motion.div
@@ -364,8 +359,8 @@ export default function Categories() {
                       animate={{
                         left: `${s.left}%`,
                         width: `${s.w}%`,
-                        height: s.h,
-                        top: (H - s.h) / 2,
+                        height: h,
+                        top: (stageH - h) / 2,
                         zIndex: s.zi,
                         opacity: s.o,
                       }}
@@ -383,7 +378,7 @@ export default function Categories() {
                         }
                       }}
                     >
-                      <CatCard c={c} index={i} active={isActive} />
+                      <CatCard c={c} active={isActive} />
                     </motion.div>
                   );
                 })}
@@ -415,8 +410,8 @@ export default function Categories() {
             {/* mobile / tablet: swipe row */}
             <div className="-mx-[5%] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[5%] pb-4 pt-6 lg:hidden">
               {cats.map((c, i) => (
-                <div key={c.id} className="h-[340px] w-[250px] shrink-0 snap-center">
-                  <CatCard c={c} index={i} active={i === active} />
+                <div key={c.id} className="w-[280px] shrink-0 snap-center">
+                  <CatCard c={c} active={i === active} />
                 </div>
               ))}
             </div>
