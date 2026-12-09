@@ -158,7 +158,7 @@ export default function About() {
 
   {/* icon + number side by side */}
   <div className="relative flex items-center gap-3">
-    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white shadow-[0_8px_18px_rgba(33,131,199,0.35)] transition duration-300 group-hover:rotate-6 group-hover:scale-110">
+    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f7c405] text-white shadow-[0_8px_18px_rgba(33,131,199,0.35)] transition duration-300 group-hover:rotate-6 group-hover:scale-110">
       <Icon className="h-6 w-6" strokeWidth={2} />
     </span>
 

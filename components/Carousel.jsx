@@ -147,7 +147,7 @@ export default function Carousel({ brands = BRANDS }) {
   };
 
   return (
-    <section className="relative overflow-hidden border-y border-amber-100 bg-amber-50/70 py-14">
+    <section className="relative overflow-hidden border-y border-amber-100 bg-white py-14">
       <div className="relative mx-auto max-w-full px-6">
         <div className="flex items-end justify-between mb-6">
           <div>
@@ -162,14 +162,14 @@ export default function Carousel({ brands = BRANDS }) {
             <button
               onClick={() => scrollByCard(-1)}
               aria-label="Previous brands"
-              className="h-10 w-10 rounded-full bg-amber-500 text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
+              className="h-10 w-10 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8592;
             </button>
             <button
               onClick={() => scrollByCard(1)}
               aria-label="Next brands"
-              className="h-10 w-10 rounded-full bg-amber-500 text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
+              className="h-10 w-10 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8594;
             </button>
