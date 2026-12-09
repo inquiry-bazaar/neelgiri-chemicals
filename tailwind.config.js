@@ -24,8 +24,9 @@ module.exports = {
         ink: "#10243b",
       },
       fontFamily: {
-        serif: ['"Playfair Display"', "Georgia", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-barlow)", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+        serif: ["var(--font-lora)", "Georgia", "serif"],
+        heading: ["var(--font-lora)", "Georgia", "serif"],
       },
       boxShadow: {
         glass: "0 10px 40px -12px rgba(33, 131, 199, 0.25)",

@@ -99,13 +99,13 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       onMouseLeave={() => setMega(false)}
-      className={`sticky top-0 z-50 border-b transition-all duration-500 ${
-        scrolled
-          ? "bg-gradient-to-r from-[#f0f9ff] via-[#eef2ff] to-[#faf5ff] border-[#dce6f2] shadow-[0_8px_24px_-12px_rgba(10,22,40,0.25)]"
-          : "bg-white border-transparent"
-      }`}
+ className={`sticky top-0 z-50 -mb-[72px] border-b transition-[background-color,border-color,box-shadow] duration-300 lg:-mb-[104px] ${
+  scrolled || mega || open
+    ? "border-[#dce6f2] bg-white shadow-[0_8px_24px_-12px_rgba(10,22,40,0.25)]"
+    : "border-transparent bg-transparent"
+}`}
     >
-      <div className="mx-auto flex h-[84px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[7%]">
+      <div className="mx-auto flex h-[72px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[7%]">
         <div className="logo-box">
           <Logo />
         </div>

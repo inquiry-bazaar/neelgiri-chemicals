@@ -52,11 +52,11 @@ export default function Hero() {
             <span className="text-brand-700">Powering a Cleaner Tomorrow</span>
           </h1>
 
-          <p className="mb-12 mt-6 max-w-[470px] text-[18px] leading-[1.6] text-brand-900/90">
+          {/* <p className="mb-12 mt-6 max-w-[470px] text-[18px] leading-[1.6] text-brand-900/90">
             Rutile and anatase TiO₂ from Ti-Pure, Kronos, Tronox, Venator, KMML,
             LB Group and more. Over 50 grades with prices listed, packed in 25 kg
             bags and shipped by road to every state.
-          </p>
+          </p> */}
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <Link

@@ -1,10 +1,25 @@
 import "./globals.css";
+import { Barlow, Lora } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import { company } from "@/lib/company";
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-barlow",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-lora",
+});
 
 export const metadata = {
   metadataBase: new URL(company.website),
@@ -28,16 +43,12 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${barlow.variable} ${lora.variable}`}>
       <body>
         <SmoothScroll>
           <TopBar />
           <Navbar />
-          {/* The navbar is sticky (in flow), so pull the page up by its height (82px)
-              to let hero images sit behind the transparent bar. */}
-          <main id="main" className="-mt-[82px]">
-            {children}
-          </main>
+          <main id="main">{children}</main>
           <Footer />
         </SmoothScroll>
         <FloatingContact />
