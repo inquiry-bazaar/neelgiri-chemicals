@@ -43,7 +43,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="mx-auto flex max-w-[900px] flex-col items-center text-center"
+          className="mx-auto flex max-w-[940px] flex-col items-center text-center"
         >
           <h1 className="mb-8 font-serif text-[34px] font-semibold leading-[1.15] text-brand-900 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
             Titanium Dioxide Supplier in India
