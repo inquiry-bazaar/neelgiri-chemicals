@@ -43,9 +43,9 @@ export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }
         alt="Guruji Colours Enterprises logo"
         className={`shrink-0 object-contain ${className}`}
       />
-   <span className="brand-name">
+   {/* <span className="brand-name">
   Guruji <span className="brand-name-accent">Colours Enterprises</span>
-</span>
+</span> */}
     </Link>
   );
 }
