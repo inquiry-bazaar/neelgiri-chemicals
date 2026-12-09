@@ -4,21 +4,14 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  FlaskConical,
-  Globe,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, FlaskConical } from "lucide-react";
 import Img from "@/components/ui/Img";
 import { categories, categoryCoverImages } from "@/lib/products";
-import { industries } from "@/lib/company";
 
 const HERO_IMAGE = "/all_products_2.png";
 const MOLECULE_IMAGE = "/images/molecule.png";
 
-const PER_SET = 4; // cards shown at a time
+const PER_SET = 3; // cards shown at a time
 
 /* Every product category, with a cover photo taken from its first product */
 const featured = categories.map((c) => ({
@@ -28,13 +21,6 @@ const featured = categories.map((c) => ({
   img: categoryCoverImages(c.id),
   href: `/products?category=${c.id}`,
 }));
-
-const features = [
-  { icon: ShieldCheck, title: "ISO-Certified", text: "Consistent quality, assured performance." },
-  { icon: FlaskConical, title: `${categories.length} Product Categories`, text: "Titanium dioxide, pigments, carbon black, oxides and dyes." },
-  { icon: Globe, title: `${industries.length} Industries Served`, text: "From paints and plastics to road construction." },
-];
-
 
 function Molecule({ className = "", delay = 0, blur = 0, opacity = 1, rotate = 0, flip = false }) {
   return (
@@ -60,7 +46,7 @@ function HeroArt() {
   const edgeFade =
     "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)";
   return (
-    <div className="relative mx-auto aspect-[1/1.02] w-full max-w-[780px]">
+    <div className="relative mx-auto aspect-[1/1.02] w-full max-w-[620px]">
       {/* glass pedestal */}
       <svg viewBox="0 0 600 140" className="absolute inset-x-0 bottom-0 w-full" aria-hidden="true">
         <defs>
@@ -115,7 +101,6 @@ function HeroArt() {
   );
 }
 
-
 export default function CategoriesP() {
   const router = useRouter();
   const [active, setActive] = useState(0);
@@ -124,7 +109,8 @@ export default function CategoriesP() {
 
   // the set of cards that contains the active one
   const start = Math.floor(active / PER_SET) * PER_SET;
-  const visible = featured.slice(start, start + PER_SET);
+  // always exactly PER_SET cards: wrap around to the first ones if the last set is short
+  const visible = Array.from({ length: Math.min(PER_SET, total) }, (_, k) => featured[(start + k) % total]);
 
   const go = (d) => setActive((a) => (a + d + total) % total);
 
@@ -137,27 +123,22 @@ export default function CategoriesP() {
   if (total === 0) return null;
 
   return (
-    <section
-      id="catoegries"
-      className="relative isolate overflow-hidden bg-white"
-    >
-
+    <section id="categories" className="relative isolate overflow-hidden bg-white">
       {/* corner floating molecules */}
       <Molecule className="-right-8 -top-6 w-[170px] sm:w-[230px] lg:w-[300px]" delay={0} rotate={8} />
       <Molecule className="-left-10 top-[52%] hidden w-[130px] lg:block" delay={1} rotate={-20} blur={1.5} opacity={0.85} flip />
       <Molecule className="-bottom-8 -right-6 hidden w-[200px] lg:block" delay={2} rotate={160} blur={1} opacity={0.8} />
-      <Molecule className="bottom-4 left-[8%] hidden w-[100px] lg:block" delay={1.6} rotate={25} blur={1} opacity={0.7} />
 
-      <div className="relative mx-auto max-w-[1840px] px-[5%] pb-10 pt-10 lg:px-[5.5%] lg:pt-[4%]">
-        <div className="grid items-center gap-8 lg:grid-cols-[35%_1fr_27%] lg:gap-12 xl:gap-16">
-          {/* ---------- Left ---------- */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative z-10"
-          >
+      <div className="relative mx-auto max-w-[1840px] px-[5%] pb-12 pt-10 lg:px-[5.5%] lg:pt-[3%]">
+        {/* ---------- Top: heading ---------- */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="relative z-10 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-16"
+        >
+          <div>
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-4 py-2 text-[13px] font-medium text-[#1b3f8b] shadow-sm backdrop-blur">
                 <FlaskConical className="h-4 w-4 text-[#c8921f]" />
@@ -166,21 +147,23 @@ export default function CategoriesP() {
               <span className="hidden h-px w-24 bg-brand-700 sm:block" />
             </div>
 
-            <h2 className="mt-7 font-serif text-[38px] font-semibold leading-[1.1] tracking-tight text-[#0f2a5c] sm:text-[48px] lg:text-[clamp(34px,3.3vw,52px)]">
-              <span className="block whitespace-nowrap">Pigments, Dyes &amp;</span>
-              <span className="block whitespace-nowrap">Chemical Powders for</span>
-              <em className="block whitespace-nowrap font-medium italic text-[#c8921f]">Every Industry</em>
+            <h2 className="mt-6 font-serif text-[36px] font-semibold leading-[1.1] tracking-tight text-[#0f2a5c] sm:text-[46px] lg:text-[clamp(34px,3.4vw,56px)]">
+              <span className="block lg:whitespace-nowrap">Pigments, Dyes &amp; Chemical Powders</span>
+              <em className="block font-medium italic text-[#c8921f] lg:whitespace-nowrap">for Every Industry</em>
             </h2>
+          </div>
 
-            <p className="mt-10 max-w-[420px] text-[16px] leading-relaxed text-[#5b6b85] lg:text-[17px]">
+          <div className="lg:pb-2">
+            {/* <p className="max-w-[560px] text-[16px] leading-relaxed text-[#5b6b85] lg:text-[17px]">
               From rutile titanium dioxide and carbon black to oxides, solvent dyes and cationic dyes – explore all {categories.length} product categories, supplied from New Delhi since 2004.
-            </p>
+            </p> */}
 
-            <div className="mt-8 flex items-center gap-5">
-              <motion.div whileHover={{ scale: 1.04 }}>
+            <div className="mt-6 flex w-full items-center justify-end gap-5">
+              <span className="hidden h-px flex-1 bg-[#d6b86b]/80 md:block" />
+              <motion.div whileHover={{ scale: 1.04 }} className="shrink-0">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-2 pl-7 pr-2 text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91]"
+                  className="inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-2 pl-7 pr-2 text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] mb-12"
                 >
                   Explore All Categories
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e]">
@@ -188,128 +171,108 @@ export default function CategoriesP() {
                   </span>
                 </Link>
               </motion.div>
-              <span className="hidden h-px w-32 bg-[#d6b86b]/80 md:block" />
             </div>
-          </motion.div>
+          </div>
+        </motion.div>
 
-          {/* ---------- Center ---------- */}
+        {/* ---------- Bottom: image (left) + cards (right) ---------- */}
+        <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-[36%_1fr] lg:gap-12 xl:gap-16">
+          {/* Left: circle image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9 }}
-            className="relative -mb-4 lg:mb-0"
+            className="relative"
           >
             <HeroArt />
           </motion.div>
 
-          {/* ---------- Right feature cards ---------- */}
-          <div className="relative z-10 flex flex-col gap-4">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15 * i, duration: 0.6 }}
-                whileHover={{ y: -4 }}
-                className="flex items-center gap-4 rounded-[24px] border border-white/80 bg-white/55 px-5 py-5 shadow-[0_18px_40px_-20px_rgba(30,80,180,0.5)] backdrop-blur-xl"
+          {/* Right: category cards */}
+          <div
+            className="relative z-10 min-w-0"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <div className="flex items-center gap-3">
+              <button
+                aria-label="Previous category"
+                onClick={() => go(-1)}
+                className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
               >
-                <span className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#e3ecf9] to-[#c9dbf3] text-[#1b4fb0] shadow-inner">
-                  <f.icon className="h-7 w-7" strokeWidth={1.6} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[17px] font-semibold leading-[1.15] text-[#12295a] mb-4">{f.title}</p>
-                  <p className="mt-1.5 text-[12.5px] leading-snug text-[#5b6b85]">{f.text}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                <ArrowLeft className="h-5 w-5" />
+              </button>
 
-        <div
-          className="relative mt-6 lg:py-8"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div className="flex items-center gap-3">
-            <button
-              aria-label="Previous category"
-              onClick={() => go(-1)}
-              className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
+              <div className="flex min-w-0 flex-1 items-stretch gap-4 overflow-x-auto py-3 [scrollbar-width:none] lg:overflow-visible">
+                {visible.map((c, index) => {
+                  const i = (start + index) % total;
+                  const isActive = i === active;
+                  return (
+                    <motion.button
+                      key={c.slug}
+                      layout
+                      onClick={() => (isActive ? router.push(c.href) : setActive(i))}
+                      transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                      className={`group relative flex w-[260px] shrink-0 flex-col overflow-hidden rounded-[28px] bg-white text-left lg:w-auto lg:min-w-0 lg:flex-1 ${
+                        isActive
+                          ? "shadow-[0_26px_50px_-16px_rgba(30,80,180,0.65)] ring-2 ring-[#d6b65f]"
+                          : "border border-[#dbe6f5] shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)]"
+                      }`}
+                    >
+                      {/* Image: same square frame on every card */}
+                      <div className="relative aspect-square w-full bg-[#0a2a63]">
+                        <Img
+                          src={c.img}
+                          alt={c.name}
+                          className="absolute inset-0 h-full w-full object-contain transition duration-700 group-hover:scale-[1.03]"
+                        />
 
-<div className="flex min-w-0 flex-1 items-stretch gap-4 overflow-x-auto py-2 [scrollbar-width:none] lg:overflow-visible">
-              {visible.map((c, index) => {
-                const i = start + index;
-                const isActive = i === active;
-                return (
-<motion.button
-  key={c.slug}
-  layout
-  onClick={() => (isActive ? router.push(c.href) : setActive(i))}
-  transition={{ type: "spring", stiffness: 260, damping: 28 }}
-  className={`group relative flex w-[280px] shrink-0 flex-col overflow-hidden rounded-[30px] bg-white text-left lg:w-auto lg:min-w-0 lg:flex-1 ${
-    isActive
-      ? "shadow-[0_26px_50px_-16px_rgba(30,80,180,0.65)] ring-2 ring-[#d6b65f]"
-      : "border border-[#dbe6f5] shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)]"
-  }`}
->
-  {/* Image: same square frame on every card */}
-  <div className="relative aspect-square w-full bg-[#0a2a63]">
-    <Img
-      src={c.img}
-      alt={c.name}
-      className="absolute inset-0 h-full w-full object-contain transition duration-700 group-hover:scale-[1.03]"
-    />
+                        <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-brand-600 px-3 py-1 text-[12px] font-semibold tracking-[0.15em] text-white backdrop-blur-md">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
 
-    <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-brand-600 px-3 py-1 text-[12px] font-semibold tracking-[0.15em] text-white backdrop-blur-md">
-      {String(i + 1).padStart(2, "0")}
-    </span>
+                        <span
+                          className={`absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors ${
+                            isActive
+                              ? "bg-brand-600"
+                              : "border border-white/40 bg-brand-900 backdrop-blur-md group-hover:bg-white group-hover:text-[#0a2e6e]"
+                          }`}
+                        >
+                          <ArrowRight className="h-5 w-5" />
+                        </span>
+                      </div>
 
-    <span
-      className={`absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors ${
-        isActive
-          ? "bg-brand-600"
-          : "border border-white/40 bg-brand-900 backdrop-blur-md group-hover:bg-white group-hover:text-[#0a2e6e]"
-      }`}
-    >
-      <ArrowRight className="h-5 w-5" />
-    </span>
-  </div>
+                      {/* Caption: fixed height so every card is identical */}
+                      <div className="flex h-[110px] flex-col justify-center bg-gradient-to-b from-[#0f3d92] to-[#0a2a63] px-5">
+                        <div className={`mb-2 h-[2px] w-10 rounded-full ${isActive ? "bg-[#e6c778]" : "bg-[#d6b86b]/70"}`} />
+                        <p className="font-serif text-[21px] font-semibold leading-[1.1] text-white">
+                          {c.name}
+                        </p>
+                        <p className="mt-1.5 line-clamp-1 text-[13.5px] leading-snug text-white/75">
+                          {c.desc}
+                        </p>
+                      </div>
+                    </motion.button>
+                  );
+                })}
+              </div>
 
-  {/* Caption: fixed height so every card is identical */}
-  <div className="flex h-[120px] flex-col justify-center bg-gradient-to-b from-[#0f3d92] to-[#0a2a63] px-5">
-    <div className={`mb-2 h-[2px] w-10 rounded-full ${isActive ? "bg-[#e6c778]" : "bg-[#d6b86b]/70"}`} />
-    <p className="font-serif text-[22px] font-semibold leading-[1.1] text-white">
-      {c.name}
-    </p>
-    <p className="mt-1.5 line-clamp-1 text-[13.5px] leading-snug text-white/75">
-      {c.desc}
-    </p>
-  </div>
-</motion.button>
-                );
-              })}
+              <button
+                aria-label="Next category"
+                onClick={() => go(1)}
+                className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
+              >
+                <ArrowRight className="h-5 w-5" />
+              </button>
             </div>
 
-            <button
-              aria-label="Next category"
-              onClick={() => go(1)}
-              className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
-            >
-              <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div className="mx-auto mt-3 h-[5px] w-[110px] overflow-hidden rounded-full bg-[#0a2e6e]/15">
-            <motion.div
-              className="h-full rounded-full bg-[#d4a537]"
-              animate={{ width: `${((active + 1) / total) * 100}%` }}
-              transition={{ duration: 0.4 }}
-            />
+            <div className="mx-auto mt-4 h-[5px] w-[110px] overflow-hidden rounded-full bg-[#0a2e6e]/15">
+              <motion.div
+                className="h-full rounded-full bg-[#d4a537]"
+                animate={{ width: `${((active + 1) / total) * 100}%` }}
+                transition={{ duration: 0.4 }}
+              />
+            </div>
           </div>
         </div>
       </div>
