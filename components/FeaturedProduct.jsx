@@ -25,7 +25,7 @@ const cats = featuredProducts.map((p) => ({
 }));
 
 const STEP_PX = 60; // drag distance needed to advance ONE card (one card per drag)
-const DRAG_THRESHOLD = 10; // px of movement before a press counts as a drag (was 6: too easy to trip on a normal click)
+const DRAG_THRESHOLD = 10; // px of movement before a press counts as a drag
 
 // Every card is the same size: square image + info panel
 const FOOTER = 96; // info panel height (px)
@@ -33,6 +33,7 @@ const LIFT = 12; // how far the active card rises (px)
 const CARD_W = 32; // card width, % of the slider
 const GAP = 2; // space between cards, %
 const VISIBLE = 3;
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 
 function Molecule({ className = "", flip = false }) {
@@ -96,9 +97,10 @@ function CatCard({ c, active = false }) {
         />
       </div>
 
-      {/* Info panel: same height on every card, only the colour changes */}
+      {/* Info panel: fixed height on every card (desktop + mobile), only the colour changes */}
       <div
-        className={`flex min-h-0 flex-1 items-center gap-2.5 px-3.5 transition-colors duration-500 ${
+        style={{ height: FOOTER }}
+        className={`flex shrink-0 items-center gap-2.5 px-3 transition-colors duration-500 sm:px-3.5 ${
           active ? "bg-[#0e3a5d]" : "bg-[#eef6fd]"
         }`}
       >
@@ -150,6 +152,9 @@ export default function FeaturedProduct() {
   const stageRef = useRef(null);
   const [stageW, setStageW] = useState(1100);
 
+  // mobile swipe row
+  const mobileRef = useRef(null);
+
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -169,11 +174,43 @@ export default function FeaturedProduct() {
 
   const go = (d) => setActive((a) => (a + d + n) % n);
 
+  // Autoplay only on desktop. On mobile the user swipes, and auto-advancing
+  // `active` would highlight a card that is not on screen.
   useEffect(() => {
     if (paused) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % n), 4500);
+    const t = setInterval(() => {
+      if (!window.matchMedia(DESKTOP_QUERY).matches) return;
+      setActive((a) => (a + 1) % n);
+    }, 4500);
     return () => clearInterval(t);
   }, [paused, n]);
+
+  /* ---------- mobile swipe row: keep `active` in sync with scroll ---------- */
+  const onMobileScroll = () => {
+    const el = mobileRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    let bestD = Infinity;
+    Array.from(el.children).forEach((child, i) => {
+      const d = Math.abs(child.offsetLeft + child.offsetWidth / 2 - center);
+      if (d < bestD) {
+        bestD = d;
+        best = i;
+      }
+    });
+    setActive((a) => (a === best ? a : best));
+  };
+
+  const scrollToCard = (i) => {
+    const el = mobileRef.current;
+    const child = el?.children[i];
+    if (!el || !child) return;
+    el.scrollTo({
+      left: child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  };
 
   /* ---------- drag handlers (desktop stage) ---------- */
   const onPointerDown = (e) => {
@@ -195,7 +232,6 @@ export default function FeaturedProduct() {
 
     // drag left → next card, drag right → previous card.
     // Exactly ONE card per drag gesture, so fast drags can never skip cards.
-    // The user must release and drag again to advance further.
     if (d.moved && !d.stepped && Math.abs(dx) >= STEP_PX) {
       d.stepped = true;
       go(dx < 0 ? 1 : -1);
@@ -207,7 +243,7 @@ export default function FeaturedProduct() {
     setDragging(false);
     // NOTE: `moved` is intentionally NOT reset here. The trailing click event
     // (if any) consumes it in onClickCapture below, and the next pointerdown
-    // resets it otherwise. A setTimeout(0) reset could fire before the click.
+    // resets it otherwise.
   };
 
   if (n === 0) return null;
@@ -215,12 +251,12 @@ export default function FeaturedProduct() {
   return (
     <section
       id="categories"
-      className="relative overflow-hidden py-12 lg:py-14"
+      className="relative overflow-hidden py-10 sm:py-12 lg:py-14"
       style={{ background: WHITE }}
     >
       {/* soft background shapes (lightened so the page reads as white) */}
       <div
-        className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full opacity-50 blur-3xl"
+        className="pointer-events-none absolute -right-40 -top-40 h-[320px] w-[320px] rounded-full opacity-50 blur-3xl sm:h-[520px] sm:w-[520px]"
         style={{ background: "radial-gradient(circle, #e1effb 0%, rgba(225,239,251,0) 70%)" }}
       />
       <div
@@ -234,15 +270,15 @@ export default function FeaturedProduct() {
       <Molecule className="pointer-events-none absolute -top-2 right-[-30px] hidden w-[420px] opacity-50 lg:block" flip />
       <Molecule className="pointer-events-none absolute -bottom-4 -left-16 hidden w-[300px] opacity-40 lg:block" />
 
-      <div className="relative mx-auto grid max-w-[1760px] items-center gap-10 px-[5%] lg:grid-cols-[22%_1fr] lg:gap-4 lg:px-[2%] lg:py-[2%]">
+      <div className="relative mx-auto grid max-w-[1760px] items-center gap-8 px-5 sm:px-[5%] lg:grid-cols-[22%_1fr] lg:gap-4 lg:px-[2%] lg:py-[2%]">
         <Reveal direction="left" className="lg:pl-2">
-          <span className="inline-flex items-center gap-2.5 rounded-full bg-brand-100 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#0e3a5d]">
+          <span className="inline-flex items-center gap-2.5 rounded-full bg-brand-100 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0e3a5d] sm:px-4 sm:py-2 sm:text-[12px] sm:tracking-[0.22em]">
             <span className="h-2 w-2 rounded-full bg-brand-700" />
             Featured Products
           </span>
 
           <h2
-            className="mt-8 text-[38px] leading-[1.05] text-black-800 sm:text-[44px] lg:text-[clamp(30px,2.5vw,42px)] lg:mb-10"
+            className="mt-5 text-[30px] leading-[1.1] text-black-800 sm:mt-8 sm:text-[44px] sm:leading-[1.05] lg:text-[clamp(30px,2.5vw,42px)] lg:mb-10"
             style={{ fontWeight: 500 }}
           >
             Premium Titanium
@@ -254,23 +290,23 @@ export default function FeaturedProduct() {
             </span>
           </h2>
 
-          <p className="mt-4 max-w-[320px] text-[15px] leading-[1.65] text-[#52667d]">
+          <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-[#52667d] sm:text-[15px] sm:leading-[1.65] lg:max-w-[320px]">
             Top rutile and anatase TiO2 grades from Kronos, Tronox, Venator, DuPont and more – for paints, plastics, inks and masterbatch.
           </p>
 
           <Link
             href="/products?category=titanium-dioxide"
-            className="group mt-6 inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] bg-brand-800"
+            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full bg-brand-800 py-1.5 pl-5 pr-1.5 text-[13.5px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] sm:pl-6 sm:text-[14px]"
           >
             View All Titanium Dioxide
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0e3a5d] transition group-hover:translate-x-0.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0e3a5d] transition group-hover:translate-x-0.5">
               <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.8} />
             </span>
           </Link>
         </Reveal>
 
         {/* ---------------- slider ---------------- */}
-        <Reveal direction="right" duration={0.9}>
+        <Reveal direction="right" duration={0.9} className="min-w-0">
           <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             {/* desktop */}
             <div className="relative hidden lg:block">
@@ -319,8 +355,6 @@ export default function FeaturedProduct() {
                         opacity: { duration: 0.35 },
                       }}
                       style={{ position: "absolute", pointerEvents: visible ? "auto" : "none" }}
-                      /* No onClickCapture here any more: it used to preventDefault()
-                         on every non-active card, which stopped the Link from navigating. */
                     >
                       <CatCard c={c} active={isActive} />
                     </motion.div>
@@ -352,12 +386,41 @@ export default function FeaturedProduct() {
             </div>
 
             {/* mobile / tablet: swipe row */}
-            <div className="-mx-[5%] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[5%] pb-4 pt-6 lg:hidden">
-              {cats.map((c, i) => (
-                <div key={c.id} className="w-[280px] shrink-0 snap-center">
-                  <CatCard c={c} active={i === active} />
-                </div>
-              ))}
+            <div className="lg:hidden">
+              <div
+                ref={mobileRef}
+                onScroll={onMobileScroll}
+                className="relative -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth px-5 pb-5 pt-3 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-[5%] sm:gap-4 sm:px-[5%] sm:pt-6 [&::-webkit-scrollbar]:hidden"
+                style={{ WebkitOverflowScrolling: "touch", overscrollBehaviorX: "contain" }}
+              >
+                {cats.map((c, i) => (
+                  <div
+                    key={c.id}
+                    className="w-[76vw] max-w-[300px] shrink-0 snap-center sm:w-[300px]"
+                  >
+                    <CatCard c={c} active={i === active} />
+                  </div>
+                ))}
+              </div>
+
+              {/* mobile dots: tap area is larger than the visible pill */}
+              <div className="flex items-center justify-center">
+                {cats.map((c, i) => (
+                  <button
+                    key={c.id}
+                    aria-label={`Show ${c.title}`}
+                    aria-current={i === active}
+                    onClick={() => scrollToCard(i)}
+                    className="flex h-6 items-center px-1"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all duration-300 ${
+                        i === active ? "w-7 bg-[#0e3a5d]" : "w-2 bg-[#cfe3f5]"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>
