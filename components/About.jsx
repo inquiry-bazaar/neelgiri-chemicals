@@ -151,18 +151,26 @@ export default function About() {
               const Icon = f.icon;
               return (
                 <Reveal key={f.title} direction="up" delay={0.25 + i * 0.12} className="h-full">
-                  <div className="group relative h-full overflow-hidden rounded-2xl bg-white p-4 shadow-[0_10px_30px_rgba(10,60,110,0.10)] ring-1 ring-brand-900/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(10,60,110,0.16)]">
-                    <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-200 transition-transform duration-500 group-hover:scale-x-100" />
+<div className="group relative h-full overflow-hidden rounded-2xl bg-white p-4 shadow-[0_10px_30px_rgba(10,60,110,0.10)] ring-1 ring-brand-900/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(10,60,110,0.16)]">
+  <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-200 transition-transform duration-500 group-hover:scale-x-100" />
 
-                    <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-100 blur-xl transition duration-500 group-hover:scale-150" />
+  <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-100 blur-xl transition duration-500 group-hover:scale-150" />
 
-                    <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-brand-700 text-white shadow-[0_8px_18px_rgba(5,150,105,0.35)] transition duration-300 group-hover:rotate-6 group-hover:scale-110">
-                      <Icon className="h-5 w-5" strokeWidth={2} />
-                    </span>
+  {/* icon + number side by side */}
+  <div className="relative flex items-center gap-3">
+    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white shadow-[0_8px_18px_rgba(33,131,199,0.35)] transition duration-300 group-hover:rotate-6 group-hover:scale-110">
+      <Icon className="h-6 w-6" strokeWidth={2} />
+    </span>
 
-                    <h3 className="relative mt-3 text-[13px] font-bold leading-snug text-brand-900 mb-4">{f.title}</h3>
-                    <p className="relative mt-1 text-[11.5px] leading-[1.55] text-brand-900/70">{f.text}</p>
-                  </div>
+    <h3 className="font-serif text-[30px] font-bold leading-none text-brand-900">
+      {f.title}
+    </h3>
+  </div>
+
+  <p className="relative mt-3 text-[13px] leading-[1.5] text-brand-900/70">
+    {f.text}
+  </p>
+</div>
                 </Reveal>
               );
             })}
