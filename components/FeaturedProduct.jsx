@@ -25,7 +25,7 @@ const cats = featuredProducts.map((p) => ({
 }));
 
 const STEP_PX = 60; // drag distance needed to advance ONE card (one card per drag)
-const DRAG_THRESHOLD = 6; // px of movement before a press counts as a drag
+const DRAG_THRESHOLD = 10; // px of movement before a press counts as a drag (was 6: too easy to trip on a normal click)
 
 // Every card is the same size: square image + info panel
 const FOOTER = 96; // info panel height (px)
@@ -178,6 +178,7 @@ export default function FeaturedProduct() {
   /* ---------- drag handlers (desktop stage) ---------- */
   const onPointerDown = (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    // a fresh press always starts with moved=false, so a plain click can navigate
     drag.current = { down: true, moved: false, stepped: false, x: e.clientX };
   };
 
@@ -204,10 +205,9 @@ export default function FeaturedProduct() {
   const endDrag = () => {
     drag.current.down = false;
     setDragging(false);
-    // keep `moved` true until after the trailing click event has fired
-    setTimeout(() => {
-      drag.current.moved = false;
-    }, 0);
+    // NOTE: `moved` is intentionally NOT reset here. The trailing click event
+    // (if any) consumes it in onClickCapture below, and the next pointerdown
+    // resets it otherwise. A setTimeout(0) reset could fire before the click.
   };
 
   if (n === 0) return null;
@@ -287,9 +287,10 @@ export default function FeaturedProduct() {
                 onDragStart={(e) => e.preventDefault()} /* stops native image/link ghost-drag */
                 onClickCapture={(e) => {
                   if (drag.current.moved) {
-                    /* swallow the click that ends a drag */
+                    /* swallow the click that ends a real drag, then reset */
                     e.preventDefault();
                     e.stopPropagation();
+                    drag.current.moved = false;
                   }
                 }}
               >
@@ -318,12 +319,8 @@ export default function FeaturedProduct() {
                         opacity: { duration: 0.35 },
                       }}
                       style={{ position: "absolute", pointerEvents: visible ? "auto" : "none" }}
-                      onClickCapture={(e) => {
-                        if (!isActive) {
-                          e.preventDefault();
-                          setActive(i);
-                        }
-                      }}
+                      /* No onClickCapture here any more: it used to preventDefault()
+                         on every non-active card, which stopped the Link from navigating. */
                     >
                       <CatCard c={c} active={isActive} />
                     </motion.div>
