@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 
-export default function PCTA({
+export default function CTA({
   eyebrow = "Get a quote",
   title = "Need Titanium Dioxide for your business?",
   text = "Tell us the grade and quantity you need. We'll reply with availability and the best price, usually the same day.",
@@ -10,8 +10,8 @@ export default function PCTA({
   contactHref = "/contact",
 }) {
   return (
-    <section className="px-6 py-14">
-      <div className="mirror-card relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-amber-100 bg-gradient-to-br from-amber-50 via-white to-amber-50 px-6 py-12 text-center shadow-lg shadow-slate-900/10 sm:px-12">
+    <section className="bg-white py-14">
+      <div className="mirror-card relative w-full overflow-hidden rounded-3xl border border-amber-100 bg-gradient-to-br from-amber-50 via-white to-amber-50 px-6 py-12 text-center shadow-lg shadow-slate-900/10 sm:px-12">
         {/* colourless mirror shine */}
         <span
           aria-hidden="true"

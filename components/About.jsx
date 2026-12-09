@@ -13,7 +13,7 @@ const features = [
   { icon: UserCheck, title: "8", text: "states our reviewers buy from" },
 ];
 
-const IMG_MAIN = "/images/hero.png";
+const IMG_MAIN = "/base_hero_banner_.png";
 const IMG_LEFT = "/about_illustration_1.png";
 const IMG_RIGHT = "/images/why.png";
 

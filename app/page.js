@@ -7,7 +7,7 @@ import VideoReveal from "@/components/VideoReveal";
 import Carousel from "@/components/Carousel";
 import FeaturedProduct from "@/components/FeaturedProduct";
 import CategoriesP from "@/components/CategoriesP";
-import PCTA from "@/components/PCTA";
+import CTA from "@/components/CTA";
 
 export default function Home() {
   return (
@@ -17,7 +17,7 @@ export default function Home() {
       <Carousel/>
       <About />
       <CategoriesP />
-      <PCTA/>
+      <CTA/>
       <WhyChoose />
       <Industries />
       <VideoReveal />
