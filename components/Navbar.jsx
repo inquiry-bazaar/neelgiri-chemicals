@@ -161,7 +161,7 @@ export default function Navbar() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2 rounded-full bg-[#0866f5] px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4" />
@@ -418,7 +418,7 @@ export default function Navbar() {
                   setOpen(false);
                   setQuoteOpen(true);
                 }}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#0866f5] px-6 py-3 text-base font-semibold text-white"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-base font-semibold text-white"
               >
                 Get a Quote
                 <ArrowRight className="h-5 w-5" />

@@ -12,9 +12,8 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[560px] overflow-hidden pt-[84px] lg:h-[700px]"
+      className="relative flex min-h-[560px] items-center justify-center overflow-hidden pt-[72px] lg:h-[700px] lg:pt-[104px]"
     >
-      {/* Background video (file lives in /public) */}
       <video
         autoPlay
         muted
@@ -28,37 +27,37 @@ export default function Hero() {
         <source src="/Titanium_Dioxide_Complete_Video.mp4" type="video/mp4" />
       </video>
 
-      {/* Soft overlay so the text stays readable */}
+      {/* Soft centered overlay so the text stays readable */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "linear-gradient(to right, rgba(234,245,255,.92) 0%, rgba(234,245,255,.7) 40%, rgba(234,245,255,0) 75%)",
+            "radial-gradient(ellipse at center, rgba(234,245,255,.92) 0%, rgba(234,245,255,.75) 40%, rgba(234,245,255,.25) 80%, rgba(234,245,255,0) 100%)",
         }}
       />
 
       {/* Copy */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-[6%] pb-24 pt-8 lg:px-[5.5%] lg:pt-28">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[6%] py-12 lg:px-[5.5%]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="max-w-[560px] lg:w-[44%] lg:max-w-none"
+          className="mx-auto flex max-w-[900px] flex-col items-center text-center"
         >
-          <h1 className="mb-8 font-serif text-[34px] font-semibold leading-[1.1] text-brand-900 sm:text-[54px] lg:text-[clamp(40px,3.7vw,52px)]">
+          <h1 className="mb-8 font-serif text-[34px] font-semibold leading-[1.15] text-brand-900 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
             Titanium Dioxide Supplier in India
             <br />
             <span className="text-brand-700">Powering a Cleaner Tomorrow</span>
           </h1>
 
-          {/* <p className="mb-12 mt-6 max-w-[470px] text-[18px] leading-[1.6] text-brand-900/90">
+          {/* <p className="mx-auto mb-12 mt-6 max-w-[620px] text-[18px] leading-[1.6] text-brand-900/90">
             Rutile and anatase TiO₂ from Ti-Pure, Kronos, Tronox, Venator, KMML,
             LB Group and more. Over 50 grades with prices listed, packed in 25 kg
             bags and shipped by road to every state.
           </p> */}
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/products"
               className="btn-primary !rounded-full !px-8 !py-4 !text-[17px]"
