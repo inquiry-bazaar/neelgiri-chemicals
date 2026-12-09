@@ -2,18 +2,25 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 
+// One entry per brand (no duplicates). Put all files in /public/images/partners/
 const BRANDS = [
-  { name: "Ti-Pure", logo: "https://www.chemours.com/en/-/media/images/corporate/chemours-logo.svg" }, // Chemours (owner of Ti-Pure)
-  { name: "Kronos", logo: "https://www.kronosww.com/wp-content/themes/kronosto2/dist/images/kronos-masterlogo-tm.svg" },
-  { name: "Tronox", logo: "https://www.tronox.com/wp-content/themes/tronox/assets/images/tronox-logo-color.svg" },
-  { name: "Venator", logo: "https://www.venatorcorp.com/~/media/Images/V/Venator/logo/venator-logo.svg?iar=0" },
-  { name: "KMML KEMOX", logo: "https://www.kmml.com/themes/user/images/kmml-logo.png" },
-  { name: "LB Group", logo: "https://www.lomonbillions.global/wp-content/themes/lomon2020/png/lb-group.png" },
-  { name: "Yibin Tianyuan", logo: "" }, // No clean public logo URL found
-  { name: "Jinhai", logo: "" },
-  { name: "Shandong Dawn", logo: "" },
-  { name: "Boom", logo: "" },
-  { name: "Tikon", logo: "" },
+  { name: "Kronos", logo: "/images/partners/1.webp" },
+  { name: "Ti-Pure", logo: "/images/partners/2.webp" },
+  { name: "Tronox", logo: "/images/partners/3.webp" },
+  { name: "Jinhai", logo: "/images/partners/4.webp" },
+  { name: "Shandong Dawn", logo: "/images/partners/5.webp" },
+  { name: "KMML KEMOX", logo: "/images/partners/6.webp" },
+  { name: "Doguide", logo: "/images/partners/7.webp" },
+  { name: "Venator", logo: "/images/partners/8.webp" },
+  { name: "Tikon", logo: "/images/partners/9.webp" },
+  { name: "Tiho", logo: "/images/partners/logo1-3.webp" },
+  { name: "Cosmo", logo: "/images/partners/logo7.png" },
+  { name: "LB Group", logo: "/images/partners/logo8.png" },
+  { name: "Inter-China", logo: "/images/partners/logo10.webp" },
+  { name: "Opatti", logo: "/images/partners/logo14.webp" },
+  { name: "CHTi", logo: "/images/partners/logo16.webp" },
+  { name: "Yibin Tianyuan", logo: "" }, // no logo available yet
+  { name: "Boom", logo: "" }, // no logo available yet
 ];
 
 const SPEED = 40; // px per second
@@ -32,11 +39,14 @@ function BrandCard({ name, logo }) {
   const showImage = logo && !failed;
 
   return (
-    <div className="group relative shrink-0 w-40 sm:w-48 overflow-hidden rounded-2xl border border-sky-100/70 bg-gradient-to-b from-sky-100 to-sky-200/80 p-5 pb-6 flex flex-col items-center gap-3 shadow-lg shadow-blue-900/15 transition duration-300 hover:-translate-y-1.5 hover:from-sky-100 hover:to-cyan-200 hover:shadow-xl hover:shadow-blue-700/30">
-      {/* blue accent bar along the bottom edge */}
-      <span className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-500 opacity-50 group-hover:opacity-100 transition" />
+    <div className="mirror-card group relative shrink-0 w-52 sm:w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 pb-6 flex flex-col items-center gap-3 shadow-md shadow-slate-900/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-slate-900/15">
+      {/* mirror shine sweep (colourless) */}
+      <span
+        aria-hidden="true"
+        className="mirror-sweep pointer-events-none absolute left-0 top-0 z-10 h-full w-1/3 bg-gradient-to-r from-transparent via-slate-300/40 to-transparent"
+      />
 
-      <div className="h-16 w-full flex items-center justify-center">
+      <div className="relative h-28 sm:h-36 w-full flex items-center justify-center">
         {showImage ? (
           <img
             src={logo}
@@ -44,15 +54,15 @@ function BrandCard({ name, logo }) {
             loading="lazy"
             draggable={false}
             onError={() => setFailed(true)}
-            className="max-h-16 max-w-full object-contain mix-blend-multiply"
+            className="max-h-full max-w-full object-contain mix-blend-multiply"
           />
         ) : (
-          <div className="h-14 w-14 rounded-full bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-sky-50 font-semibold tracking-wide flex items-center justify-center ring-4 ring-sky-300/70 shadow-md shadow-blue-700/30">
+          <div className="h-20 w-20 rounded-full text-lg bg-slate-100 text-slate-600 font-semibold tracking-wide flex items-center justify-center ring-4 ring-slate-200/80">
             {initials(name)}
           </div>
         )}
       </div>
-      <span className="text-sm font-semibold text-blue-950 text-center">
+      <span className="relative text-sm font-semibold text-slate-800 text-center">
         {name}
       </span>
     </div>
@@ -139,23 +149,14 @@ export default function Carousel({ brands = BRANDS }) {
   };
 
   return (
-    <section className="relative overflow-hidden border-y border-sky-400/50 py-14">
-      {/* faint dot grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{ backgroundSize: "22px 22px" }}
-      />
-      {/* colour glows for depth */}
-      <div className="pointer-events-none absolute -top-24 -left-16 h-72 w-96 rounded-full bg-cyan-100/70 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -right-10 h-72 w-96 rounded-full bg-indigo-400/40 blur-3xl" />
-
+    <section className="relative overflow-hidden border-y border-amber-100 bg-amber-50/70 py-14">
       <div className="relative mx-auto max-w-full px-6">
         <div className="flex items-end justify-between mb-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-900">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700">
               Trusted partners
             </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-blue-950">
+            <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
               Brands we supply
             </h2>
           </div>
@@ -163,14 +164,14 @@ export default function Carousel({ brands = BRANDS }) {
             <button
               onClick={() => scrollByCard(-1)}
               aria-label="Previous brands"
-              className="h-10 w-10 rounded-full bg-blue-700 text-sky-50 shadow-md shadow-blue-900/30 hover:bg-blue-800 hover:-translate-y-0.5 transition"
+              className="h-10 w-10 rounded-full bg-amber-500 text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8592;
             </button>
             <button
               onClick={() => scrollByCard(1)}
               aria-label="Next brands"
-              className="h-10 w-10 rounded-full bg-blue-700 text-sky-50 shadow-md shadow-blue-900/30 hover:bg-blue-800 hover:-translate-y-0.5 transition"
+              className="h-10 w-10 rounded-full bg-amber-500 text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8594;
             </button>

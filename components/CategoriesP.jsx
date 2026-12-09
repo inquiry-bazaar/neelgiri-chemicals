@@ -12,43 +12,26 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Img from "@/components/ui/Img";
-import { getProductBySlug } from "@/lib/products";
+import { categories, categoryCoverImages } from "@/lib/products";
 import { industries } from "@/lib/company";
 
 const HERO_IMAGE = "/all_products_2.png";
 const MOLECULE_IMAGE = "/images/molecule.png";
 
-/* Hand-picked products shown in the carousel (all have photos). */
-const FEATURED = [
-  "tr92-venator-titanium-dioxide",
-  "organic-pigment-powder",
-  "cabot-monarch-1300-carbon-black",
-  "rutile-titanium-dioxide-powder",
-  "pda-1000-titanium-dioxide-anatase-grade",
-  "red-iron-oxide-powder",
-  "dupont-titanium-dioxide-r104",
-  "sudarshan-pigment-powders",
-  "carbon-black-powder",
-  "zinc-oxide-powder",
-  "orange-pigment-powder",
-  "green-chrome-oxide-powder",
-];
-
 const PER_SET = 4; // cards shown at a time
 
-const featured = FEATURED.map(getProductBySlug)
-  .filter(Boolean)
-  .map((p) => ({
-    slug: p.slug,
-    name: p.name,
-    desc: p.categoryLabel,
-    img: p.images,
-    href: `/products/${p.slug}`,
-  }));
+/* Every product category, with a cover photo taken from its first product */
+const featured = categories.map((c) => ({
+  slug: c.id,
+  name: c.label,
+  desc: c.tagline,
+  img: categoryCoverImages(c.id),
+  href: `/products?category=${c.id}`,
+}));
 
 const features = [
   { icon: ShieldCheck, title: "ISO-Certified", text: "Consistent quality, assured performance." },
-  { icon: FlaskConical, title: "280+ Raw Materials", text: "Titanium dioxide, resins, stearates, glass beads and more." },
+  { icon: FlaskConical, title: `${categories.length} Product Categories`, text: "Titanium dioxide, pigments, carbon black, oxides and dyes." },
   { icon: Globe, title: `${industries.length} Industries Served`, text: "From paints and plastics to road construction." },
 ];
 
@@ -133,7 +116,7 @@ function HeroArt() {
 }
 
 
-export default function FeaturedProducts() {
+export default function CategoriesP() {
   const router = useRouter();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -151,9 +134,11 @@ export default function FeaturedProducts() {
     return () => clearInterval(t);
   }, [paused, total]);
 
+  if (total === 0) return null;
+
   return (
     <section
-      id="featured-products"
+      id="catoegries"
       className="relative isolate overflow-hidden bg-white"
     >
 
@@ -176,19 +161,19 @@ export default function FeaturedProducts() {
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-4 py-2 text-[13px] font-medium text-[#1b3f8b] shadow-sm backdrop-blur">
                 <FlaskConical className="h-4 w-4 text-[#c8921f]" />
-                Featured Products
+                Our Categories
               </span>
               <span className="hidden h-px w-24 bg-brand-700 sm:block" />
             </div>
 
             <h2 className="mt-7 font-serif text-[38px] font-semibold leading-[1.1] tracking-tight text-[#0f2a5c] sm:text-[48px] lg:text-[clamp(34px,3.3vw,52px)]">
-              <span className="block whitespace-nowrap">Performance Chemicals</span>
-              <span className="block whitespace-nowrap">&amp; Materials for</span>
+              <span className="block whitespace-nowrap">Pigments, Dyes &amp;</span>
+              <span className="block whitespace-nowrap">Chemical Powders for</span>
               <em className="block whitespace-nowrap font-medium italic text-[#c8921f]">Every Industry</em>
             </h2>
 
             <p className="mt-10 max-w-[420px] text-[16px] leading-relaxed text-[#5b6b85] lg:text-[17px]">
-              Rutile titanium dioxide, resins, stearates, glass beads and road-marking materials – supplied from New Delhi since 2004.
+              From rutile titanium dioxide and carbon black to oxides, solvent dyes and cationic dyes – explore all {categories.length} product categories, supplied from New Delhi since 2004.
             </p>
 
             <div className="mt-8 flex items-center gap-5">
@@ -197,7 +182,7 @@ export default function FeaturedProducts() {
                   href="/products"
                   className="inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-2 pl-7 pr-2 text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91]"
                 >
-                  Explore Our Products
+                  Explore All Categories
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e]">
                     <ArrowRight className="h-4 w-4" />
                   </span>
@@ -249,84 +234,69 @@ export default function FeaturedProducts() {
         >
           <div className="flex items-center gap-3">
             <button
-              aria-label="Previous product"
+              aria-label="Previous category"
               onClick={() => go(-1)}
               className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
 
-            <div className="flex min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-2 [scrollbar-width:none] lg:overflow-visible">
+<div className="flex min-w-0 flex-1 items-stretch gap-4 overflow-x-auto py-2 [scrollbar-width:none] lg:overflow-visible">
               {visible.map((c, index) => {
                 const i = start + index;
                 const isActive = i === active;
                 return (
-                  <motion.button
-                    key={c.slug}
-                    layout
-                    onClick={() => (isActive ? router.push(c.href) : setActive(i))}
-                    transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                    className={`group relative h-[360px] shrink-0 overflow-hidden rounded-[30px] text-left lg:h-[400px] lg:min-w-0 ${
-                      isActive
-                        ? "w-[420px] max-w-[80vw] shadow-[0_26px_50px_-16px_rgba(30,80,180,0.65)] ring-2 ring-[#d6b65f] lg:w-auto lg:max-w-none lg:flex-[1.6]"
-                        : "w-[280px] border border-[#dbe6f5] shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)] lg:w-auto lg:flex-1"
-                    }`}
-                  >
-                    <Img
-                      src={c.img}
-                      alt={c.name}
-                      className="absolute inset-0 h-full w-full object-contain transition duration-700 group-hover:scale-110"
-                    />
-                    <div
-                      className={`absolute inset-0 ${
-                        isActive
-                          ? "bg-gradient-to-t from-[#0a2a63] via-[#0f3d92]/55 to-[#0a2a63]/5"
-                          : "bg-gradient-to-t from-[#0a2a63]/90 via-[#0a2a63]/35 to-transparent"
-                      }`}
-                    />
+<motion.button
+  key={c.slug}
+  layout
+  onClick={() => (isActive ? router.push(c.href) : setActive(i))}
+  transition={{ type: "spring", stiffness: 260, damping: 28 }}
+  className={`group relative flex w-[280px] shrink-0 flex-col overflow-hidden rounded-[30px] bg-white text-left lg:w-auto lg:min-w-0 lg:flex-1 ${
+    isActive
+      ? "shadow-[0_26px_50px_-16px_rgba(30,80,180,0.65)] ring-2 ring-[#d6b65f]"
+      : "border border-[#dbe6f5] shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)]"
+  }`}
+>
+  {/* Image: same square frame on every card */}
+  <div className="relative aspect-square w-full bg-[#0a2a63]">
+    <Img
+      src={c.img}
+      alt={c.name}
+      className="absolute inset-0 h-full w-full object-contain transition duration-700 group-hover:scale-[1.03]"
+    />
 
-                    <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-brand-600 px-3 py-1 text-[12px] font-semibold tracking-[0.15em] text-white backdrop-blur-md">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+    <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-brand-600 px-3 py-1 text-[12px] font-semibold tracking-[0.15em] text-white backdrop-blur-md">
+      {String(i + 1).padStart(2, "0")}
+    </span>
 
-                    <span
-                      className={`absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full transition-colors ${
-                        isActive
-                          ? "bg-brand-600 text-[#0a2e6e] text-white"
-                          : "border border-white/40 bg-brand-900 text-white backdrop-blur-md group-hover:bg-white group-hover:text-[#0a2e6e]"
-                      }`}
-                    >
-                      <ArrowRight className="h-5 w-5 " />
-                    </span>
+    <span
+      className={`absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors ${
+        isActive
+          ? "bg-brand-600"
+          : "border border-white/40 bg-brand-900 backdrop-blur-md group-hover:bg-white group-hover:text-[#0a2e6e]"
+      }`}
+    >
+      <ArrowRight className="h-5 w-5" />
+    </span>
+  </div>
 
-                    <div className="absolute inset-x-5 bottom-5">
-                      <div className={`mb-3 h-[2px] rounded-full bg-[#d6b86b] ${isActive ? "w-14" : "w-8"}`} />
-                      <p
-                        className={`whitespace-pre-line font-serif font-semibold leading-[1.1] text-white ${
-                          isActive ? "text-[28px]" : "text-[21px]"
-                        }`}
-                      >
-                        {c.name}
-                      </p>
-                      {isActive && (
-                        <>
-                          <p className="mt-2 max-w-[300px] text-[14.5px] leading-snug text-white/80">
-                            {c.desc}
-                          </p>
-                          <p className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#e6c778]">
-                            View product
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </p>
-                        </>
-                      )}
-                    </div>
-                  </motion.button>
+  {/* Caption: fixed height so every card is identical */}
+  <div className="flex h-[120px] flex-col justify-center bg-gradient-to-b from-[#0f3d92] to-[#0a2a63] px-5">
+    <div className={`mb-2 h-[2px] w-10 rounded-full ${isActive ? "bg-[#e6c778]" : "bg-[#d6b86b]/70"}`} />
+    <p className="font-serif text-[22px] font-semibold leading-[1.1] text-white">
+      {c.name}
+    </p>
+    <p className="mt-1.5 line-clamp-1 text-[13.5px] leading-snug text-white/75">
+      {c.desc}
+    </p>
+  </div>
+</motion.button>
                 );
               })}
             </div>
 
             <button
-              aria-label="Next product"
+              aria-label="Next category"
               onClick={() => go(1)}
               className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
             >

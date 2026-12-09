@@ -3,49 +3,25 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Atom,
-  ChevronRight,
-  CircleDot,
-  Cog,
-  FlaskConical,
-  Layers,
-  Network,
-  Route,
-  Sprout,
-} from "lucide-react";
+import { ArrowRight, Atom, ChevronRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import Img from "@/components/ui/Img";
-import { categories, categoryCoverImages } from "@/lib/products";
+import { featuredProducts, formatPrice } from "@/lib/products";
 
 
 const GOLD = "#d8b568";
 const WHITE = "#ffffff";
 
-const ICONS = {
-  atom: Atom,
-  road: Route,
-  circles: CircleDot,
-  network: Network,
-  layers: Layers,
-  flask: FlaskConical,
-  sprout: Sprout,
-  cog: Cog,
-};
-
-/* "Road Marking Paint" → ["Road Marking", "Paint"]; single words keep line 2 empty */
-const splitLabel = (label) => {
-  const i = label.lastIndexOf(" ");
-  return i === -1 ? [label, ""] : [label.slice(0, i), label.slice(i + 1)];
-};
-
-const cats = categories.map((c) => ({
-  id: c.id,
-  lines: splitLabel(c.label),
-  desc: c.tagline,
-  icon: ICONS[c.icon] ?? FlaskConical,
-  img: categoryCoverImages(c.id),
+/* Featured titanium dioxide products shown in the slider */
+const cats = featuredProducts.map((p) => ({
+  id: p.slug,
+  title: p.name,
+  desc: p.price
+    ? `${formatPrice(p.price)} / ${p.priceUnit} · ${p.categoryLabel}`
+    : p.categoryLabel,
+  icon: Atom,
+  img: p.images,
+  href: `/products/${p.slug}`,
 }));
 
 const STEP_PX = 60; // drag distance needed to advance ONE card (one card per drag)
@@ -97,11 +73,11 @@ function Molecule({ className = "", flip = false }) {
 
 function CatCard({ c, active = false }) {
   const Icon = c.icon;
-  const title = c.lines.join(" ").trim();
+  const title = c.title;
 
   return (
     <Link
-      href={`/products?category=${c.id}`}
+      href={c.href}
       aria-label={title}
       draggable={false}
       className={`group flex h-full w-full flex-col overflow-hidden rounded-[22px] border-2 bg-white transition-all duration-500 ${
@@ -136,7 +112,7 @@ function CatCard({ c, active = false }) {
 
         <div className="min-w-0 flex-1">
           <p
-            className={`text-[14.5px] font-semibold leading-[1.2] ${
+            className={`line-clamp-2 text-[14.5px] font-semibold leading-[1.2] ${
               active ? "text-white" : "text-[#0e3a5d]"
             }`}
           >
@@ -164,9 +140,9 @@ function CatCard({ c, active = false }) {
 }
 
 
-export default function Categories() {
+export default function FeaturedProduct() {
   const n = cats.length;
-  const [active, setActive] = useState(0); // first category starts as the big main card
+  const [active, setActive] = useState(0); // first product starts as the big main card
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
 
@@ -234,6 +210,8 @@ export default function Categories() {
     }, 0);
   };
 
+  if (n === 0) return null;
+
   return (
     <section
       id="categories"
@@ -260,31 +238,31 @@ export default function Categories() {
         <Reveal direction="left" className="lg:pl-2">
           <span className="inline-flex items-center gap-2.5 rounded-full bg-brand-100 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#0e3a5d]">
             <span className="h-2 w-2 rounded-full bg-brand-700" />
-            Our Categories
+            Featured Products
           </span>
 
           <h2
             className="mt-8 text-[38px] leading-[1.05] text-black-800 sm:text-[44px] lg:text-[clamp(30px,2.5vw,42px)] lg:mb-10"
             style={{ fontWeight: 500 }}
           >
-            Diverse Solutions
+            Premium Titanium
             <br />
-            for a Better
+            Dioxide Grades
             <br />
             <span className="italic text-brand-700" style={{ fontWeight: 600, fontSize: "1.12em" }}>
-              Tomorrow
+              for Every Need
             </span>
           </h2>
 
           <p className="mt-4 max-w-[320px] text-[15px] leading-[1.65] text-[#52667d]">
-            From rutile titanium dioxide to road-marking materials – explore the full Guruji Colours Enterprises range across 8 product categories.
+            Top rutile and anatase TiO2 grades from Kronos, Tronox, Venator, DuPont and more – for paints, plastics, inks and masterbatch.
           </p>
 
           <Link
-            href="/products"
+            href="/products?category=titanium-dioxide"
             className="group mt-6 inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] bg-brand-800"
           >
-            Explore All Categories
+            View All Titanium Dioxide
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0e3a5d] transition group-hover:translate-x-0.5">
               <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.8} />
             </span>
@@ -354,7 +332,7 @@ export default function Categories() {
               </div>
 
               <button
-                aria-label="Next category"
+                aria-label="Next product"
                 onClick={() => go(1)}
                 className="absolute right-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#1a68a0]/15 bg-white text-[#0e3a5d] shadow-[0_12px_28px_-10px_rgba(14,58,93,0.4)] transition hover:scale-105 hover:bg-[#1a68a0] hover:text-white"
               >
@@ -366,7 +344,7 @@ export default function Categories() {
                 {cats.map((c, i) => (
                   <button
                     key={c.id}
-                    aria-label={`Show ${c.lines.join(" ").trim()}`}
+                    aria-label={`Show ${c.title}`}
                     onClick={() => setActive(i)}
                     className={`h-2 rounded-full transition-all duration-300 ${
                       i === active ? "w-9 bg-[#0e3a5d]" : "w-7 bg-[#cfe3f5] hover:bg-[#8fbbe0]"
