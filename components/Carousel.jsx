@@ -19,8 +19,6 @@ const BRANDS = [
   { name: "Inter-China", logo: "/images/partners/logo10.webp" },
   { name: "Opatti", logo: "/images/partners/logo14.webp" },
   { name: "CHTi", logo: "/images/partners/logo16.webp" },
-  { name: "Yibin Tianyuan", logo: "" }, // no logo available yet
-  { name: "Boom", logo: "" }, // no logo available yet
 ];
 
 const SPEED = 40; // px per second
