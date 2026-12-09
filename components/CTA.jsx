@@ -22,7 +22,7 @@ export default function CTA({
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700">
             {eyebrow}
           </p>
-          <h2 className="mx-auto mt-2 max-w-2xl text-2xl font-bold text-slate-900 sm:text-4xl">
+          <h2 className="mx-auto mt-2 max-w-4xl text-2xl font-bold text-slate-900 sm:text-4xl">
             {title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-slate-600">
