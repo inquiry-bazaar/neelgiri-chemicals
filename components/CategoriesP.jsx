@@ -84,6 +84,39 @@ function CategoryCard({ c, index }) {
   );
 }
 
+/* Static last card: text only, with an arrow. Fills the same height as the category cards. */
+function ViewAllCard({ index }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, delay: (index % 5) * 0.06 }}
+      whileHover={{ y: -6 }}
+      className="h-full"
+    >
+      <Link
+        href="/products"
+        className="group relative flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#d3b76e] bg-gradient-to-b from-[#0f3d92] to-[#0a2a63] p-5 text-left shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)] transition-shadow duration-300 hover:shadow-[0_26px_50px_-16px_rgba(30,80,180,0.65)] hover:ring-2 hover:ring-[#d6b65f] sm:p-6 lg:rounded-[24px]"
+      >
+        <div>
+          <div className="mb-3 h-[2px] w-10 rounded-full bg-[#d6b86b]/70 transition-colors group-hover:bg-[#e6c778]" />
+          <p className="font-serif text-[24px] font-semibold leading-[1.1] text-white sm:text-[32px] lg:text-[clamp(26px,2.2vw,38px)]">
+            View All Products
+          </p>
+          <p className="mt-2 text-[12.5px] leading-snug text-white/75 sm:text-[14px]">
+            Browse the complete catalogue.
+          </p>
+        </div>
+
+        <span className="mt-6 flex h-10 w-10 items-center justify-center self-end rounded-full bg-white text-[#0a2e6e] transition duration-300 group-hover:translate-x-1 group-hover:bg-[#d6b65f] sm:h-11 sm:w-11">
+          <ArrowRight className="h-4 w-4" />
+        </span>
+      </Link>
+    </motion.div>
+  );
+}
+
 export default function CategoriesP() {
   if (featured.length === 0) return null;
 
@@ -136,11 +169,11 @@ export default function CategoriesP() {
           </div>
         </motion.div>
 
-        {/* ---------- Grid of every category: 5 per row on desktop ---------- */}
         <div className="relative z-10 mt-8 grid grid-cols-2 gap-3.5 sm:mt-10 sm:grid-cols-3 sm:gap-5 lg:mt-12 lg:grid-cols-5 lg:gap-6">
           {featured.map((c, i) => (
             <CategoryCard key={c.slug} c={c} index={i} />
           ))}
+          <ViewAllCard index={featured.length} />
         </div>
       </div>
     </section>
