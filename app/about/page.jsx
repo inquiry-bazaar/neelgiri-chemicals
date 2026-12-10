@@ -68,13 +68,13 @@ const values = [
 
 const offerImages = [
   "/offers/ti.png",
-  "/offers/road.png",
-  "/offers/glass_b.png",
-  "/offers/hr.png",
-  "/offers/stearates.png",
-  "/offers/ic.png",
-  "/offers/sp.png",
-  "/offers/rm.png",
+  "/offers/anatese.png",
+  "/offers/pb.png",
+  "/offers/cb.png",
+  "/offers/cp.png",
+  "/offers/sd.png",
+  "/offers/ox.png",
+  "/offers/cd.png",
 ];
 
 export default function AboutPage() {
@@ -104,14 +104,14 @@ export default function AboutPage() {
               Chemical solutions,{" "}
               <span className="text-[#154f7b]">backed by people who care</span>
             </h2>
-            <div className="mt-5 space-y-4 text-[14px] leading-[1.8] text-[#52627e]">
-              <p>
+            <div className="mt-5 space-y-4 text-[16px] leading-[1.8] text-[#52627e] sm:text-[17px]">
+              <p className="font-medium leading-[1.7]">
                 {company.name} is a global chemical solutions supplier of specialty chemicals, industrial
                 minerals, performance additives and customised raw materials. Operating since {company.founded}, we are
                 an ISO-certified company serving customers across paint, ink and coating, plastics, adhesives,
                 rubber, ceramics, water treatment and road construction.
               </p>
-              <p>
+              <p className="font-medium leading-[1.7]">
                 Our range includes rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, starch,
                 thermoplastic road-marking paint and road-marking machines – with 280+ raw materials available in
                 total. We focus on matching each customer with the right grade, volume and price, and standing
@@ -171,8 +171,8 @@ export default function AboutPage() {
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b]">
                 <Icon size={21} />
               </span>
-              <h3 className="mt-4 text-[16px] font-extrabold tracking-[-0.02em] text-[#101d3d]">{title}</h3>
-              <p className="mt-2 text-[12px] leading-[1.7] text-[#687792]">{text}</p>
+              <h3 className="mt-4 text-[16px] font-extrabold tracking-[-0.02em] text-[#101d3d] ">{title}</h3>
+              <p className="mt-2 text-[14px] leading-[1.7] text-[#687792] font-medium leading-[1.7]">{text}</p>
             </article>
           ))}
         </div>
@@ -200,14 +200,13 @@ export default function AboutPage() {
         What we offer
       </h2>
     </div>
-    <p className="max-w-md text-[13px] leading-[1.7] text-[#52627e]">
+    <p className="max-w-md text-[16px] leading-[1.7] text-[#687792] font-medium leading-[1.7]" >
       Pigments, resins, stearates, glass beads, road-marking materials and machines –
       matched to your grade, volume and price.
     </p>
   </div>
 
   <div className="grid gap-4 lg:grid-cols-12">
-    {/* Feature image panel */}
    {/* Feature image panel */}
 <div className="relative min-h-[240px] overflow-hidden rounded-[20px] lg:sticky lg:top-[100px] lg:col-span-5 lg:h-[calc(100vh-130px)] lg:max-h-[640px] lg:min-h-[460px] lg:self-start">
       <img
@@ -317,7 +316,7 @@ const grow = isLonelyLast
           {/* bottom row */}
           <div className="relative z-10 mt-4 flex items-end justify-between gap-3">
             <div>
-              <span className="block text-[15px] font-extrabold leading-snug tracking-[-0.02em] text-[#101d3d] transition-colors duration-500 group-hover:text-white sm:group-hover:text-[20px]">
+              <span className="block text-[15px] font-extrabold leading-snug tracking-[-0.02em] text-[#101d3d] transition-colors duration-500 group-hover:text-[#101d3d] sm:group-hover:text-[20px]">
                 {category.label}
               </span>
               <span className="mt-1 block h-4 translate-y-2 overflow-hidden text-[11px] font-bold uppercase tracking-[0.12em] text-[#8fb8ff] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
