@@ -17,8 +17,17 @@ import {
   Printer,
   Shirt,
 } from "lucide-react";
-import { categoryById } from "@/lib/products";
+import Img from "@/components/ui/Img";
+import { categoryById, categoryCoverImages } from "@/lib/products";
 
+/*
+  Card background images
+  ----------------------
+  Each industry can set its own `image` (e.g. "/industries/paints-coatings.jpg",
+  placed in /public/industries/). If `image` is left null, the card falls back to
+  a product photo from the industry's first category, so every card has a
+  background out of the box.
+*/
 const industries = [
   {
     slug: "paints-coatings",
@@ -26,6 +35,7 @@ const industries = [
     desc: "Opacity, brightness and durability for decorative, industrial and protective coatings.",
     categories: ["titanium-dioxide", "pigment-powder", "oxide-powder", "carbon-black"],
     icon: PaintBucket,
+    image: null,
   },
   {
     slug: "plastics",
@@ -33,6 +43,7 @@ const industries = [
     desc: "Colour and masterbatch solutions for films, moulded parts, pipes and packaging.",
     categories: ["titanium-dioxide", "pigment-powder", "carbon-black", "solvent-dyes"],
     icon: Boxes,
+    image: null,
   },
   {
     slug: "printing-inks",
@@ -40,6 +51,7 @@ const industries = [
     desc: "Consistent shade and colour strength for packaging, offset, flexo and gravure inks.",
     categories: ["pigment-powder", "carbon-black", "titanium-dioxide", "anatase-titanium"],
     icon: Printer,
+    image: null,
   },
   {
     slug: "paper-laminates",
@@ -47,6 +59,7 @@ const industries = [
     desc: "Whiteness and opacity for decor paper, coated paper and high-pressure laminates.",
     categories: ["titanium-dioxide", "anatase-titanium"],
     icon: FileStack,
+    image: null,
   },
   {
     slug: "textile",
@@ -54,6 +67,7 @@ const industries = [
     desc: "Bright, high-yield shades for dyeing acrylic fibres and other textile processes.",
     categories: ["cationic-dyes"],
     icon: Shirt,
+    image: null,
   },
   {
     slug: "rubber-footwear",
@@ -61,14 +75,20 @@ const industries = [
     desc: "Durable colour and reinforcement for soles, tyres, hoses and moulded rubber goods.",
     categories: ["carbon-black", "oxide-powder", "anatase-titanium"],
     icon: Footprints,
+    image: null,
   },
-].map((it) => ({
-  ...it,
-  // drop any id that is missing from lib/products so a rename never breaks the page
-  chips: it.categories
-    .filter((id) => categoryById[id])
-    .map((id) => ({ id, label: categoryById[id].label })),
-}));
+].map((it) => {
+  const valid = it.categories.filter((id) => categoryById[id]);
+  // custom image first, otherwise the first category that has a product photo
+  const fallback =
+    valid.map((id) => categoryCoverImages(id)).find((imgs) => imgs && imgs.length) || [];
+  return {
+    ...it,
+    // drop any id that is missing from lib/products so a rename never breaks the page
+    chips: valid.map((id) => ({ id, label: categoryById[id].label })),
+    bg: it.image ? [it.image, ...fallback] : fallback,
+  };
+});
 
 function CardBody({ item, index }) {
   const Icon = item.icon;
@@ -76,53 +96,66 @@ function CardBody({ item, index }) {
   const href = primary ? `/products?category=${primary}` : "/products";
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-[#dbe6f5] bg-white p-5 shadow-[0_16px_32px_-20px_rgba(30,80,180,0.5)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_26px_44px_-18px_rgba(30,80,180,0.6)] sm:p-6">
-      {/* soft corner glow */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#e1effb] opacity-70 blur-2xl transition duration-500 group-hover:bg-[#f4e6bd]"
-      />
+    <div className="group relative isolate flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-[#dbe6f5] bg-[#0a2e6e] p-5 shadow-[0_16px_32px_-20px_rgba(30,80,180,0.5)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_26px_44px_-18px_rgba(30,80,180,0.6)] sm:min-h-[380px] sm:p-6">
+      {/* ---- background image + colour overlay (sit behind all content) ---- */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        {item.bg.length > 0 && (
+          <Img
+            src={item.bg}
+            alt=""
+            draggable={false}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        )}
+        {/* darkening gradient keeps the text readable on any photo */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a2e6e] via-[#0a2e6e]/75 to-[#0a2e6e]/30 transition-opacity duration-500" />
+        {/* gold tint on hover */}
+        <div className="absolute inset-0 bg-[#d6b65f]/0 mix-blend-soft-light transition duration-500 group-hover:bg-[#d6b65f]/25" />
+      </div>
 
-      <div className="relative flex items-start justify-between">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0a2e6e] text-white transition duration-500 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e] sm:h-16 sm:w-16">
+      <div className="flex items-start justify-between">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur-sm transition duration-500 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e] sm:h-16 sm:w-16">
           <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.5} />
         </span>
-        <span className="font-serif text-[30px] font-semibold leading-none text-[#0a2e6e]/15 sm:text-[36px]">
+        <span className="font-serif text-[30px] font-semibold leading-none text-white/30 sm:text-[36px]">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
-      <h3 className="relative mt-5 font-serif text-[21px] font-semibold leading-[1.15] text-[#0f2a5c] sm:text-[23px]">
-        {/* stretched link: the whole card is clickable, chips sit above it */}
-        <Link
-          href={href}
-          className="after:absolute after:inset-0 after:z-0 after:content-['']"
-        >
-          {item.name}
-        </Link>
-      </h3>
-      <div className="relative mt-3 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-500 group-hover:w-16" />
-
-      <p className="relative mt-3 text-[14.5px] leading-[1.6] text-[#52667d]">{item.desc}</p>
-
-      <div className="relative z-10 mt-4 flex flex-wrap gap-2">
-        {item.chips.map((chip) => (
+      {/* push the text block to the lower part of the card so the image shows on top */}
+      <div className="mt-auto pt-16">
+        <h3 className="font-serif text-[21px] font-semibold leading-[1.15] text-white sm:text-[23px]">
+          {/* stretched link: the whole card is clickable, chips sit above it.
+              (h3 must NOT be `relative`, otherwise the ::after only covers the heading) */}
           <Link
-            key={chip.id}
-            href={`/products?category=${chip.id}`}
-            className="rounded-full bg-[#eef6fd] px-3 py-1 text-[11.5px] font-medium text-[#1b3f8b] transition hover:bg-[#0a2e6e] hover:text-white"
+            href={href}
+            className="after:absolute after:inset-0 after:z-10 after:content-['']"
           >
-            {chip.label}
+            {item.name}
           </Link>
-        ))}
-      </div>
+        </h3>
+        <div className="mt-3 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-500 group-hover:w-16" />
 
-      {/* pushes the footer to the bottom so every card lines up */}
-      <div className="pointer-events-none relative mt-auto flex items-center justify-between pt-6">
-        <span className="text-[14px] font-semibold text-[#0a2e6e]">Explore products</span>
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition duration-300 group-hover:translate-x-1 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
-          <ArrowRight className="h-4 w-4" />
-        </span>
+        <p className="mt-3 text-[14.5px] leading-[1.6] text-white/85">{item.desc}</p>
+
+        <div className="relative z-20 mt-4 flex flex-wrap gap-2">
+          {item.chips.map((chip) => (
+            <Link
+              key={chip.id}
+              href={`/products?category=${chip.id}`}
+              className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm transition hover:border-[#d6b65f] hover:bg-[#d6b65f] hover:text-[#0a2e6e]"
+            >
+              {chip.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="pointer-events-none flex items-center justify-between pt-6">
+          <span className="text-[14px] font-semibold text-white">Explore products</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition duration-300 group-hover:translate-x-1 group-hover:bg-[#d6b65f]">
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </div>
       </div>
     </div>
   );
