@@ -37,13 +37,14 @@ function BrandCard({ name, logo }) {
   const showImage = logo && !failed;
 
   return (
-    <div className="mirror-card group relative shrink-0 w-52 sm:w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 pb-6 flex flex-col items-center gap-3 shadow-md shadow-slate-900/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-slate-900/15">
+    <div className="mirror-card group relative w-full overflow-hidden rounded-xl border border-slate-200 bg-white p-2.5 pb-3 flex flex-col items-center gap-1.5 shadow-md shadow-slate-900/10 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/15">
+      {/* mirror shine sweep (colourless) */}
       <span
         aria-hidden="true"
         className="mirror-sweep pointer-events-none absolute left-0 top-0 z-10 h-full w-1/3 bg-gradient-to-r from-transparent via-slate-300/40 to-transparent"
       />
 
-      <div className="relative h-28 sm:h-36 w-full flex items-center justify-center">
+      <div className="relative h-20 sm:h-28 w-full flex items-center justify-center">
         {showImage ? (
           <img
             src={logo}
@@ -59,7 +60,7 @@ function BrandCard({ name, logo }) {
           </div>
         )}
       </div>
-      <span className="relative text-lg font-semibold text-slate-800 text-center">
+      <span className="relative text-sm font-semibold text-slate-800 text-center leading-tight">
         {name}
       </span>
     </div>
@@ -73,6 +74,7 @@ export default function Carousel({ brands = BRANDS }) {
   const resumeTimer = useRef(null);
   const [hovered, setHovered] = useState(false);
 
+  // Three copies so we can loop seamlessly in both directions.
   const copies = [0, 1, 2];
 
   const setWidth = () => {
@@ -145,14 +147,14 @@ export default function Carousel({ brands = BRANDS }) {
   };
 
   return (
-    <section className="relative overflow-hidden border-y border-amber-100 bg-white py-14">
+    <section className="relative overflow-hidden border-y border-amber-100 bg-white py-8">
       <div className="relative mx-auto max-w-full px-6">
-        <div className="flex items-end justify-between mb-6">
+        <div className="flex items-end justify-between mb-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700">
               Trusted partners
             </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="mt-0.5 text-xl sm:text-2xl font-bold text-slate-900">
               Brands we supply
             </h2>
           </div>
@@ -160,14 +162,14 @@ export default function Carousel({ brands = BRANDS }) {
             <button
               onClick={() => scrollByCard(-1)}
               aria-label="Previous brands"
-              className="h-10 w-10 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
+              className="h-9 w-9 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8592;
             </button>
             <button
               onClick={() => scrollByCard(1)}
               aria-label="Next brands"
-              className="h-10 w-10 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
+              className="h-9 w-9 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8594;
             </button>
@@ -192,17 +194,22 @@ export default function Carousel({ brands = BRANDS }) {
           onBlur={() => pause(300)}
           style={{
             WebkitMaskImage:
-              "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+              "linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)",
             maskImage:
-              "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+              "linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)",
           }}
-          className={`flex gap-4 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          className={`flex gap-4 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             hovered ? "cursor-grab" : ""
           }`}
         >
           {copies.map((c) =>
             brands.map((b) => (
-              <div key={`${c}-${b.name}`} aria-hidden={c !== 1}>
+              <div
+                key={`${c}-${b.name}`}
+                aria-hidden={c !== 1}
+                // mobile: 2 cards, tablet: 4 cards, desktop (lg+): 6 cards per view
+                className="shrink-0 w-[calc((100%-1rem)/2)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]"
+              >
                 <BrandCard {...b} />
               </div>
             ))

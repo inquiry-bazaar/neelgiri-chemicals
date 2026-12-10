@@ -205,7 +205,7 @@ export default function Faq() {
                       onClick={() => setIdx(i)}
                       className={`group relative flex items-center gap-4 overflow-hidden rounded-full border py-2 pl-2.5 pr-5 text-left transition-all duration-300 ${
                         isActive
-                          ? "translate-x-2 border-[#d6b65f] bg-brand-600 text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
+                          ? "translate-x-2 border-[#d6b65f] bg-[#0a2e6e] text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
                           : "border-[#dbe6f5] bg-white text-[#0f2a5c] shadow-[0_8px_24px_rgba(40,90,180,0.10)] hover:border-[#aac3e6] hover:shadow-[0_12px_28px_rgba(40,90,180,0.18)]"
                       }`}
                     >
@@ -316,7 +316,7 @@ export default function Faq() {
                   </div>
 
                   {/* navy footer band */}
-                  <div className="relative flex shrink-0 items-center justify-between gap-4 bg-brand-600 px-10 py-5">
+                  <div className="relative flex shrink-0 items-center justify-between gap-4 bg-[#0a2e6e] px-10 py-5">
                     <div className="pointer-events-none absolute -right-16 -top-16 h-[160px] w-[160px] rounded-full border-[28px] border-white/[0.05]" />
                     <div className="relative">
                       <p className="font-serif text-[18px] font-semibold text-white">
@@ -333,7 +333,7 @@ export default function Faq() {
                       className="group relative inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#0a2e6e]"
                     >
                       Contact Us
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white transition-transform group-hover:translate-x-1">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition-transform group-hover:translate-x-1">
                         <ArrowRight size={16} />
                       </span>
                     </motion.a>

@@ -45,10 +45,10 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="mx-auto flex max-w-[940px] flex-col items-center text-center"
         >
-          <h1 className="mb-8 font-serif text-[34px] font-semibold leading-[1.15] text-brand-900 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
+          <h1 className="mb-8 font-serif text-[34px] font-semibold leading-[1.15] text-brand-800 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
             Titanium Dioxide Supplier in India
             <br />
-            <span className="text-brand-600">Powering a Cleaner Tomorrow</span>
+            <span className="text-brand-800">Powering a Cleaner Tomorrow</span>
           </h1>
 
           {/* <p className="mx-auto mb-12 mt-6 max-w-[620px] text-[18px] leading-[1.6] text-brand-900/90">
@@ -60,14 +60,14 @@ export default function Hero() {
           <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/products"
-              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px] bg-[#d8b568]"
+              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px] bg-brand-800"
             >
               Explore Our Products <ArrowRight className="h-4 w-4" />
             </Link>
             <button
               type="button"
               onClick={() => setQuoteOpen(true)}
-              className="btn-primary bg-brand-600 !rounded-full !px-8 !py-4 !text-[17px]"
+              className="btn-primary bg-brand-800 !rounded-full !px-8 !py-4 !text-[17px]"
             >
               Get a Quote <ArrowRight className="h-4 w-4" />
             </button>

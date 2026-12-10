@@ -34,7 +34,11 @@ export default function TopBar() {
   return (
     <div className="relative z-[31] bg-[#154f7b] text-[0.82rem] font-semibold text-white max-[720px]:text-[0.74rem]">
       <div className="flex min-h-9 items-center justify-between gap-4 px-11 py-1.5 max-[720px]:gap-3 max-[720px]:px-3">
-        <div className="flex min-w-0 items-center gap-[26px]">
+        {/* Left: GST */}
+        <span className="shrink-0 whitespace-nowrap">GST: {company.gst}</span>
+
+        {/* Right: contact details */}
+        <div className="flex min-w-0 items-center gap-[26px] max-[720px]:gap-3">
           {/* email: desktop only */}
           <a href={`mailto:${company.email}`} className={`${linkCls} max-[720px]:hidden`}>
             <Mail />
@@ -45,7 +49,6 @@ export default function TopBar() {
             <span className={textCls}>{company.phone}</span>
           </a>
         </div>
-        <span className="shrink-0 whitespace-nowrap">GST: {company.gst}</span>
       </div>
     </div>
   );

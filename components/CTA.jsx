@@ -11,7 +11,7 @@ export default function CTA({
 }) {
   return (
     <section className="bg-white py-14">
-      <div className="mirror-card relative w-full overflow-hidden rounded-3xl border border-amber-100 bg-gradient-to-br from-amber-50 via-white to-amber-50 px-6 py-12 text-center shadow-lg shadow-slate-900/10 sm:px-12">
+      <div className="mirror-card relative w-full overflow-hidden rounded-3xl border border-amber-100 bg-white px-6 py-12 text-center shadow-lg shadow-slate-900/10 sm:px-12">
         {/* colourless mirror shine */}
         <span
           aria-hidden="true"

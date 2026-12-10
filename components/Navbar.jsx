@@ -99,8 +99,9 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       onMouseLeave={() => setMega(false)}
- className="sticky top-0 z-50 -mb-[72px] border-b border-transparent bg-white/5 backdrop-blur-[12px] transition-[background-color,border-color,box-shadow] duration-300 lg:-mb-[104px]">
-      <div className="mx-auto flex h-[72px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[7%]">
+      className="sticky top-0 z-50 -mb-[72px] border-b border-transparent bg-white/5 backdrop-blur-[12px] transition-[background-color,border-color,box-shadow] duration-300 lg:-mb-[104px]"
+    >
+      <div className="mx-auto flex h-[72px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[3%]">
         <div className="logo-box">
           <Logo />
         </div>
@@ -120,8 +121,8 @@ export default function Navbar() {
                 aria-expanded={l.dropdown ? mega : undefined}
                 className={`relative flex items-center gap-1 py-1 text-[18px] xl:text-[18px] font-semibold transition-colors ${
                   highlighted
-                    ? "text-brand-800"
-                    : "text-[#0f2a44] hover:text-brand-800"
+                    ? "text-[#0866f5]"
+                    : "text-[#0f2a44] hover:text-[#0866f5]"
                 }`}
               >
                 {l.label}
@@ -156,7 +157,7 @@ export default function Navbar() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4" />
@@ -185,16 +186,16 @@ export default function Navbar() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="pointer-events-none absolute inset-x-0 top-full hidden lg:block"
           >
-            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-[#dce6f2] bg-white p-6 shadow-[0_24px_60px_rgba(21,79,123,0.22)]">
+            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-white/15 bg-brand-800 p-6 shadow-[0_24px_60px_rgba(21,79,123,0.22)]">
               <div className="grid h-full grid-cols-[300px_minmax(0,1fr)] gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
                 {/* Categories */}
-                <div className="min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-[#dce6f2] bg-[#f3f8fd] p-4 [scrollbar-color:#9cc4e4_transparent] [scrollbar-width:thin]">
-                  <div className="flex items-center justify-between border-b border-[#dce6f2] pb-3">
-                    <span className="flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-wider text-[#154f7b]">
-                      <LayoutGrid className="h-4 w-4 text-[#0866f5]" />
+                <div className="min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-white/20 bg-white/10 p-4 [scrollbar-color:#9cc4e4_transparent] [scrollbar-width:thin]">
+                  <div className="flex items-center justify-between border-b border-white/20 pb-3">
+                    <span className="flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-wider text-white">
+                      <LayoutGrid className="h-4 w-4 text-white" />
                       Categories
                     </span>
-                    <span className="rounded-full bg-[#dcebf8] px-2.5 py-0.5 text-[12px] font-bold text-[#154f7b]">
+                    <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-bold text-white">
                       {categoryList.length}
                     </span>
                   </div>
@@ -211,7 +212,7 @@ export default function Navbar() {
                             onFocus={() => setActiveCat(category.slug)}
                             className={`flex items-center gap-3 rounded-xl p-2.5 transition ${
                               active
-                                ? "bg-[#154f7b] text-white shadow-md"
+                                ? "bg-white text-[#154f7b] shadow-md ring-2 ring-[#8fd0f7]"
                                 : "bg-white text-[#154f7b] hover:bg-[#e8f2fb]"
                             }`}
                           >
@@ -232,18 +233,14 @@ export default function Navbar() {
                               <span className="block text-[14.5px] font-bold leading-snug">
                                 {category.name}
                               </span>
-                              <span
-                                className={`block text-[12px] ${
-                                  active ? "text-white/70" : "text-[#154f7b]/55"
-                                }`}
-                              >
+                              <span className="block text-[12px] text-[#154f7b]/55">
                                 {category.count} Products
                               </span>
                             </span>
 
                             <ArrowRight
                               className={`h-4 w-4 shrink-0 ${
-                                active ? "text-[#8fd0f7]" : "text-[#154f7b]/40"
+                                active ? "text-[#0866f5]" : "text-[#154f7b]/40"
                               }`}
                             />
                           </Link>
@@ -256,7 +253,7 @@ export default function Navbar() {
                 {/* Products of the hovered category */}
                 <div className="flex min-h-0 min-w-0 flex-col">
                   <div className="mb-3 flex items-center justify-between gap-4">
-                    <h3 className="text-[16px] font-extrabold text-[#154f7b]">
+                    <h3 className="text-[16px] font-extrabold text-white">
                       {activeCategory?.name}
                     </h3>
                     <div className="flex gap-4 text-[13px] font-bold">
@@ -264,7 +261,7 @@ export default function Navbar() {
                         <Link
                           href={categoryHref(activeCategory)}
                           onClick={() => setMega(false)}
-                          className="text-[#0866f5] hover:underline"
+                          className="text-white hover:underline"
                         >
                           View category
                         </Link>
@@ -272,7 +269,7 @@ export default function Navbar() {
                       <Link
                         href="/products"
                         onClick={() => setMega(false)}
-                        className="text-[#154f7b] hover:text-[#0866f5]"
+                        className="text-white/80 hover:text-white"
                       >
                         All products
                       </Link>
@@ -289,7 +286,7 @@ export default function Navbar() {
                         <Link
                           href={productHref(product)}
                           onClick={() => setMega(false)}
-                          className="group flex h-full items-center gap-3 rounded-2xl border border-[#dce6f2] bg-white p-3 transition hover:border-[#0866f5] hover:shadow-md"
+                          className="group flex h-full items-center gap-3 rounded-2xl border border-[#dce6f2] bg-white p-3 transition hover:border-[#8fd0f7] hover:shadow-md"
                         >
                           <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#e8f0f9] bg-white text-[20px] font-extrabold text-[#154f7b]/30">
                             {product.image ? (
@@ -321,7 +318,7 @@ export default function Navbar() {
                     ))}
 
                     {catProducts.length === 0 && (
-                      <li className="col-span-2 py-8 text-center text-[14px] text-[#154f7b]/60">
+                      <li className="col-span-2 py-8 text-center text-[14px] text-white/70">
                         No products in this category yet.
                       </li>
                     )}
@@ -413,7 +410,7 @@ export default function Navbar() {
                   setOpen(false);
                   setQuoteOpen(true);
                 }}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-base font-semibold text-white"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-base font-semibold text-white"
               >
                 Get a Quote
                 <ArrowRight className="h-5 w-5" />
