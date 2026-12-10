@@ -60,7 +60,7 @@ function ProductCard({ p, index }) {
           />
         </div>
 
-        <div className="flex flex-1 flex-col border-t border-[#e6eef9] bg-[#f6faff] p-3 sm:p-4">
+        <div className="flex flex-1 flex-col border-t border-[#e6eef9] bg-[#fff] p-3 sm:p-4">
           <span className="w-fit max-w-full truncate rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#1b3f8b] sm:text-[11px]">
             {p.categoryLabel}
           </span>

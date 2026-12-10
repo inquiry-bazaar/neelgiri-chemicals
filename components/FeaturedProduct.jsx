@@ -101,7 +101,7 @@ function CatCard({ c, active = false }) {
       <div
         style={{ height: FOOTER }}
         className={`flex shrink-0 items-center gap-2.5 px-3 transition-colors duration-500 sm:px-3.5 ${
-          active ? "bg-[#0e3a5d]" : "bg-[#eef6fd]"
+          active ? "bg-[#0e3a5d]" : "bg-[#fff]"
         }`}
       >
         <span
