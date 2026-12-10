@@ -40,7 +40,7 @@ const float = (distance, duration, delay = 0, rotate) => ({
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-white py-14 lg:py-16">
+    <section id="about" className="relative bg-white py-14 lg:py-16 bg-[#cfecf7]">
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <clipPath id="shapeMain" clipPathUnits="objectBoundingBox">

@@ -8,6 +8,8 @@ import Carousel from "@/components/Carousel";
 import FeaturedProduct from "@/components/FeaturedProduct";
 import CategoriesP from "@/components/CategoriesP";
 import CTA from "@/components/CTA";
+import Testimonials from "@/components/Testimonials";
+import HowWeWork from "@/components/HowWeWork";
 
 export default function Home() {
   return (
@@ -16,11 +18,13 @@ export default function Home() {
       <FeaturedProduct/>
       <Carousel/>
       <About />
+      <HowWeWork/>
       <CategoriesP />
       <CTA/>
       <WhyChoose />
       <Industries />
       <VideoReveal />
+      <Testimonials />
       <Faq />
     </main>
   );
