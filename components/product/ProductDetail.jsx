@@ -401,6 +401,33 @@ const features = (product.features?.length ? product.features : defaultFeatures)
                 </div>
               ))}
             </div>
+
+            {/* applications: fills the space under the trust strip */}
+            {(product.uses || []).length > 0 && (
+              <div className="mt-7">
+                <h2 className="text-[19px] font-extrabold tracking-tight text-[#102044]">
+                  Applications &amp; industries
+                </h2>
+                <p className="mt-1 text-[13.5px] text-[#687792]">
+                  Where {product.name} is commonly used.
+                </p>
+                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                  {product.uses.map((u, i) => (
+                    <li
+                      key={u}
+                      className="group flex items-center gap-3 rounded-[14px] border border-[#dce6f2] bg-white px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-[#154f7b]/40 hover:shadow-[0_12px_24px_rgba(20,75,150,0.1)]"
+                    >
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#eaf2ff] text-[13px] font-extrabold text-[#154f7b] transition-colors group-hover:bg-[#154f7b] group-hover:text-white">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="min-w-0 text-[14.5px] font-bold leading-snug text-[#18315b]">
+                        {u}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
