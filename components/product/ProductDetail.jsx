@@ -241,8 +241,7 @@ const features = (product.features?.length ? product.features : defaultFeatures)
         className="-left-20 top-[1150px] hidden w-[280px] rotate-[25deg] opacity-70 lg:block"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-16 pt-[calc(2rem+82px)] sm:px-8 lg:px-10">
-        {/* breadcrumb */}
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-16 pt-[calc(2rem+32px)] sm:px-8 lg:px-10">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-[#687792]"
