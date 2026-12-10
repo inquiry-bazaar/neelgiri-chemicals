@@ -26,16 +26,16 @@ const faqs = [
     a: "Key manufacturers in India include KMML and Travancore Titanium Products. We supply both Indian-origin and imported grades from leading global producers.",
     img: "/all_products_2.png",
   },
-  {
-    q: "Is Guruji Colours a titanium dioxide supplier or a manufacturer?",
-    a: "Guruji Colours Enterprises is a specialised supplier and distributor of titanium dioxide and other industrial raw materials. We are not a manufacturer.",
-    img: "/images/fp.png",
-  },
-  {
-    q: "What is the difference between rutile and anatase?",
-    a: "Rutile titanium dioxide offers higher opacity, durability and weather resistance — ideal for paints, plastics and outdoor use. Anatase is softer and commonly used for paper, textiles, rubber and delustering applications.",
-    img: "/images/hero_1.png",
-  },
+  // {
+  //   q: "Is Guruji Colours a titanium dioxide supplier or a manufacturer?",
+  //   a: "Guruji Colours Enterprises is a specialised supplier and distributor of titanium dioxide and other industrial raw materials. We are not a manufacturer.",
+  //   img: "/images/fp.png",
+  // },
+  // {
+  //   q: "What is the difference between rutile and anatase?",
+  //   a: "Rutile titanium dioxide offers higher opacity, durability and weather resistance — ideal for paints, plastics and outdoor use. Anatase is softer and commonly used for paper, textiles, rubber and delustering applications.",
+  //   img: "/images/hero_1.png",
+  // },
   {
     q: "What is the minimum order quantity?",
     a: "Minimum order quantity depends on the grade and packaging. We support both trial quantities and bulk industrial orders. Tell us your requirement and we will confirm the MOQ.",
