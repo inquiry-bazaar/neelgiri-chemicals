@@ -16,6 +16,27 @@ const features = [
 const IMG_MAIN = "/base_hero_banner_.png";
 const IMG_LEFT = "/about_illustration_1.png";
 const IMG_RIGHT = "/images/why.png";
+const MOLECULE_IMAGE = "/images/molecule.png";
+
+function Molecule({ className = "", delay = 0, blur = 0, opacity = 1, rotate = 0, flip = false }) {
+  return (
+    <motion.img
+      src={MOLECULE_IMAGE}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      initial={{ rotate }}
+      animate={{ y: [0, -14, 0], rotate: [rotate, rotate + 4, rotate] }}
+      transition={{ duration: 7, delay, repeat: Infinity, ease: "easeInOut" }}
+      className={`pointer-events-none absolute select-none object-contain ${className}`}
+      style={{
+        filter: blur ? `blur(${blur}px)` : undefined,
+        opacity,
+        scaleX: flip ? -1 : 1,
+      }}
+    />
+  );
+}
 
 function MirrorShine({ delay = 0 }) {
   return (
@@ -40,7 +61,10 @@ const float = (distance, duration, delay = 0, rotate) => ({
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-white py-14 lg:py-16 bg-[#ebf7fb]">
+    <section id="about" className="relative bg-white py-14 lg:py-16 bg-[#ecf7fc] ">
+            <Molecule className="-left-8 -top-6 w-[120px] sm:w-[230px] lg:w-[300px]" delay={0} rotate={8} />
+      <Molecule className="-bottom-8 -right-6 hidden w-[200px] lg:block" delay={2} rotate={160} blur={1} opacity={0.8} />
+
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <clipPath id="shapeMain" clipPathUnits="objectBoundingBox">
