@@ -49,10 +49,10 @@ export default function CTA({
               Chat on WhatsApp
             </a>
 
-            <a
-              href={`tel:${phone}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 sm:w-auto bg-[#ef0707] text-white"
-            >
+           <a
+  href={`tel:${phone}`}
+  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ef0707] px-7 py-3 text-sm font-semibold text-white shadow-md shadow-red-900/20 transition hover:-translate-y-0.5 hover:bg-[#c90606] sm:w-auto"
+>
               <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7a2 2 0 0 1 1.700 2Z" />
               </svg>
