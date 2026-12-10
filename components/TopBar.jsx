@@ -35,13 +35,13 @@ export default function TopBar() {
     <div className="relative z-[31] bg-[#154f7b] text-[0.82rem] font-semibold text-white max-[720px]:rounded-b-[14px] max-[720px]:text-[0.74rem]">
       <div className="flex min-h-9 items-center justify-between gap-4 px-11 py-1.5 max-[720px]:px-3">
         <div className="flex min-w-0 items-center gap-[26px] max-[720px]:w-full max-[720px]:justify-between max-[720px]:gap-2.5">
-          <a href={`tel:${company.phoneHref}`} className={linkCls}>
-            <Phone />
-            <span className={textCls}>{company.phone}</span>
-          </a>
           <a href={`mailto:${company.email}`} className={linkCls}>
             <Mail />
             <span className={textCls}>{company.email}</span>
+          </a>
+           <a href={`tel:${company.phoneHref}`} className={linkCls}>
+            <Phone />
+            <span className={textCls}>{company.phone}</span>
           </a>
         </div>
         <span className="whitespace-nowrap max-[720px]:hidden">GST: {company.gst}</span>
