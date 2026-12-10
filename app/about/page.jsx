@@ -210,7 +210,7 @@ export default function AboutPage() {
    {/* Feature image panel */}
 <div className="relative min-h-[240px] overflow-hidden rounded-[20px] lg:sticky lg:top-[100px] lg:col-span-5 lg:h-[calc(100vh-130px)] lg:max-h-[640px] lg:min-h-[460px] lg:self-start">
       <img
-        src="/images/hero.png"
+        src="/base_hero_banner_.png"
         alt="Chemical plant with titanium dioxide and pigment powders"
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-105"

@@ -484,7 +484,7 @@ export default function Story() {
   const [first, ...rest] = timeline;
 
   return (
-    <section ref={secRef} id="story" className="relative overflow-x-clip py-16 lg:py-24">
+    <section ref={secRef} id="story" className="relative overflow-x-clip py-12 lg:py-18">
       <style>{`
         @keyframes storyShimmer { to { stroke-dashoffset: -200; } }
         .story-shimmer { animation: storyShimmer 3.2s linear infinite; }
