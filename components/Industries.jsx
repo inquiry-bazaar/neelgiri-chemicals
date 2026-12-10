@@ -247,13 +247,12 @@ export default function Industries() {
             Industries We Serve
           </span>
 
-          <h2 className="mt-4 text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
-            <span className="block whitespace-nowrap">Trusted Colour &amp; Chemical Supply</span>
-            <span className="block whitespace-nowrap font-medium italic text-[#c8921f]">
-              Across Every Industry
-            </span>
-          </h2>
-
+        <h2 className="mt-4 text-[24px] font-semibold leading-[1.2] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+  <span className="block sm:whitespace-nowrap">
+    Trusted Colour &amp; Chemical Supply
+  </span>
+  
+</h2>
           <p className="mx-auto mt-4 max-w-[600px] text-[14.5px] leading-[1.65] text-[#52667d] sm:text-[16px]">
             From coatings and plastics to textiles and footwear, we supply the pigments, dyes and
             chemical powders that manufacturers rely on every day.
