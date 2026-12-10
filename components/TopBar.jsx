@@ -32,19 +32,20 @@ const textCls = "overflow-hidden text-ellipsis whitespace-nowrap";
 
 export default function TopBar() {
   return (
-    <div className="relative z-[31] bg-[#154f7b] text-[0.82rem] font-semibold text-white max-[720px]:rounded-b-[14px] max-[720px]:text-[0.74rem]">
-      <div className="flex min-h-9 items-center justify-between gap-4 px-11 py-1.5 max-[720px]:px-3">
-        <div className="flex min-w-0 items-center gap-[26px] max-[720px]:w-full max-[720px]:justify-between max-[720px]:gap-2.5">
-          <a href={`mailto:${company.email}`} className={linkCls}>
+    <div className="relative z-[31] bg-[#154f7b] text-[0.82rem] font-semibold text-white max-[720px]:text-[0.74rem]">
+      <div className="flex min-h-9 items-center justify-between gap-4 px-11 py-1.5 max-[720px]:gap-3 max-[720px]:px-3">
+        <div className="flex min-w-0 items-center gap-[26px]">
+          {/* email: desktop only */}
+          <a href={`mailto:${company.email}`} className={`${linkCls} max-[720px]:hidden`}>
             <Mail />
             <span className={textCls}>{company.email}</span>
           </a>
-           <a href={`tel:${company.phoneHref}`} className={linkCls}>
+          <a href={`tel:${company.phoneHref}`} className={linkCls}>
             <Phone />
             <span className={textCls}>{company.phone}</span>
           </a>
         </div>
-        <span className="whitespace-nowrap max-[720px]:hidden">GST: {company.gst}</span>
+        <span className="shrink-0 whitespace-nowrap">GST: {company.gst}</span>
       </div>
     </div>
   );
