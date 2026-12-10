@@ -19,8 +19,8 @@ export default function Home() {
       <FeaturedProduct/>
       <Carousel/>
       <About />
-      <HowWeWork/>
       <CategoriesP />
+      <HowWeWork/>
       <CTA/>
       <WhyChoose />
       <Products/>
