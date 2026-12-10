@@ -117,7 +117,7 @@ function Molecule({ className = "", delay = 0 }) {
       className={`pointer-events-none absolute select-none ${className}`}
     >
       <img
-        src="/images/molecule.png"
+        src="/images/molecule.webp"
         alt=""
         draggable={false}
         className="molecule-float h-auto w-full"

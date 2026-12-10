@@ -14,42 +14,42 @@ const faqs = [
   {
     q: "Where can I buy titanium dioxide in India?",
     a: "You can buy titanium dioxide from Guruji Colours Enterprises, a trusted supplier based in New Delhi. We supply both rutile and anatase grades and deliver across India.",
-    img: "/images/hero_1.png",
+    img: "/images/hero_1.webp",
   },
   {
     q: "How much is titanium dioxide per kg in India?",
     a: "Titanium dioxide prices vary by grade, quantity and current market conditions. Share your required grade and quantity with us for the latest competitive pricing.",
-    img: "/images/why.png",
+    img: "/images/why.webp",
   },
   {
     q: "Who manufactures titanium dioxide in India?",
     a: "Key manufacturers in India include KMML and Travancore Titanium Products. We supply both Indian-origin and imported grades from leading global producers.",
-    img: "/all_products_2.png",
+    img: "/all_products_2.webp",
   },
   // {
   //   q: "Is Guruji Colours a titanium dioxide supplier or a manufacturer?",
   //   a: "Guruji Colours Enterprises is a specialised supplier and distributor of titanium dioxide and other industrial raw materials. We are not a manufacturer.",
-  //   img: "/images/fp.png",
+  //   img: "/images/fp.webp",
   // },
   // {
   //   q: "What is the difference between rutile and anatase?",
   //   a: "Rutile titanium dioxide offers higher opacity, durability and weather resistance — ideal for paints, plastics and outdoor use. Anatase is softer and commonly used for paper, textiles, rubber and delustering applications.",
-  //   img: "/images/hero_1.png",
+  //   img: "/images/hero_1.webp",
   // },
   {
     q: "What is the minimum order quantity?",
     a: "Minimum order quantity depends on the grade and packaging. We support both trial quantities and bulk industrial orders. Tell us your requirement and we will confirm the MOQ.",
-    img: "/images/why.png",
+    img: "/images/why.webp",
   },
   {
     q: "Do you deliver titanium dioxide outside Delhi?",
     a: "Yes. We deliver titanium dioxide across India. Logistics are arranged according to order size and destination.",
-    img: "/all_products_2.png",
+    img: "/all_products_2.webp",
   },
   {
     q: "Can I get the TDS and COA before ordering?",
     a: "Yes. We provide Technical Data Sheets (TDS) and Certificate of Analysis (COA) on request before you place an order.",
-    img: "/images/fp.png",
+    img: "/images/fp.webp",
   },
 ];
 

@@ -5,7 +5,7 @@ import { ArrowRight, Factory, Handshake, Rocket, Settings } from "lucide-react";
 import Magnetic from "./ui/Magnetic";
 
 const EASE = [0.16, 1, 0.3, 1];
-const FALLBACK_IMG = "/images/hero.png";
+const FALLBACK_IMG = "/images/hero.webp";
 
 const timeline = [
   {
@@ -13,28 +13,28 @@ const timeline = [
     title: "The Beginning",
     text: "Began operating in New Delhi (as Surya Min Chem), supplying industrial chemicals and minerals to Indian industry.",
     icon: Rocket,
-    image: "/images/hero_1.png",
+    image: "/images/hero_1.webp",
   },
   {
     year: "TiO\u2082",
     title: "Pigment Specialists",
     text: "A deep range of rutile titanium dioxide grades from leading global and Chinese producers.",
     icon: Factory,
-    image: "/all_products_2.png",
+    image: "/all_products_2.webp",
   },
   {
     year: "Roads",
     title: "Road Marking Solutions",
     text: "Thermoplastic paint, glass beads, hydrocarbon resins and marking machines for infrastructure projects.",
     icon: Settings,
-    image: "/images/why.png",
+    image: "/images/why.webp",
   },
   {
     year: "280+",
     title: "A Full Raw-Material Partner",
     text: "ISO-certified supply of 280+ raw materials across 15 industries.",
     icon: Handshake,
-    image: "/images/fp.png",
+    image: "/images/fp.webp",
   },
 ];
 

@@ -66,16 +66,17 @@ const values = [
 ];
 
 
-const offerImages = [
-  "/offers/ti.png",
-  "/offers/anatese.png",
-  "/offers/pb.png",
-  "/offers/cb.png",
-  "/offers/cp.png",
-  "/offers/sd.png",
-  "/offers/ox.png",
-  "/offers/cd.png",
-];
+const offerImages = {
+  "titanium-dioxide": "/offers/ti.webp",
+  "anatase-titanium": "/offers/anatese.webp",
+  "titanium-dioxide-rutile": "/offers/ti.webp", // swap in a rutile image when you have one
+  "pigment-powder": "/offers/pb.webp",
+  "carbon-black": "/offers/cb.webp",
+  "chemical-powder": "/offers/cp.webp",
+  "solvent-dyes": "/offers/sd.webp",
+  "oxide-powder": "/offers/ox.webp",
+  "cationic-dyes": "/offers/cd.webp",
+};
 
 export default function AboutPage() {
   return (
@@ -85,7 +86,7 @@ export default function AboutPage() {
         title="About"
         highlight="Us"
         description="Delivering quality, driving innovation and building trust – chemical solutions for industry, supplied from New Delhi since 2004."
-        bannerImage="/about_banner_t.png"
+        bannerImage="/about_banner_t.webp"
       />
 
       {/* Intro */}
@@ -93,7 +94,7 @@ export default function AboutPage() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="relative overflow-hidden rounded-[22px] border border-[#dce6f2] bg-white p-3 shadow-[0_18px_40px_rgba(20,75,150,0.08)]">
             <img
-              src="/images/hero.png"
+              src="/images/hero.webp"
               alt="Chemical plant with titanium dioxide and pigment powders"
               loading="lazy"
               className="h-full max-h-[460px] w-full rounded-[16px] object-cover"
@@ -210,7 +211,7 @@ export default function AboutPage() {
    {/* Feature image panel */}
 <div className="relative min-h-[240px] overflow-hidden rounded-[20px] lg:sticky lg:top-[100px] lg:col-span-5 lg:h-[calc(100vh-130px)] lg:max-h-[640px] lg:min-h-[460px] lg:self-start">
       <img
-        src="/base_hero_banner_.png"
+        src="/base_hero_banner_.webp"
         alt="Chemical plant with titanium dioxide and pigment powders"
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-105"
@@ -287,7 +288,7 @@ const grow = isLonelyLast
           >
           
 <img
- src={offerImages[i % offerImages.length]}
+  src={offerImages[category.id] ?? "/offers/ti.webp"}
   alt={`${category.label} industrial materials`}
   loading="lazy"
   className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-100 group-hover:opacity-100"

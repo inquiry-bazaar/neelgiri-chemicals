@@ -6,7 +6,7 @@ import { ArrowRight, FlaskConical } from "lucide-react";
 import Img from "@/components/ui/Img";
 import { categories, categoryCoverImages } from "@/lib/products";
 
-const MOLECULE_IMAGE = "/images/molecule.png";
+const MOLECULE_IMAGE = "/images/molecule.webp";
 
 /* Every product category, with a cover photo taken from its first product */
 const featured = categories.map((c) => ({

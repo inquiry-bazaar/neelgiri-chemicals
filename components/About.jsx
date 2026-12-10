@@ -13,10 +13,10 @@ const features = [
   { icon: UserCheck, title: "8", text: "states our reviewers buy from" },
 ];
 
-const IMG_MAIN = "/base_hero_banner_.png";
-const IMG_LEFT = "/about_illustration_1.png";
-const IMG_RIGHT = "/images/why.png";
-const MOLECULE_IMAGE = "/images/molecule.png";
+const IMG_MAIN = "/base_hero_banner_.webp";
+const IMG_LEFT = "/about_illustration_1.webp";
+const IMG_RIGHT = "/images/why.webp";
+const MOLECULE_IMAGE = "/images/molecule.webp";
 
 function Molecule({ className = "", delay = 0, blur = 0, opacity = 1, rotate = 0, flip = false }) {
   return (

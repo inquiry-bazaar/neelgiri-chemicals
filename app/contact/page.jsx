@@ -63,7 +63,7 @@ export default function ContactPage() {
       <section className="relative isolate overflow-hidden bg-[#eaf2fb]">
         {/* Background image */}
         <img
-          src="/contact_bg.png"
+          src="/contact_bg.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-right"

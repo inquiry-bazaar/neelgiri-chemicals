@@ -36,7 +36,7 @@ export default function ProductPage({ params }) {
             title={product.name}
             highlight=""
             description="Titanium dioxide, road-marking materials, resins, stearates and more – ISO-certified supply for paint, plastics, adhesives, rubber and infrastructure."
-            bannerImage="/images/hero_1.png"
+            bannerImage="/images/hero_1.webp"
           />
     <ProductDetail product={product} related={getRelatedProducts(product, 4)} />
 

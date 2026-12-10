@@ -19,7 +19,7 @@ export default function Blogs() {
         title="Our"
         highlight="Blogs"
         description="Guides, product knowledge and industry updates from our chemical supply team in New Delhi."
-        bannerImage="/about_banner.png"
+        bannerImage="/about_banner.webp"
       />
       <BlogPage />
       <LocationMap/>

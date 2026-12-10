@@ -20,7 +20,7 @@ export default function Hero() {
         loop
         playsInline
         preload="metadata"
-        poster="/hero_2.png"
+        poster="/hero_2.webp"
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
       >

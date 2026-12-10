@@ -17,7 +17,7 @@ export default function ProductsPage() {
         title="Our"
         highlight="Products"
         description="Titanium dioxide, road-marking materials, resins, stearates and more – ISO-certified supply for paint, plastics, adhesives, rubber and infrastructure."
-        bannerImage="/images/hero_1.png"
+        bannerImage="/images/hero_1.webp"
       />
       <Suspense fallback={<div className="min-h-[50vh]" />}>
         <ProductCatalogue />

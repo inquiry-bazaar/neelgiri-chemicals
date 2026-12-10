@@ -21,7 +21,7 @@ const highlights = [
   "Timely, compliant delivery",
 ];
 
-const IMAGE_SRC = "/about_illustration_1.png";
+const IMAGE_SRC = "/about_illustration_1.webp";
 
 const field =
   "w-full rounded-xl border border-brand-100 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
