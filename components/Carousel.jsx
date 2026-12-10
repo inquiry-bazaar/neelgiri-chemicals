@@ -60,7 +60,7 @@ function BrandCard({ name, logo }) {
           </div>
         )}
       </div>
-      <span className="relative text-sm font-semibold text-slate-800 text-center">
+      <span className="relative text-lg font-semibold text-slate-800 text-center">
         {name}
       </span>
     </div>

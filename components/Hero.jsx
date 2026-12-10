@@ -48,7 +48,7 @@ export default function Hero() {
           <h1 className="mb-8 font-serif text-[34px] font-semibold leading-[1.15] text-brand-900 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
             Titanium Dioxide Supplier in India
             <br />
-            <span className="text-brand-700">Powering a Cleaner Tomorrow</span>
+            <span className="text-brand-800">Powering a Cleaner Tomorrow</span>
           </h1>
 
           {/* <p className="mx-auto mb-12 mt-6 max-w-[620px] text-[18px] leading-[1.6] text-brand-900/90">
@@ -60,7 +60,7 @@ export default function Hero() {
           <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/products"
-              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px]"
+              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px] bg-[#d8b568]"
             >
               Explore Our Products <ArrowRight className="h-4 w-4" />
             </Link>

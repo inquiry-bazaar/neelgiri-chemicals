@@ -118,7 +118,7 @@ export default function Navbar() {
                 aria-current={current ? "page" : undefined}
                 aria-haspopup={l.dropdown ? "true" : undefined}
                 aria-expanded={l.dropdown ? mega : undefined}
-                className={`relative flex items-center gap-1 py-1 text-[15px] xl:text-[16px] font-semibold transition-colors ${
+                className={`relative flex items-center gap-1 py-1 text-[18px] xl:text-[18px] font-semibold transition-colors ${
                   highlighted
                     ? "text-[#0866f5]"
                     : "text-[#0f2a44] hover:text-[#0866f5]"
