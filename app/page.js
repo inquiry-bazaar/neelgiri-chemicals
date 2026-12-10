@@ -10,6 +10,7 @@ import CategoriesP from "@/components/CategoriesP";
 import CTA from "@/components/CTA";
 import Testimonials from "@/components/Testimonials";
 import HowWeWork from "@/components/HowWeWork";
+import Products from "@/components/Products";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <CategoriesP />
       <CTA/>
       <WhyChoose />
+      <Products/>
       <Industries />
       <VideoReveal />
       <Testimonials />

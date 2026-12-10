@@ -40,7 +40,7 @@ const float = (distance, duration, delay = 0, rotate) => ({
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-white py-14 lg:py-16 bg-[#cfecf7]">
+    <section id="about" className="relative bg-white py-14 lg:py-16 bg-[#ebf7fb]">
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <clipPath id="shapeMain" clipPathUnits="objectBoundingBox">
@@ -142,10 +142,10 @@ export default function About() {
           <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-brand-900 lg:text-[2.2vw] mb-8">
             About Guruji Colours Enterprises
           </h2>
-          <p className="mt-5 max-w-full text-[14px] font-medium leading-[1.7] text-brand-900/85 mb-8">
+          <p className="mt-5 max-w-full font-medium leading-[1.7]  mb-8">
             <strong className="font-bold">{company.name}</strong> Enterprises is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state.
           </p>
-<p>Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates</p>
+<p className="font-medium leading-[1.7]">Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates</p>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {features.map((f, i) => {
               const Icon = f.icon;
