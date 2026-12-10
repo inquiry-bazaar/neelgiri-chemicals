@@ -2,8 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, PackageSearch, Search, SlidersHorizontal, X } from "lucide-react";
+import { AnimatePresence, motion, useDragControls } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpDown,
+  Check,
+  ChevronDown,
+  ListFilter,
+  PackageSearch,
+  Search,
+  X,
+} from "lucide-react";
 import Img from "@/components/ui/Img";
 import { categories, products, formatPrice } from "@/lib/products";
 
@@ -22,6 +31,12 @@ const counts = products.reduce((acc, p) => {
 }, {});
 
 const validCategory = (id) => id === "all" || categories.some((c) => c.id === id);
+
+// "All" + every category, used by both the desktop chips and the mobile sheet
+const CATEGORY_OPTIONS = [
+  { id: "all", label: "All Products", count: products.length },
+  ...categories.map((c) => ({ id: c.id, label: c.label, count: counts[c.id] || 0 })),
+];
 
 function ProductCard({ p, index }) {
   return (
@@ -44,7 +59,7 @@ function ProductCard({ p, index }) {
             className="absolute inset-0 h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
- 
+
         <div className="flex flex-1 flex-col border-t border-[#e6eef9] bg-[#f6faff] p-3 sm:p-4">
           <span className="w-fit max-w-full truncate rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#1b3f8b] sm:text-[11px]">
             {p.categoryLabel}
@@ -78,11 +93,137 @@ function ProductCard({ p, index }) {
   );
 }
 
+/* ---------- mobile bottom sheet for categories ---------- */
+function CategorySheet({ open, onClose, value, onSelect }) {
+  const dragControls = useDragControls();
+
+  // lock page scroll, close on Escape, and close if the screen grows past mobile
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+
+    const mq = window.matchMedia("(min-width: 640px)");
+    const onMq = (e) => e.matches && onClose();
+    mq.addEventListener?.("change", onMq);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener?.("change", onMq);
+    };
+  }, [open, onClose]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <div
+          className="fixed inset-0 z-[100] sm:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="category-sheet-title"
+        >
+          {/* backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-[#0a1d3f]/50 backdrop-blur-[2px]"
+          />
+
+          {/* sheet */}
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ type: "spring", damping: 32, stiffness: 320 }}
+            drag="y"
+            dragListener={false}
+            dragControls={dragControls}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.6 }}
+            onDragEnd={(_, info) => {
+              if (info.offset.y > 100 || info.velocity.y > 500) onClose();
+            }}
+            className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-[24px] bg-white shadow-[0_-20px_40px_-20px_rgba(10,46,110,0.45)]"
+          >
+            {/* drag handle + header (drag to dismiss from here only, so the list can scroll) */}
+            <div
+              onPointerDown={(e) => dragControls.start(e)}
+              className="shrink-0 touch-none cursor-grab px-5 pt-3 active:cursor-grabbing"
+            >
+              <div className="mx-auto h-1.5 w-11 rounded-full bg-[#d5e0ef]" />
+              <div className="mt-3 flex items-center justify-between pb-3">
+                <h3
+                  id="category-sheet-title"
+                  className="font-serif text-[19px] font-semibold text-[#0f2a5c]"
+                >
+                  Filter by category
+                </h3>
+                <button
+                  onClick={onClose}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  aria-label="Close"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef6fd] text-[#1b3f8b] transition hover:bg-[#dcecfa]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="h-px shrink-0 bg-[#e6eef9]" />
+
+            {/* options */}
+            <ul className="flex-1 overflow-y-auto overscroll-contain px-3 py-2 pb-[max(16px,env(safe-area-inset-bottom))]">
+              {CATEGORY_OPTIONS.map((c) => {
+                const on = value === c.id;
+                return (
+                  <li key={c.id}>
+                    <button
+                      onClick={() => onSelect(c.id)}
+                      aria-pressed={on}
+                      className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-3.5 text-left transition ${
+                        on ? "bg-[#0a2e6e] text-white" : "text-[#0f2a5c] active:bg-[#f0f6fe]"
+                      }`}
+                    >
+                      <span className="flex-1 text-[15px] font-medium">{c.label}</span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${
+                          on ? "bg-white/20 text-white" : "bg-[#eef6fd] text-[#1b3f8b]"
+                        }`}
+                      >
+                        {c.count}
+                      </span>
+                      <span
+                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                          on ? "border-[#d6b65f] bg-[#d6b65f] text-[#0a2e6e]" : "border-[#c5d4e8]"
+                        }`}
+                      >
+                        {on && <Check className="h-3 w-3" strokeWidth={3} />}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function Products() {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   // read ?category=<id> on first load (the other sections link here)
   useEffect(() => {
@@ -137,7 +278,13 @@ export default function Products() {
     setSort("default");
   };
 
-  const chip = (id, label, count) => {
+  const closeSheet = () => setSheetOpen(false);
+  const pickFromSheet = (id) => {
+    setCategory(id);
+    setSheetOpen(false);
+  };
+
+  const chip = ({ id, label, count }) => {
     const on = category === id;
     return (
       <button
@@ -183,18 +330,17 @@ export default function Products() {
           </h2>
         </motion.div>
 
-        {/* ---------- category filter chips ---------- */}
+        {/* ---------- category chips (tablet & desktop only) ---------- */}
         <div
           role="group"
           aria-label="Filter by category"
-          className="-mx-4 mt-8 flex gap-2.5 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-0 sm:mt-10 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+          className="mt-10 hidden flex-wrap justify-center gap-2.5 sm:flex"
         >
-          {chip("all", "All Products", products.length)}
-          {categories.map((c) => chip(c.id, c.label, counts[c.id] || 0))}
+          {CATEGORY_OPTIONS.map(chip)}
         </div>
 
-        {/* ---------- search + sort ---------- */}
-        <div className="mx-auto mt-4 flex max-w-[860px] flex-col gap-3 sm:flex-row">
+        {/* ---------- search + filter + sort ---------- */}
+        <div className="mx-auto mt-7 flex max-w-[860px] flex-col gap-3 sm:mt-4 sm:flex-row">
           <label className="relative flex-1">
             <span className="sr-only">Search products</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52667d]" />
@@ -207,21 +353,42 @@ export default function Products() {
             />
           </label>
 
-          <label className="relative sm:w-[230px]">
-            <span className="sr-only">Sort products</span>
-            <SlidersHorizontal className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52667d]" />
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="h-12 w-full appearance-none rounded-full border border-[#dbe6f5] bg-white pl-11 pr-4 text-[15px] text-[#0f2a5c] outline-none transition focus:border-[#0a2e6e] focus:ring-2 focus:ring-[#0a2e6e]/15"
+          <div className="flex gap-3 sm:w-[230px]">
+            {/* mobile-only: opens the category sheet */}
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={sheetOpen}
+              className={`relative flex h-12 min-w-0 flex-1 items-center gap-2 rounded-full border pl-4 pr-3 text-[14px] font-medium transition sm:hidden ${
+                activeCat
+                  ? "border-[#0a2e6e] bg-[#0a2e6e] text-white"
+                  : "border-[#dbe6f5] bg-white text-[#0f2a5c]"
+              }`}
             >
-              {SORTS.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
-          </label>
+              <ListFilter className={`h-4 w-4 shrink-0 ${activeCat ? "text-[#d6b65f]" : "text-[#52667d]"}`} />
+              <span className="min-w-0 flex-1 truncate text-left">
+                {activeCat ? activeCat.label : "Filter"}
+              </span>
+              <ChevronDown className="h-4 w-4 shrink-0 opacity-70" />
+            </button>
+
+            <label className="relative min-w-0 flex-1">
+              <span className="sr-only">Sort products</span>
+              <ArrowUpDown className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52667d]" />
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="h-12 w-full appearance-none truncate rounded-full border border-[#dbe6f5] bg-white pl-10 pr-3 text-[14px] text-[#0f2a5c] outline-none transition focus:border-[#0a2e6e] focus:ring-2 focus:ring-[#0a2e6e]/15 sm:pl-11 sm:pr-4 sm:text-[15px]"
+              >
+                {SORTS.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
 
         {/* ---------- result summary ---------- */}
@@ -280,6 +447,8 @@ export default function Products() {
           </div>
         )}
       </div>
+
+      <CategorySheet open={sheetOpen} onClose={closeSheet} value={category} onSelect={pickFromSheet} />
     </section>
   );
 }

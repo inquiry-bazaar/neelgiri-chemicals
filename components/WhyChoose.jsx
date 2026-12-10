@@ -319,51 +319,52 @@ export default function WhyChoose() {
           </motion.div>
         </div>
 
-        {/* BOTTOM: Statistics bar */}
-        <Reveal direction="up" delay={0.2} className="mt-14 lg:mt-16">
-          <div className="relative overflow-hidden rounded-[30px] border border-[#dbe6f5] bg-white px-4 py-7 shadow-[0_15px_45px_rgba(40,90,180,0.16)] sm:px-7 lg:py-8">
+{/* BOTTOM: Statistics bar */}
+<Reveal direction="up" delay={0.2} className="mt-14 lg:mt-16">
+  <div className="relative overflow-hidden rounded-[30px] border border-[#dbe6f5] bg-white px-4 py-7 shadow-[0_15px_45px_rgba(40,90,180,0.16)] sm:px-7 lg:py-8">
+    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f1f6fd]/70 via-white to-[#eef4fc]/70" />
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f1f6fd]/70 via-white to-[#eef4fc]/70" />
+    <div className="relative grid grid-cols-2 gap-y-8 gap-x-2 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0">
+      {stats.map((stat, i) => {
+        const Icon = stat.icon;
+        const isLast = i === stats.length - 1;
 
-            <div className="relative grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0">
-              {stats.map((stat, i) => {
-                const Icon = stat.icon;
+        return (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: 0.5,
+              delay: i * 0.1,
+            }}
+            className={`flex items-center justify-center gap-3 px-2 sm:gap-4 lg:px-4 ${
+              i !== 0 ? "lg:border-l lg:border-[#d6e2f4]" : ""
+            } ${
+              // Center the last item when it sits alone on mobile
+              isLast ? "col-span-2 justify-self-center sm:col-span-1 sm:justify-self-auto" : ""
+            }`}
+          >
+            <Icon
+              className="h-9 w-9 shrink-0 text-[#0a3d99] sm:h-11 sm:w-11"
+              strokeWidth={1.6}
+            />
 
-                return (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.5,
-                      delay: i * 0.1,
-                    }}
-                    className={`flex items-center justify-center gap-3 px-2 sm:gap-4 lg:px-4 ${
-                      i !== 0
-                        ? "lg:border-l lg:border-[#d6e2f4]"
-                        : ""
-                    }`}
-                  >
-                    <Icon
-                      className="h-9 w-9 shrink-0 text-[#0a3d99] sm:h-11 sm:w-11"
-                      strokeWidth={1.6}
-                    />
-
-                    <div>
-                      <div className="font-serif text-[29px] font-bold leading-none tracking-tight text-[#0a3d99] sm:text-[35px]">
-                        {stat.value}
-                      </div>
-                      <p className="mt-1 max-w-[115px] text-[11px] leading-snug text-[#5b6b85] sm:text-[13px]">
-                        {stat.label}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
+            <div>
+              <div className="font-serif text-[29px] font-bold leading-none tracking-tight text-[#0a3d99] sm:text-[35px]">
+                {stat.value}
+              </div>
+              <p className="mt-1 max-w-[115px] text-[11px] leading-snug text-[#5b6b85] sm:text-[13px]">
+                {stat.label}
+              </p>
             </div>
-          </div>
-        </Reveal>
+          </motion.div>
+        );
+      })}
+    </div>
+  </div>
+</Reveal>
       </div>
     </section>
   );
