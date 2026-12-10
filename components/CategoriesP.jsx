@@ -154,7 +154,6 @@ export default function CategoriesP() {
       <Molecule className="-bottom-8 -right-6 hidden w-[200px] lg:block" delay={2} rotate={160} blur={1} opacity={0.8} />
 
       <div className="relative mx-auto max-w-[1840px] px-5 pb-12 pt-8 sm:px-[5%] sm:pb-14 sm:pt-10 lg:px-[5.5%] lg:pt-[3%]">
-        {/* ---------- Top: heading ---------- */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -183,7 +182,7 @@ export default function CategoriesP() {
               <motion.div whileHover={{ scale: 1.04 }} className="shrink-0">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-3 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:gap-4 sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+                  className="inline-flex items-center gap-3 rounded-full border border-[#d3b76e] bg-brand-600 py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:gap-4 sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
                 >
                   Explore All Categories
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0a2e6e] sm:h-10 sm:w-10">

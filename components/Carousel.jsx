@@ -38,7 +38,6 @@ function BrandCard({ name, logo }) {
 
   return (
     <div className="mirror-card group relative shrink-0 w-52 sm:w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 pb-6 flex flex-col items-center gap-3 shadow-md shadow-slate-900/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-slate-900/15">
-      {/* mirror shine sweep (colourless) */}
       <span
         aria-hidden="true"
         className="mirror-sweep pointer-events-none absolute left-0 top-0 z-10 h-full w-1/3 bg-gradient-to-r from-transparent via-slate-300/40 to-transparent"
@@ -74,7 +73,6 @@ export default function Carousel({ brands = BRANDS }) {
   const resumeTimer = useRef(null);
   const [hovered, setHovered] = useState(false);
 
-  // Three copies so we can loop seamlessly in both directions.
   const copies = [0, 1, 2];
 
   const setWidth = () => {

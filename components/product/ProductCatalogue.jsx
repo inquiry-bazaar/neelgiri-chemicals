@@ -312,7 +312,7 @@ export default function ProductCatalogue() {
           <button
             type="button"
             onClick={() => setLimit((n) => n + PAGE_SIZE)}
-            className="rounded-full border border-[#b9cbe4] bg-white px-7 py-3 text-[13px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:text-[#154f7b]"
+            className="rounded-full border border-[#b9cbe4] bg-brand-600 px-7 py-3 text-[13px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:text-[#154f7b]"
           >
             Show more products
           </button>

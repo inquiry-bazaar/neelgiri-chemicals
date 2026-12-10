@@ -87,7 +87,6 @@ function CatCard({ c, active = false }) {
           : "border-[#dce6f2] shadow-[0_14px_30px_-22px_rgba(14,58,93,0.45)] hover:border-[#8fbbe0]"
       }`}
     >
-      {/* Whole image: nothing cropped or covered */}
       <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-white">
         <Img
           src={c.img}
@@ -101,7 +100,7 @@ function CatCard({ c, active = false }) {
       <div
         style={{ height: FOOTER }}
         className={`flex shrink-0 items-center gap-2.5 px-3 transition-colors duration-500 sm:px-3.5 ${
-          active ? "bg-[#0e3a5d]" : "bg-[#fff]"
+          active ? "bg-brand-600" : "bg-[#fff]"
         }`}
       >
         <span
@@ -296,7 +295,7 @@ export default function FeaturedProduct() {
 
           <Link
             href="/products?category=titanium-dioxide"
-            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full bg-brand-800 py-1.5 pl-5 pr-1.5 text-[13.5px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] sm:pl-6 sm:text-[14px]"
+            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full bg-brand-600 py-1.5 pl-5 pr-1.5 text-[13.5px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] sm:pl-6 sm:text-[14px]"
           >
             View All Titanium Dioxide
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0e3a5d] transition group-hover:translate-x-0.5">

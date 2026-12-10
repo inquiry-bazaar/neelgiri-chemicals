@@ -145,7 +145,7 @@ export default function About() {
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
                 className="glass flex items-center gap-3 rounded-[26px] px-5 py-4 shadow-[0_14px_30px_rgba(10,60,110,0.14)] ring-1 ring-brand-900/10"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-900 text-white">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-white">
                   <Award className="h-6 w-6" />
                 </span>
                 <div>
@@ -200,7 +200,7 @@ export default function About() {
             })}
           </div>
 
-<Link href="/about" className="btn-primary mt-8 !gap-3 !rounded-full !bg-brand-900 !px-9 !py-4 !text-[16px]">
+<Link href="/about" className="btn-primary mt-8 !gap-3 !rounded-full !bg-brand-600 !px-9 !py-4 !text-[16px]">
   Know More About Us <ArrowRight className="h-5 w-5" />
 </Link>
         </Reveal>
