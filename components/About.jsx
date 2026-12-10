@@ -9,7 +9,7 @@ import { company, yearsInBusiness } from "@/lib/company";
 
 const features = [
   { icon: ShieldCheck, title: "50+", text: "TiO₂ grades with listed prices" },
-  { icon: Leaf, title: "4.2★", text: "from 39 IndiaMART buyer reviews" },
+  { icon: Leaf, title: "4.2★", text: "from Google reviews" },
   { icon: UserCheck, title: "8", text: "states our reviewers buy from" },
 ];
 
